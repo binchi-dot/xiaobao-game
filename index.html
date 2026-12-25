@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>消保環島大冒險</title>
 <style>
-  :root {
+  :root{
     --paper:#fffdf5; --paper2:#f5efe0; --ink:#3a2f28;
     --primary:#c0392b; --primary-dark:#922b21; --accent:#e67e22;
     --good:#27ae60; --bad:#c0392b; --gold:#d4a017;
@@ -15,59 +15,37 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{width:100%;height:100%;font-family:"PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;background:linear-gradient(180deg,#cfe3f2,#eef4f9 40%,#f7f2e7);color:var(--ink);-webkit-tap-highlight-color:transparent;overflow-x:hidden;}
-  .app{max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:16px 14px 24px;}
-
-  /* 剪紙卡片 */
-  .card{background:var(--paper);border-radius:18px;box-shadow:var(--shadow2);padding:22px 18px;margin-bottom:14px;border:2px solid #efe6d4;position:relative;}
+  .app{max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 14px 24px;}
+  .card{background:var(--paper);border-radius:18px;box-shadow:var(--shadow2);padding:20px 18px;margin-bottom:14px;border:2px solid #efe6d4;position:relative;}
   .card::after{content:"";position:absolute;inset:-6px;border-radius:22px;border:2px dashed rgba(192,57,43,.12);pointer-events:none;}
-
-  /* 頂欄 HUD */
   .hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;}
   .hud .left{display:flex;align-items:center;gap:10px;}
   .avatar{width:46px;height:46px;background:var(--paper2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:var(--shadow1);border:2px solid #efe6d4;}
   .stats{display:flex;gap:8px;flex-wrap:wrap;}
-  .chip{background:var(--paper);border-radius:14px;padding:5px 12px;font-size:14px;font-weight:700;box-shadow:var(--shadow1);display:flex;align-items:center;gap:4px;border:2px solid #efe6d4;}
-  .chip .v{color:var(--primary);}
-
-  /* 標題 */
-  .title-screen{text-align:center;padding:30px 18px;}
-  .title-screen .mascot{font-size:80px;display:block;margin-bottom:8px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12));}
-  .title-screen h1{font-size:32px;color:var(--primary);margin-bottom:6px;letter-spacing:1px;}
-  .title-screen .sub{font-size:15px;color:#7a6a55;margin-bottom:22px;line-height:1.6;}
-
-  /* 選角 */
-  .role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px;}
-  .role-card{background:var(--paper);border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;box-shadow:var(--shadow1);border:3px solid #efe6d4;transition:all .15s;}
+  .chip{background:var(--paper);border-radius:14px;padding:5px 11px;font-size:13px;font-weight:700;box-shadow:var(--shadow1);display:flex;align-items:center;gap:4px;border:2px solid #efe6d4;}
+  .title-screen{text-align:center;padding:28px 18px;}
+  .title-screen .mascot{font-size:76px;display:block;margin-bottom:8px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12));}
+  .title-screen h1{font-size:30px;color:var(--primary);margin-bottom:6px;letter-spacing:1px;}
+  .title-screen .sub{font-size:15px;color:#7a6a55;margin-bottom:20px;line-height:1.6;}
+  .role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px;}
+  .role-card{background:var(--paper);border-radius:16px;padding:15px 12px;text-align:center;cursor:pointer;box-shadow:var(--shadow1);border:3px solid #efe6d4;transition:all .15s;}
   .role-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow2);}
-  .role-card .r-emoji{font-size:48px;display:block;margin-bottom:6px;}
+  .role-card .r-emoji{font-size:46px;display:block;margin-bottom:6px;}
   .role-card .r-name{font-size:18px;font-weight:800;}
   .role-card .r-age{font-size:12px;color:#7a6a55;margin-top:2px;}
-  .role-card .r-group{font-size:12px;color:var(--primary);font-weight:700;margin-top:4px;}
-
-  /* 地圖 */
-  .map-wrap{position:relative;background:linear-gradient(180deg,#cfe3f2,#dcead6);border-radius:16px;padding:16px;min-height:380px;box-shadow:var(--shadow1);border:2px solid #d8e8f0;}
-  .route{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;}
-  .node{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative;transition:all .15s;}
-  .node .n-dot{width:52px;height:52px;border-radius:14px;background:var(--paper);box-shadow:var(--shadow1);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;border:2px solid #efe6d4;}
-  .node .n-name{font-size:11px;font-weight:700;color:#5a4a3a;}
-  .node.current .n-dot{border-color:var(--accent);box-shadow:0 0 0 3px rgba(230,126,34,.35);animation:pulse 1.2s infinite;}
-  .node.done .n-dot{background:#e8f5e9;border-color:var(--good);opacity:.8;}
-  .node.locked .n-dot{opacity:.45;}
-  .node.hidden .n-dot{border-color:var(--gold);}
-  .node .check{position:absolute;top:-4px;right:-4px;font-size:14px;}
-  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
-
-  /* 對話 / 劇情 */
+  .role-card .r-group{font-size:12px;color:var(--primary);font-weight:700;margin-top:3px;}
+  .map-card{background:linear-gradient(180deg,#cfe3f2,#dcead6);border-radius:18px;padding:10px;box-shadow:var(--shadow1);border:2px solid #d8e8f0;position:relative;overflow:hidden;}
+  .map-card svg{width:100%;height:auto;display:block;}
+  .map-node text{font-size:10px;font-weight:700;fill:#5a4a3a;}
+  @keyframes pulse{0%,100%{r:11;}50%{r:14;}}
   .dialog{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
-  .dialog .d-avatar{width:56px;height:56px;border-radius:14px;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0;box-shadow:var(--shadow1);border:2px solid #efe6d4;}
-  .dialog .d-bubble{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow1);font-size:16px;line-height:1.6;flex:1;position:relative;}
+  .dialog .d-avatar{width:54px;height:54px;border-radius:14px;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;box-shadow:var(--shadow1);border:2px solid #efe6d4;}
+  .dialog .d-bubble{background:#fff;border-radius:14px;padding:13px 15px;box-shadow:var(--shadow1);font-size:16px;line-height:1.6;flex:1;}
   .dialog .d-name{font-weight:800;color:var(--primary);font-size:14px;margin-bottom:4px;}
-
-  /* 答題 */
   .q-tag{display:inline-block;background:#fbe9e7;color:var(--primary);font-size:12px;font-weight:700;padding:4px 12px;border-radius:12px;margin-bottom:12px;}
-  .q-text{font-size:20px;font-weight:800;line-height:1.55;margin-bottom:20px;}
-  .options{display:flex;flex-direction:column;gap:11px;}
-  .option{display:flex;align-items:center;gap:12px;border:2px solid #efe6d4;border-radius:14px;padding:14px 15px;cursor:pointer;transition:all .15s;background:#fff;font-size:16px;font-weight:600;}
+  .q-text{font-size:19px;font-weight:800;line-height:1.55;margin-bottom:18px;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .option{display:flex;align-items:center;gap:12px;border:2px solid #efe6d4;border-radius:14px;padding:13px 14px;cursor:pointer;transition:all .15s;background:#fff;font-size:16px;font-weight:600;}
   .option:hover{border-color:var(--accent);background:#fdf6ec;}
   .option .key{width:30px;height:30px;border-radius:50%;background:#f3ede0;color:var(--primary);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .option.correct{border-color:var(--good);background:#eafaf1;animation:pop .3s;}
@@ -75,124 +53,154 @@
   .option.wrong{border-color:var(--bad);background:#fdeeee;animation:shake .3s;}
   .option.wrong .key{background:var(--bad);color:#fff;}
   .option.disabled{pointer-events:none;opacity:.7;}
-
-  /* 回饋 */
-  .feedback{text-align:center;padding:18px 12px;}
-  .feedback .f-icon{font-size:52px;display:block;margin-bottom:8px;}
-  .feedback .f-text{font-size:22px;font-weight:800;margin-bottom:12px;}
+  .feedback{text-align:center;padding:16px 10px;}
+  .feedback .f-icon{font-size:50px;display:block;margin-bottom:8px;}
+  .feedback .f-text{font-size:21px;font-weight:800;margin-bottom:10px;}
   .feedback .f-text.good{color:var(--good);}
   .feedback .f-text.bad{color:var(--bad);}
-  .explain{background:#f6f1e6;border-radius:14px;padding:14px;font-size:15px;line-height:1.7;text-align:left;color:#4a3f33;border-left:4px solid var(--accent);margin-bottom:14px;}
+  .explain{background:#f6f1e6;border-radius:14px;padding:13px;font-size:15px;line-height:1.7;text-align:left;color:#4a3f33;border-left:4px solid var(--accent);margin-bottom:12px;}
   .explain b{color:var(--primary);}
-  .reward{font-size:16px;font-weight:700;margin-bottom:14px;}
+  .reward{font-size:16px;font-weight:700;margin-bottom:12px;}
   .reward .plus{color:var(--good);}
   .reward .minus{color:var(--bad);}
-
-  .btn{display:inline-block;border:none;cursor:pointer;background:var(--primary);color:#fff;font-size:17px;font-weight:700;padding:14px 34px;border-radius:28px;transition:all .15s;box-shadow:0 5px 0 #7c2018,0 8px 16px rgba(192,57,43,.28);}
+  .btn{display:inline-block;border:none;cursor:pointer;background:var(--primary);color:#fff;font-size:17px;font-weight:700;padding:13px 32px;border-radius:28px;transition:all .15s;box-shadow:0 5px 0 #7c2018,0 8px 16px rgba(192,57,43,.28);}
   .btn:hover{background:var(--primary-dark);transform:translateY(-1px);}
   .btn:active{transform:translateY(2px);box-shadow:0 3px 0 #7c2018;}
   .btn.ghost{background:#fff;color:var(--primary);border:2px solid var(--primary);box-shadow:none;}
   .btn.gold{background:var(--gold);box-shadow:0 5px 0 #9a7410,0 8px 16px rgba(212,160,23,.28);}
   .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px;}
-
-  /* 升級動畫 */
+  .timer-bar{height:8px;background:#e3ebf5;border-radius:5px;margin-bottom:8px;overflow:hidden;}
+  .timer-fill{height:100%;background:var(--good);border-radius:5px;transition:width .2s linear;}
+  .timer-fill.warn{background:var(--accent);}
+  .timer-fill.danger{background:var(--bad);}
+  .timer-text{text-align:center;font-size:13px;font-weight:700;color:var(--bad);margin-bottom:8px;}
+  .streak-banner{text-align:center;font-size:17px;font-weight:800;color:var(--accent);margin-bottom:8px;}
   .levelup{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:99;}
   .levelup .box{background:var(--paper);border-radius:20px;padding:30px;text-align:center;max-width:340px;box-shadow:var(--shadow2);}
-  .levelup .l-emoji{font-size:64px;display:block;margin-bottom:8px;animation:bounce 1s infinite;}
+  .levelup .l-emoji{font-size:62px;display:block;margin-bottom:8px;animation:bounce 1s infinite;}
   .levelup h2{color:var(--primary);font-size:24px;margin-bottom:10px;}
   .levelup p{font-size:16px;color:#5a4a3a;margin-bottom:6px;}
   @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
-
   @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
   @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
   @keyframes floatUp{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-70px);}}
   @keyframes confetti{0%{transform:translateY(-20px) rotate(0);opacity:1;}100%{transform:translateY(320px) rotate(360deg);opacity:0;}}
   .float{position:fixed;font-size:26px;font-weight:800;pointer-events:none;animation:floatUp 1.1s ease forwards;z-index:98;}
   .confetti{position:fixed;width:10px;height:12px;border-radius:2px;pointer-events:none;z-index:97;}
-
   .footer{text-align:center;margin-top:auto;padding-top:12px;font-size:12px;color:#9a8a70;}
-
-  @media(max-width:480px){
-    .role-grid{grid-template-columns:repeat(2,1fr);}
-    .q-text{font-size:18px;}
-    .title-screen h1{font-size:26px;}
-    .node .n-dot{width:44px;height:44px;font-size:19px;}
-  }
+  @media(max-width:480px){.role-grid{grid-template-columns:repeat(2,1fr);}.q-text{font-size:17px;}.title-screen h1{font-size:25px;}}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <script>
 const ROLES = [
-  {id:'grandpa', emoji:'👴', name:'爺爺', age:'65歲以上', group:'elder', groupName:'銀髮族', desc:'退休金守門人，最愛逛菜市場', color:'#8d6e63'},
-  {id:'grandma', emoji:'👵', name:'奶奶', age:'65歲以上', group:'elder', groupName:'銀髮族', desc:'養生達人，見到保健食品眼睛發亮', color:'#a1887f'},
-  {id:'dad',    emoji:'👨', name:'爸爸', age:'18～64歲', group:'adult', groupName:'成人組', desc:'一家之主，什麼都想買但什麼都嫌貴', color:'#5c8a8a'},
-  {id:'mom',    emoji:'👩', name:'媽媽', age:'18～64歲', group:'adult', groupName:'成人組', desc:'精打細算，最會比價也最會踩雷', color:'#c96f8e'},
-  {id:'son',    emoji:'👦', name:'兒子', age:'未滿18歲', group:'youth', groupName:'青少年組', desc:'手遊課金戰士，零用錢永遠不夠', color:'#5b9bd5'},
-  {id:'daughter',emoji:'👧', name:'女兒', age:'未滿18歲', group:'youth', groupName:'青少年組', desc:'網購小達人，購物車永遠滿載', color:'#e07a9a'},
+  {id:'grandpa', emoji:'👴', name:'爺爺', age:'65歲以上', group:'elder', groupName:'銀髮族', hp:5, desc:'退休金守門人'},
+  {id:'grandma', emoji:'👵', name:'奶奶', age:'65歲以上', group:'elder', groupName:'銀髮族', hp:5, desc:'養生達人'},
+  {id:'dad',    emoji:'👨', name:'爸爸', age:'18～64歲', group:'adult', groupName:'成人組', hp:5, desc:'一家之主'},
+  {id:'mom',    emoji:'👩', name:'媽媽', age:'18～64歲', group:'adult', groupName:'成人組', hp:5, desc:'精打細算'},
+  {id:'son',    emoji:'👦', name:'兒子', age:'未滿18歲', group:'youth', groupName:'青少年組', hp:6, desc:'課金戰士'},
+  {id:'daughter',emoji:'👧', name:'女兒', age:'未滿18歲', group:'youth', groupName:'青少年組', hp:6, desc:'網購達人'},
 ];
 
+// 22 縣市（含 SVG 地圖座標 x,y，環島順序）
 const CITIES = [
-  {name:'台北市', emoji:'🏙️'}, {name:'新北市', emoji:'🌃'}, {name:'基隆市', emoji:'⚓'},
-  {name:'桃園市', emoji:'✈️'}, {name:'新竹市', emoji:'🔬'}, {name:'新竹縣', emoji:'🏮'},
-  {name:'苗栗縣', emoji:'⛰️'}, {name:'台中市', emoji:'🌞'}, {name:'彰化縣', emoji:'🥟'},
-  {name:'南投縣', emoji:'🏞️'}, {name:'雲林縣', emoji:'🌾'}, {name:'嘉義市', emoji:'🍗'},
-  {name:'嘉義縣', emoji:'🌄'}, {name:'台南市', emoji:'🍜'}, {name:'高雄市', emoji:'🌉'},
-  {name:'屏東縣', emoji:'🏖️'}, {name:'台東縣', emoji:'🌊'}, {name:'花蓮縣', emoji:'🏔️'},
-  {name:'宜蘭縣', emoji:'♨️'}, {name:'澎湖縣', emoji:'🏝️'}, {name:'金門縣', emoji:'🍶'},
-  {name:'連江縣', emoji:'💧'},
+  {name:'台北市', emoji:'🏙️', x:172, y:76},
+  {name:'新北市', emoji:'🌃', x:152, y:96},
+  {name:'基隆市', emoji:'⚓', x:198, y:70},
+  {name:'桃園市', emoji:'✈️', x:138, y:118},
+  {name:'新竹市', emoji:'🔬', x:128, y:142},
+  {name:'新竹縣', emoji:'🏮', x:146, y:150},
+  {name:'苗栗縣', emoji:'⛰️', x:126, y:168},
+  {name:'台中市', emoji:'🌞', x:122, y:200},
+  {name:'彰化縣', emoji:'🥟', x:114, y:214},
+  {name:'南投縣', emoji:'🏞️', x:168, y:204},
+  {name:'雲林縣', emoji:'🌾', x:114, y:230},
+  {name:'嘉義市', emoji:'🍗', x:110, y:246},
+  {name:'嘉義縣', emoji:'🌄', x:134, y:254},
+  {name:'台南市', emoji:'🍜', x:110, y:274},
+  {name:'高雄市', emoji:'🌉', x:116, y:302},
+  {name:'屏東縣', emoji:'🏖️', x:142, y:344},
+  {name:'台東縣', emoji:'🌊', x:206, y:336},
+  {name:'花蓮縣', emoji:'🏔️', x:214, y:262},
+  {name:'宜蘭縣', emoji:'♨️', x:206, y:164},
+  {name:'澎湖縣', emoji:'🏝️', x:76, y:242},
+  {name:'金門縣', emoji:'🍶', x:50, y:262},
+  {name:'連江縣', emoji:'💧', x:58, y:138},
 ];
 const HIDDEN_CITIES = [
   {name:'線上消費', emoji:'💻'}, {name:'境外消費', emoji:'🌍'},
 ];
 
 const VEHICLES = [
-  {name:'步行', emoji:'👟', unlock:0},
-  {name:'腳踏車', emoji:'🚲', unlock:4},
-  {name:'機車', emoji:'🛵', unlock:8},
-  {name:'汽車', emoji:'🚗', unlock:12},
-  {name:'跑車', emoji:'🏎️', unlock:16},
-  {name:'私人飛機', emoji:'✈️', unlock:20},
+  {name:'步行', emoji:'👟', unlock:0}, {name:'腳踏車', emoji:'🚲', unlock:5},
+  {name:'機車', emoji:'🛵', unlock:10}, {name:'汽車', emoji:'🚗', unlock:14},
+  {name:'跑車', emoji:'🏎️', unlock:18}, {name:'私人飛機', emoji:'✈️', unlock:22},
 ];
 const OUTFITS = [
-  {name:'樸素便服', emoji:'👕', unlock:0},
-  {name:'運動休閒', emoji:'🎽', unlock:4},
-  {name:'潮流穿搭', emoji:'👔', unlock:8},
-  {name:'時尚精品', emoji:'🧥', unlock:12},
-  {name:'奢華禮服', emoji:'🤵', unlock:16},
-  {name:'皇室頂級', emoji:'👑', unlock:20},
+  {name:'樸素便服', emoji:'👕', unlock:0}, {name:'運動休閒', emoji:'🎽', unlock:5},
+  {name:'潮流穿搭', emoji:'👔', unlock:10}, {name:'時尚精品', emoji:'🧥', unlock:14},
+  {name:'奢華禮服', emoji:'🤵', unlock:18}, {name:'皇室頂級', emoji:'👑', unlock:22},
 ];
 
-// 幫助型 NPC（肉鴿隨機，有好處）
+// 幫助型 NPC（需先答3題，正確率決定獎勵）
 const GOOD_NPC = [
-  {emoji:'👮', name:'消保官', text:'遇到消費糾紛？這本《消保寶典》送你，下一題有提示！', effect:'hint'},
-  {emoji:'🧓', name:'好心阿嬤', text:'少年仔真古錐，這 100 元拿去買涼的！', effect:'coin100'},
-  {emoji:'👔', name:'熱心律師', text:'剛好路過，這題我免費幫你答！', effect:'auto'},
-  {emoji:'🧭', name:'在地導遊', text:'這條路我熟，帶你抄近路，直接過這關！', effect:'skip'},
-  {emoji:'🍜', name:'小吃店老闆', text:'來來來，吃碗特產補體力！', effect:'heal'},
-  {emoji:'🎒', name:'法律系學生', text:'我剛考完消保法，偷偷告訴你答案！', effect:'hint'},
+  {emoji:'👮', name:'消保官', text:'我是消保官！考你 3 題，答得好送你大禮！', reward:'消保寶典', effect:'hint'},
+  {emoji:'🧓', name:'好心阿嬤', text:'少年仔，回答我 3 個問題，答對給你紅包！', reward:'紅包', effect:'coin'},
+  {emoji:'👔', name:'熱心律師', text:'免費法律諮詢！先過我這 3 題測驗～', reward:'法律諮詢', effect:'auto'},
+  {emoji:'🧭', name:'在地導遊', text:'想抄近路？先答對我的 3 題再說！', reward:'捷徑', effect:'skip'},
+  {emoji:'🍜', name:'小吃店老闆', text:'答對 3 題，這碗補體力的特產請你吃！', reward:'能量餐', effect:'heal'},
+  {emoji:'🎒', name:'法律系學生', text:'學長考你 3 題消保，全對給你筆記！', reward:'消保筆記', effect:'hint'},
 ];
 
-// 陷阱型 NPC（肉鴿隨機，會害你）
+// 陷阱型 NPC（需先答3題，正確率決定能否減免懲罰）
 const BAD_NPC = [
-  {emoji:'😈', name:'詐騙集團', text:'恭喜中獎一百萬！先匯 5 萬手續費就能領獎～', effect:'steal'},
-  {emoji:'🤑', name:'黑心店家', text:'這東西「原價1萬現在1折」，不買會後悔喔！', effect:'scam'},
-  {emoji:'🕵️', name:'假警察', text:'你涉嫌詐騙！快把錢轉到「安全帳戶」！', effect:'hp-1'},
-  {emoji:'🎫', name:'黃牛', text:'限量演唱會門票便宜賣你，只此一張！', effect:'scam'},
-  {emoji:'💼', name:'死纏推銷員', text:'免費體驗！簽個名就好，完全不用錢～', effect:'hp-1'},
-  {emoji:'🦹', name:'扒手', text:'（撞了你一下）咦？你的錢包呢？', effect:'steal'},
+  {emoji:'😈', name:'詐騙集團', text:'想躲過我的騙局？先答對我的 3 題再說！', punish:'騙走金幣', effect:'steal'},
+  {emoji:'🤑', name:'黑心店家', text:'想全身而退？過我這 3 題考驗！', punish:'強迫消費', effect:'scam'},
+  {emoji:'🕵️', name:'假警察', text:'想證明你沒罪？回答這 3 題！', punish:'扣體力', effect:'hp'},
+  {emoji:'🎫', name:'黃牛', text:'想買到真票？先答對我的 3 題！', punish:'買到假貨', effect:'scam'},
+  {emoji:'💼', name:'死纏推銷員', text:'想擺脫我？除非你答對這 3 題！', punish:'簽陷阱契約', effect:'hp'},
+  {emoji:'🦹', name:'扒手', text:'想拿回錢包？先答對我的 3 題！', punish:'損失金幣', effect:'steal'},
+];
+
+// 貓狗夥伴 NPC（答對問題即加入，提供持續加成）
+const PET_NPCS = [
+  {id:'cat', emoji:'🐱', name:'小橘（貓咪）', question:'主人，你知道網購有幾天的鑑賞期嗎？', options:['3天','7天','30天'], answer:1, intro:'一隻橘貓突然跳到你面前，眨著大眼睛。', bonus:'🐱 貓咪幫你「發現陷阱」，被騙損失減半！', bonusEffect:'trap_shield'},
+  {id:'dog', emoji:'🐶', name:'旺來（狗狗）', question:'汪汪！消費糾紛要打哪支專線？', options:['165','1950','1999'], answer:1, intro:'一隻柴犬搖著尾巴跑過來，叼著一張紙條。', bonus:'🐶 狗狗幫你「尋寶」，尋寶獎勵加倍！', bonusEffect:'treasure_double'},
 ];
 
 // 尋寶（肉鴿隨機）
 const TREASURES = [
   {emoji:'💰', name:'金幣袋', text:'撿到一袋金幣！', effect:'coin150'},
-  {emoji:'🎁', name:'神秘寶箱', text:'打開寶箱，滿滿的金幣！', effect:'coin200'},
-  {emoji:'🧿', name:'消保護身符', text:'得到護身符，可抵擋一次陷阱！', effect:'shield'},
-  {emoji:'📜', name:'消保藏寶圖', text:'藏寶圖加持，下次尋寶獎勵翻倍！', effect:'map'},
+  {emoji:'🎁', name:'神秘寶箱', text:'打開寶箱，滿滿金幣！', effect:'coin200'},
+  {emoji:'🧿', name:'消保護身符', text:'得到護身符，抵擋一次陷阱！', effect:'shield'},
+  {emoji:'📜', name:'消保藏寶圖', text:'藏寶圖加持，下次答對金幣翻倍！', effect:'map'},
   {emoji:'🍎', name:'能量補給', text:'吃了補體力，精神百倍！', effect:'heal'},
 ];
 
-// 消保知識小卡（每關答題後隨機顯示）
+// Jackbox 式幽默旁白（答題前後隨機吐槽）
+const NARRATOR_OPEN = [
+  '🎤 主持人：這題答錯，你的錢包就要哭囉～',
+  '🎤 主持人：嘿嘿，這可是經典的消費陷阱題！',
+  '🎤 主持人：全場觀眾請看螢幕，選錯的人要請大家喝飲料！',
+  '🎤 主持人：深呼吸，這題專坑貪小便宜的人！',
+  '🎤 主持人：我賭你選錯！（竊笑）',
+];
+const NARRATOR_RIGHT = [
+  '🎤 主持人：漂亮！你就是傳說中的消費小達人！',
+  '🎤 主持人：答對了！觀眾席響起如雷掌聲～',
+  '🎤 主持人：太強了，連我都佩服！',
+  '🎤 主持人：正確！你成功守住錢包了！',
+  '🎤 主持人：叮咚叮咚！又是漂亮的一擊！',
+];
+const NARRATOR_WRONG = [
+  '🎤 主持人：哎呀！你的錢包在哭泣⋯⋯',
+  '🎤 主持人：這題是陷阱，你果然踩進去了！',
+  '🎤 主持人：觀眾笑成一團，快看正確答案！',
+  '🎤 主持人：別灰心，學到知識就是賺到！',
+  '🎤 主持人：嘖嘖，貪小便宜的下場就是這樣！',
+];
+
 const TIPS = [
   '網購適用 7 日鑑賞期，可無條件退貨。',
   '消費糾紛請撥 1950 消費者服務專線。',
@@ -1041,15 +1049,861 @@ const YOUTH_QUESTIONS = [
 
 </script>
 <script>
-// ============ 題庫整合（優先 240 題，後備 24 題）============
-function bankOf(group){
-  if(group==='elder') return (typeof ELDER_QUESTIONS!=='undefined' && ELDER_QUESTIONS.length>50) ? ELDER_QUESTIONS : (typeof ELDER_QUESTIONS!=='undefined'?ELDER_QUESTIONS:[]);
-  if(group==='adult') return (typeof ADULT_QUESTIONS!=='undefined') ? ADULT_QUESTIONS : [];
-  if(group==='youth') return (typeof YOUTH_QUESTIONS!=='undefined') ? YOUTH_QUESTIONS : [];
-  return [];
-}
+// 8 大主題 × 各 15 題，難度遞增（前5題=1簡單，中5題=2中等，後5題=3困難）
+const ELDER_EXTRA_A = [
 
-// ============ 音效 ============
+  // ================= 主題1：假公務員詐騙（15題）=================
+  {topic:"假公務員詐騙", type:"choice", q:"阿公接到「健保局」電話，說他的健保卡被人拿去盜刷，要他提供身分證字號核對。阿公該？", options:["趕快報出資料", "掛斷，公務機關不會電話索取個資", "邊講邊找身分證"], answer:1, explain:"詐騙集團常假借健保卡被盜用來套取個資。公務機關不會在電話中要求提供身分證號、帳號，應掛斷並自行回撥官方電話查證。", difficulty:1},
+  {topic:"假公務員詐騙", type:"choice", q:"「警察」來電說阿嬤的帳戶涉詐騙，要她匯「保證金」到監管帳戶。真警察會這樣做嗎？", options:["會，配合偵辦", "不會，警察絕不會要你匯款", "會，繳了證明清白"], answer:1, explain:"警察、檢察官「絕不會」要求你匯款到指定帳戶。凡是要你轉帳、繳保證金的「公務機關」來電都是詐騙。", difficulty:1},
+  {topic:"假公務員詐騙", type:"choice", q:"自稱「法院書記官」的人說阿公有法院傳票沒去，要罰錢。阿公該？", options:["趕快繳罰款", "法院不會電話要錢，掛斷並自行查證", "問帳號匯款"], answer:1, explain:"法院傳票會以正式書面送達，不會用電話威脅罰錢、要你匯款。接到這類電話應掛斷並自行向法院查證。", difficulty:1},
+  {topic:"假公務員詐騙", type:"choice", q:"詐騙集團最愛假冒哪些「公務員」身分來騙銀髮族？", options:["檢察官、警察、健保局人員", "菜市場管理員", "里長伯"], answer:0, explain:"詐騙集團常假冒檢警、健保局、郵局、國稅局等公家單位，利用長輩對公權力的信任來行騙，務必警惕。", difficulty:1},
+  {topic:"假公務員詐騙", type:"choice", q:"接到自稱公家單位的可疑電話，阿公第一件事該做什麼？", options:["照對方指示操作", "先掛斷，冷靜並打165查證", "立刻匯款配合"], answer:1, explain:"先掛斷、冷靜、打165反詐騙專線查證，是應對可疑電話的第一步，切勿照對方指示行動。", difficulty:1},
+  {topic:"假公務員詐騙", type:"choice", q:"假檢察官要阿公去「提款機設定」以「解除凍結帳戶」。阿公該？", options:["去ATM照做", "拒絕，ATM不能做這些設定", "帶存摺去銀行辦"], answer:1, explain:"ATM提款機「不能」解除凍結、不能退款、不能解除分期、不能設定任何東西。凡是要你去ATM操作的都是詐騙。", difficulty:2},
+  {topic:"假公務員詐騙", type:"choice", q:"詐騙集團說「這是偵查不公開，你不能告訴任何人」，真實目的是？", options:["法律規定要保密", "怕你找家人商量後識破騙局", "為了保護你"], answer:1, explain:"詐騙集團用「不能告訴任何人」來隔離你，避免家人提醒。遇到這種要求，更要立刻告訴家人或打165。", difficulty:2},
+  {topic:"假公務員詐騙", type:"choice", q:"假公務員要阿嬤「把所有存款領出來交給專員保管」，理由是「防止被盜領」。她該？", options:["領錢交給專員", "拒絕，這是詐騙話術", "先領一半試試"], answer:1, explain:"公務機關絕不會要你把存款領出來交給「專員」保管。這是典型的假公務員詐騙手法。", difficulty:2},
+  {topic:"假公務員詐騙", type:"choice", q:"自稱「國稅局」的人說阿公要退稅，但需先繳「手續費」才能領。真的退稅會這樣嗎？", options:["會，領錢前先繳費", "不會，退稅不會要你先付錢", "會，公家程序要手續費"], answer:1, explain:"退稅是政府直接退給你，絕不會要你先匯「手續費」。先付錢才能領錢的，都是詐騙。", difficulty:2},
+  {topic:"假公務員詐騙", type:"choice", q:"阿公想確認來電者是不是真公務員，最好的方法是？", options:["聽對方語氣判斷", "掛斷後，自己打該機關的「官方電話」回撥查證", "問對方職稱就好"], answer:1, explain:"詐騙集團可偽造來電號碼、語氣。最可靠的是掛斷後，自行查詢該機關的官方電話回撥確認。", difficulty:2},
+  {topic:"假公務員詐騙", type:"choice", q:"假檢警常用「凍結帳戶＋繳交保證金」連環招，這套詐騙的破綻是？", options:["公務機關若辦案會走正式書面程序，不會電話要你轉帳", "帳戶不會被凍結", "保證金很少"], answer:0, explain:"司法機關辦案會寄送正式書面通知（如傳票），不會用電話要求你轉帳、繳保證金。這是詐騙最大的破綻。", difficulty:3},
+  {topic:"假公務員詐騙", type:"choice", q:"阿嬤已經被假公務員騙走20萬，現在該怎麼做？", options:["認賠算了", "立刻打165報案並聯絡銀行攔阻", "再匯一筆把錢「贖回來」"], answer:1, explain:"發現被騙要立刻打165反詐騙專線、通知銀行試圖止付攔阻、並向警方報案。時間越早，追回機率越高。", difficulty:3},
+  {topic:"假公務員詐騙", type:"choice", q:"詐騙集團要阿公用「現金面交」代替轉帳，說這樣比較安全。這背後目的是？", options:["真的很安全", "現金面交難追查、好滅跡，是典型手法", "銀行會抽手續費"], answer:1, explain:"要求「現金面交」是為了規避銀行的攔阻與追蹤，讓詐騙款項難以查緝，是典型的詐騙手法。", difficulty:3},
+  {topic:"假公務員詐騙", type:"choice", q:"阿公接到假檢警電話，說他涉洗錢，要他「配合調查別聲張」。檢警傳喚當事人會怎麼做？", options:["電話口頭通知就好", "依法寄送正式書面通知（傳票），不會電話威脅要錢", "派人到府收保證金"], answer:1, explain:"司法機關傳喚會寄送正式傳票、通知書，不會用電話威脅、也不會要你匯錢。電話要錢的一定是詐騙。", difficulty:3},
+  {topic:"假公務員詐騙", type:"choice", q:"銀髮族遇到「假公務員詐騙」想求助，除了165，涉金錢/消費爭議還可撥哪支專線？", options:["1950消保專線", "1999市政服務", "1688"], answer:0, explain:"涉詐騙可撥165反詐騙專線；涉及消費或金錢爭議也可撥1950全國消費者服務專線。兩者用途不同，別搞混。", difficulty:3},
+
+  // ================= 主題2：假親友借錢詐騙（15題）=================
+  {topic:"假親友借錢詐騙", type:"choice", q:"阿嬤接到電話，對方一開口就叫「阿嬤」，說自己車禍急需錢。她該？", options:["立刻匯款救人", "先確認身分，別被「猜猜我是誰」騙", "哭著去郵局"], answer:1, explain:"「猜猜我是誰」詐騙！先冷靜，用「本人原本的電話」回撥確認，切勿依來電指示匯款。", difficulty:1},
+  {topic:"假親友借錢詐騙", type:"choice", q:"「猜猜我是誰」詐騙的關鍵破綻是什麼？", options:["對方聲音很好聽", "對方不肯說自己是誰，要你猜", "對方很有禮貌"], answer:1, explain:"詐騙集團常用「猜猜我是誰」讓你主動說出親友名字，再順勢假冒。不肯表明身分、要你猜的，就要警覺。", difficulty:1},
+  {topic:"假親友借錢詐騙", type:"choice", q:"自稱是孫子的人用「新換的門號」打來借錢，阿公該怎麼做？", options:["用孫子「原本的電話號碼」回撥確認", "直接匯款", "相信新門號"], answer:0, explain:"詐騙集團常假冒親友說「換新門號」。一定要用「原本的電話號碼」回撥本人確認，別相信陌生來電。", difficulty:1},
+  {topic:"假親友借錢詐騙", type:"choice", q:"詐騙集團假冒親友借錢，最常用的藉口是？", options:["車禍、被綁、急病、被關", "買菜錢不夠", "想請你吃飯"], answer:0, explain:"詐騙集團最愛用「車禍、被綁架、急病住院、被抓進警局」等急迫藉口，讓長輩慌亂之下急著匯款。", difficulty:1},
+  {topic:"假親友借錢詐騙", type:"choice", q:"接到「親友」借錢電話，第一原則是？", options:["立刻匯", "冷靜、掛斷、用已知電話回撥本人確認", "問要多少就匯多少"], answer:1, explain:"第一原則：冷靜、掛斷、用你原本就知道的電話號碼回撥本人確認，切勿依來電指示匯款。", difficulty:1},
+  {topic:"假親友借錢詐騙", type:"choice", q:"假親友借錢詐騙最常利用長輩的什麼心理？", options:["愛面子、心急、疼惜晚輩", "貪小便宜", "好勝心"], answer:0, explain:"詐騙集團利用長輩疼惜晚輩、一聽晚輩出事就心急、不好意思拒絕的心理，來騙取金錢。", difficulty:2},
+  {topic:"假親友借錢詐騙", type:"choice", q:"詐騙集團要阿嬤「不要告訴爸媽，怕被罵」，真實目的是？", options:["體貼孫子", "防止你向家人求證、識破騙局", "保護你"], answer:1, explain:"要你「別告訴家人」是為了隔離你，避免家人提醒而識破騙局。遇到這種要求，更該告訴家人或打165。", difficulty:2},
+  {topic:"假親友借錢詐騙", type:"choice", q:"「孫子」說他換了新LINE帳號，要阿公加好友並匯錢。阿公該？", options:["加新帳號趕快匯", "用「舊帳號或電話」直接向本人確認", "相信新帳號"], answer:1, explain:"詐騙集團會假冒親友說「換新LINE」。一定要用舊帳號、舊電話直接向本人確認，別加陌生帳號匯款。", difficulty:2},
+  {topic:"假親友借錢詐騙", type:"choice", q:"假親友借錢詐騙，金額通常怎麼要？", options:["一次要小額就好", "先小額試探，成功後再追加", "固定金額"], answer:1, explain:"詐騙集團常先要一筆小額試水溫，得手後再以「不夠、還差一點」等理由追加，越陷越深。", difficulty:2},
+  {topic:"假親友借錢詐騙", type:"choice", q:"阿公匯了錢才發現受騙，第一步該？", options:["等對方還錢", "立刻打165並通知銀行止付、報警", "再匯一筆引蛇出洞"], answer:1, explain:"發現受騙要立刻打165、通知銀行試圖止付、向警方報案。切勿再匯款「想把錢贖回來」。", difficulty:2},
+  {topic:"假親友借錢詐騙", type:"choice", q:"詐騙集團假冒親友時，常用「改口音、裝哭、背景吵」來幹嘛？", options:["營造急迫感，讓你來不及思考就匯款", "真的在車禍現場", "娛樂效果"], answer:0, explain:"用哭聲、吵雜背景營造急迫與慌亂，目的是讓你來不及冷靜查證就急著匯款。", difficulty:3},
+  {topic:"假親友借錢詐騙", type:"choice", q:"阿嬤想考考詐騙集團是不是真親友，詐騙集團最怕你問什麼？", options:["家庭私密細節、只有本人才知道的往事", "你吃飽沒", "天氣好不好"], answer:0, explain:"詐騙集團能查到姓名，但不知道只有家人才曉得的私密往事。問這些細節最容易戳破謊言。", difficulty:3},
+  {topic:"假親友借錢詐騙", type:"choice", q:"「假親友借錢」詐騙，法律上可能構成什麼罪？", options:["詐欺罪", "妨害名譽", "只是民事糾紛"], answer:0, explain:"假冒親友騙取財物，構成刑法詐欺罪，可向警方報案、由檢察官偵辦，不是單純民事糾紛。", difficulty:3},
+  {topic:"假親友借錢詐騙", type:"choice", q:"阿公說「對方知道我全家的名字」，所以一定是真親友。這想法對嗎？", options:["對，知道名字就是熟人", "錯，詐騙集團可能透過個資外洩或社群取得姓名", "對，很可靠"], answer:1, explain:"個資可能外洩，詐騙集團能透過各種管道取得姓名。知道名字不代表是真親友，仍要回撥本人確認。", difficulty:3},
+  {topic:"假親友借錢詐騙", type:"choice", q:"防範假親友借錢詐騙，家人間最有效的方法是？", options:["設定只有家人才知道的「暗號/通關密語」", "一律不接電話", "把所有錢放身上"], answer:0, explain:"家人間約定一個只有彼此知道的「通關密語」，接到借錢電話時先對暗號，是最有效的防護。", difficulty:3},
+
+  // ================= 主題3：樂透與賭博詐騙（15題）=================
+  {topic:"樂透與賭博詐騙", type:"choice", q:"阿公收到簡訊「恭喜您中香港六合彩大獎，先匯手續費領獎」。他該？", options:["匯手續費領獎", "這是詐騙，中獎不需先付費", "問帳號趕快匯"], answer:1, explain:"「中獎要先付手續費」是典型詐騙。真正中獎不會要你先掏錢。", difficulty:1},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"「中獎要先繳稅金/手續費」一定是詐騙，因為？", options:["真正中獎不會要你先掏錢", "稅金很高", "手續費太貴"], answer:0, explain:"中獎應是直接給獎或依法扣稅，不會要你「先匯一筆錢」才能領。先付費的就是詐騙。", difficulty:1},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"阿嬤在LINE接到「你抽中百萬大獎」，對方要她先匯3千元「保證金」。她該？", options:["匯保證金", "直接封鎖刪除", "問清楚再匯"], answer:1, explain:"要你先匯「保證金」才能領獎，必是詐騙。直接封鎖、刪除、別理會。", difficulty:1},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"「保證中獎」、「內幕明牌」這類訊息可信嗎？", options:["可信，很準", "不可信，全是詐騙誘餌", "看運氣"], answer:1, explain:"世上沒有「保證中獎」這回事。「保證中獎、內幕明牌」都是詐騙集團的誘餌。", difficulty:1},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"地下簽賭、非法六合彩組頭吸金，長輩該？", options:["小賭怡情", "不碰，非法賭博易陷詐騙與法律風險", "跟著明牌下注"], answer:1, explain:"地下簽賭、非法組頭不合法，還常捲款潛逃。長輩應遠離，避免血本無歸又觸法。", difficulty:1},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"詐騙集團說「您中了樂透，但需加入會員才能領獎」，這叫？", options:["會員好康", "誘餌式詐騙，先收會員費再消失", "正常流程"], answer:1, explain:"以「加入會員、繳會費」才能領獎，是先收錢再消失的詐騙。真中獎不會要求你繳會員費。", difficulty:2},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"阿公被拉進「投資群組」，每天有人貼「穩賺明牌」，其實是？", options:["專業分析師", "詐騙集團自導自演，營造賺錢假象", "公益教學"], answer:1, explain:"群組裡喊「穩賺」的多是詐騙集團的同夥或假帳號，自導自演營造賺錢假象，誘你上當。", difficulty:2},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"「保證獲利、穩賺不賠」的賭博或投資話術，特徵是？", options:["真的零風險", "違反常理，必是詐騙", "運氣好"], answer:1, explain:"任何投資或賭博都不可能「穩賺不賠」。這種話術違反常理，必是詐騙。", difficulty:2},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"阿嬤想下注「國外合法賭博網站」，聲稱很安全。她該？", options:["放心下注", "多數是境外非法平台，可能被騙錢且難求償", "找朋友一起玩"], answer:1, explain:"標榜「國外合法」的賭博網站多為境外非法平台，出金困難、出事難求償，切勿輕信。", difficulty:2},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"收到「中獎通知」要求提供銀行帳號、身分證影本才能匯獎金，阿公該？", options:["提供資料領獎", "拒絕，這是套取個資的手法", "先給帳號試試"], answer:1, explain:"中獎領獎不會要求你先提供帳號、身分證影本。這是套取個資的手法，切勿提供。", difficulty:2},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"「先匯一點錢才能領大獎」是詐騙的核心邏輯，正確判斷是？", options:["真中獎會直接給或依法扣稅，不會要你倒貼匯款", "匯一點沒關係", "大獎要誠意"], answer:0, explain:"真中獎是直接給獎或依法扣稅，絕不會要你「倒貼匯款」才領得到。先付費必是詐騙。", difficulty:3},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"阿公已經匯了好幾筆「領獎手續費」，詐騙集團還要他匯「保證金」，這叫？", options:["正常領獎流程", "詐騙的「連續挖錢」手法，越陷越深", "快領到了"], answer:1, explain:"詐騙集團得手後會不斷以各種名目追加，這是「連續挖錢」手法。一旦察覺就該立刻停止並報警。", difficulty:3},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"非法賭博/樂透詐騙受害後，長輩想討回錢，該？", options:["認賠", "保存證據、撥165/1950申訴並報警", "再賭一把翻身"], answer:1, explain:"受害後要保存匯款紀錄、對話截圖，撥165報案、1950申訴。切勿「再賭一把翻身」越陷越深。", difficulty:3},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"「賭博詐騙」與「一般消費爭議」最大差別是？", options:["沒有差別", "賭博詐騙涉刑事詐欺，應報警（165），而非只走消費申訴", "都一樣"], answer:1, explain:"賭博詐騙本質是刑事詐欺，應優先撥165報案；一般消費爭議才走1950申訴。兩者處理管道不同。", difficulty:3},
+  {topic:"樂透與賭博詐騙", type:"choice", q:"長輩被「樂透中獎」詐騙套出帳戶資料，最該立即做的防護是？", options:["換密碼、通知銀行、165報案、防盜刷", "裝作沒發生", "刪掉簡訊就好"], answer:0, explain:"個資、帳號外流後，要立即更換密碼、通知銀行提高警覺、打165報案，防止後續被盜刷、被冒用。", difficulty:3},
+
+  // ================= 主題4：遺產繼承詐騙（15題）=================
+  {topic:"遺產繼承詐騙", type:"choice", q:"阿公收到「您遠房親戚留了遺產，先匯手續費才能繼承」。他該？", options:["匯手續費", "遺產繼承不會要你先匯錢，這是詐騙", "問帳號快匯"], answer:1, explain:"遺產繼承不會要你「先匯手續費」。先付錢才能繼承的，必是詐騙。", difficulty:1},
+  {topic:"遺產繼承詐騙", type:"choice", q:"真有遺產繼承，法院或政府會怎麼通知？", options:["電話要求先匯款", "正式書面公文，不會電話索費", "簡訊催繳"], answer:1, explain:"繼承相關通知會以正式書面公文送達，不會用電話要求你先匯款、繳費。", difficulty:1},
+  {topic:"遺產繼承詐騙", type:"choice", q:"自稱「律師」來電說阿嬤可繼承一筆海外遺產，但要先付「公證費」。她該？", options:["付公證費", "不輕信，向正規律師/法院查證", "趕快匯款"], answer:1, explain:"「海外遺產」常是詐騙話術。要先付公證費、手續費的，都不要輕信，應向正規律師或法院查證。", difficulty:1},
+  {topic:"遺產繼承詐騙", type:"choice", q:"詐騙集團最愛用「遺產」詐騙長輩，因為？", options:["長輩普遍有積蓄且對「繼承」感興趣", "長輩沒錢", "長輩愛簽名"], answer:0, explain:"長輩通常有些積蓄，且對「突然繼承遺產、天上掉錢」的話題容易動心，成為詐騙集團鎖定對象。", difficulty:1},
+  {topic:"遺產繼承詐騙", type:"choice", q:"「天上掉下來的遺產」詐騙的第一步通常要你？", options:["先匯一筆「手續費/稅金/保證金」", "直接給你錢", "送你房子"], answer:0, explain:"這類詐騙第一步就是要你「先匯一筆費用」，之後再以各種名目追加，最後捲款消失。", difficulty:1},
+  {topic:"遺產繼承詐騙", type:"choice", q:"詐騙集團說「這是秘密繼承，不能讓其他親戚知道」。目的是？", options:["保護你", "避免你與家人商量後識破騙局", "真的保密條款"], answer:1, explain:"要你「別告訴其他親戚」是為了隔離你，避免家人提醒而識破騙局。這是危險訊號。", difficulty:2},
+  {topic:"遺產繼承詐騙", type:"choice", q:"阿公想確認是否真有繼承關係，正確管道是？", options:["聽來電者說", "向地政、法院、戶政等官方單位查證", "相信LINE訊息"], answer:1, explain:"繼承、不動產、戶籍等事項，應向地政事務所、法院、戶政機關等官方單位查證，別聽來電者一面之詞。", difficulty:2},
+  {topic:"遺產繼承詐騙", type:"choice", q:"「代辦繼承」代書說要先收高額「服務費」，阿嬤該注意什麼？", options:["放心交給代書", "確認其合法資格與收費合理性，別一次付大額", "直接付錢"], answer:1, explain:"委託代書應確認其具備合法執照、收費合理，切勿一次付大額費用，最好簽書面契約並保留憑證。", difficulty:2},
+  {topic:"遺產繼承詐騙", type:"choice", q:"詐騙集團用「遺產」詐騙，常會附帶要求你提供什麼？", options:["銀行帳號、身分證件、印章", "興趣嗜好", "生日祝福"], answer:0, explain:"詐騙集團會藉「辦繼承手續」要求你提供銀行帳號、身分證、印章，藉此進一步盜領或冒用。", difficulty:2},
+  {topic:"遺產繼承詐騙", type:"choice", q:"阿公收到「繼承通知書」要他去某處「繳費辦手續」，最穩妥做法？", options:["照通知去繳費", "先查證發文單位真偽，可打1950或問里長/家人", "帶現金去"], answer:1, explain:"收到來路不明的「繳費通知」，先查證發文單位真偽，可打1950諮詢、問里長或與家人商量，勿貿然繳費。", difficulty:2},
+  {topic:"遺產繼承詐騙", type:"choice", q:"「海外遺產繼承」詐騙的常見破綻是？", options:["要你先匯「稅金/手續費」到私人帳戶，而非正式程序", "金額太大", "時間太久"], answer:0, explain:"詐騙集團會要你把錢匯到「私人帳戶」，而非透過正式法律程序。這是最明顯的破綻。", difficulty:3},
+  {topic:"遺產繼承詐騙", type:"choice", q:"阿嬤被「繼承詐騙」騙走積蓄，法律上對方可能構成？", options:["詐欺罪", "民事借貸", "無罪"], answer:0, explain:"以虛構繼承為名騙取財物，構成刑法詐欺罪，可報警、由檢察官偵辦。", difficulty:3},
+  {topic:"遺產繼承詐騙", type:"choice", q:"真正的遺產繼承，若有稅務，是由誰依法處理？", options:["由繼承人向稅捐機關申報遺產稅，非電話索費", "詐騙集團代收", "里長收"], answer:0, explain:"遺產稅是由繼承人向稅捐機關依法申報，不會由不明人士電話代收。", difficulty:3},
+  {topic:"遺產繼承詐騙", type:"choice", q:"阿公說「對方知道我阿爸的名字和墓地」，所以是真的。這對嗎？", options:["對", "錯，個資可能外洩，詐騙集團可取得戶籍資料", "對，很可信"], answer:1, explain:"個資、戶籍資料可能外洩，詐騙集團能取得姓名、親屬等資訊，不代表就是真的繼承，仍要查證。", difficulty:3},
+  {topic:"遺產繼承詐騙", type:"choice", q:"防範「遺產繼承詐騙」，最核心的原則是？", options:["先匯錢就能領遺產", "任何「先付錢才能繼承」都是詐騙，一律查證", "相信來電"], answer:1, explain:"凡是要你「先付錢才能繼承」的，都是詐騙。一律先查證、與家人商量，切勿匯款。", difficulty:3},
+
+  // ================= 主題5：假退稅與補助詐騙（15題）=================
+  {topic:"假退稅與補助詐騙", type:"choice", q:"「國稅局」來電說阿公有退稅，要他到ATM操作領錢。阿公該？", options:["去ATM操作", "拒絕，退稅不會要你去ATM操作", "帶存摺去"], answer:1, explain:"退稅不會要你去ATM操作。凡是叫你到提款機操作的「退稅/退款」都是詐騙。", difficulty:1},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"政府退稅、退費會怎麼通知？", options:["電話要你操作提款機", "正式公文或直接撥入你帳戶", "簡訊要密碼"], answer:1, explain:"政府退稅、退費會以正式公文通知或直接撥入你的帳戶，不會用電話要你操作ATM或索取密碼。", difficulty:1},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"自稱「縣政府」說阿嬤符合「老人津貼」補助，但要先匯「代辦費」。她該？", options:["匯代辦費", "政府補助不會要你先付費，這是詐騙", "問帳號"], answer:1, explain:"政府發放補助不會要你先繳「代辦費」。先付費才能領補助的，都是詐騙。", difficulty:1},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"「退稅」或「補助」詐騙最愛叫你去哪裡操作？", options:["銀行 ATM", "菜市場", "廟口"], answer:0, explain:"詐騙集團最愛叫你去ATM提款機操作，謊稱能退稅、領補助。實際上ATM無法做這些事。", difficulty:1},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"阿公接到「健保費可以退費」電話，要他提供帳號和密碼。他該？", options:["提供資料", "不提供，掛斷並自行查證", "先給帳號"], answer:1, explain:"政府退費不會要你提供密碼。索取帳號密碼的是詐騙，應掛斷並自行查證。", difficulty:1},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"詐騙集團說「補助款已下來，但需繳保證金才能領」，破綻是？", options:["補助不用繳保證金", "保證金太少", "時間太趕"], answer:0, explain:"政府補助是直接發放，不需繳保證金。要你先繳錢才能領補助的，都是詐騙。", difficulty:2},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"阿嬤想確認自己是否符合某項老人補助，正確做法？", options:["聽來電者說", "打1999或向區公所/里長查詢", "相信簡訊"], answer:1, explain:"想確認補助資格，應打1999或向區公所、里長等官方管道查詢，別聽來電者一面之詞。", difficulty:2},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"「退稅」詐騙常要求長輩「先繳稅差」才能退，這是因為？", options:["稅制如此", "真正退稅是政府直接退，不會要你先倒貼", "手續需要"], answer:1, explain:"退稅是政府直接退給你，不會要你先「倒貼繳稅差」。要你先匯錢的都是詐騙。", difficulty:2},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"阿公到ATM要操作退稅，詐騙集團叫他按「英文介面」。這是？", options:["幫他快速退稅", "英文介面是為了讓你搞不清楚、誤操作轉帳", "正常流程"], answer:1, explain:"詐騙集團叫你切換英文介面，是為了讓你搞不清楚而誤操作、把錢轉出去。", difficulty:2},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"政府發放補助，會要求長輩提供「銀行帳號密碼」嗎？", options:["會，要密碼確認身分", "不會，只需帳號即可，絕不索取密碼", "會"], answer:1, explain:"政府發補助只需你的帳號即可，絕不會索取密碼。要密碼的就是詐騙。", difficulty:2},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"「假退稅」詐騙常假冒哪個單位來電？", options:["國稅局、健保署、縣市政府", "餐廳", "旅行社"], answer:0, explain:"詐騙集團常假冒國稅局、健保署、縣市政府等單位，謊稱退稅、退費、補助來行騙。", difficulty:3},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"阿嬤被「補助詐騙」騙走錢，除了165，還可向哪個單位申訴消費/金錢爭議？", options:["1950消保專線", "113", "104"], answer:0, explain:"涉詐騙撥165報案；涉及消費或金錢爭議也可撥1950消保專線申訴。", difficulty:3},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"真正的政府補助發放，正確的申請管道是？", options:["向主管機關書面申請，不需先繳費", "電話代辦", "匯保證金"], answer:0, explain:"政府補助是向主管機關依法書面申請，不需先繳任何費用。電話代辦、先收費的都是詐騙。", difficulty:3},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"詐騙集團用「退稅/補助」詐騙，最常用的緊迫話術是？", options:["「今天是最後一天，不辦就領不到」製造急迫感", "慢慢來", "隨你便"], answer:0, explain:"詐騙集團用「最後一天、過期作廢」等話術製造急迫感，逼你在慌亂中匯款，是典型手法。", difficulty:3},
+  {topic:"假退稅與補助詐騙", type:"choice", q:"長輩要防「假退稅補助」詐騙，最該記住的一句話是？", options:["政府不會要你先匯錢、不會索取密碼、不會要你去ATM操作", "有錢領就快", "相信電話"], answer:0, explain:"記住：政府不會要你先匯錢、不會索取密碼、不會要你去ATM操作。這三不原則能擋下大部分詐騙。", difficulty:3},
+
+  // ================= 主題6：瓦斯與水電安檢詐騙（15題）=================
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"有人按門鈴自稱「瓦斯公司檢查員」，要進屋檢查並收費。阿嬤該？", options:["開門讓他進", "先查證身分，瓦斯公司定期安檢通常不收費", "直接付錢"], answer:1, explain:"正規瓦斯公司定期安檢會事先通知、通常不收費。有人突襲按鈴要進屋收費，應先查證身分。", difficulty:1},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"自稱「自來水公司」說你家水管要換，先收訂金。阿嬤該？", options:["付訂金", "不輕信，向該公司客服查證並比較報價", "快簽約"], answer:1, explain:"詐騙集團假冒水公司上門推銷。應向公司客服查證、多方比價，別貿然付訂金、簽約。", difficulty:1},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"瓦斯、水電公司「到府安檢」會「突然」跑來收高額費用嗎？", options:["會，公家要收費", "不會，正規安檢會事先通知且不收費或僅收合理費用", "會"], answer:1, explain:"正規公司安檢會事先通知，通常不收費或僅收合理材料費。突襲收高額費用的多是詐騙。", difficulty:1},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"詐騙集團假冒水電工，最愛推銷什麼？", options:["貴到離譜的「換管線/裝濾水器/瓦斯防爆器」", "便當", "水果"], answer:0, explain:"詐騙集團假冒水電工，最愛推銷貴到離譜的換管線、濾水器、瓦斯防爆器等，趁機敲詐。", difficulty:1},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"陌生人自稱公家單位要進屋，阿公第一反應？", options:["開門", "不開門，先確認證件並打官方電話查證", "泡茶請進"], answer:1, explain:"陌生人自稱公家單位要進屋，應先要求出示證件、打官方電話查證，勿輕易開門。", difficulty:1},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"詐騙集團說「你家瓦斯漏氣，不換會爆炸」，這是？", options:["真的危險提醒", "恐嚇式推銷，製造恐慌逼你掏錢", "熱心服務"], answer:1, explain:"用「漏氣、爆炸」等字眼恐嚇，製造恐慌逼你掏錢，是常見的恐嚇式推銷手法。", difficulty:2},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"阿嬤被騙買了3萬的「瓦斯防爆器」，裝完越想越不對。她可以？", options:["認了", "若屬訪問買賣，依消保法7日內可解約退貨", "拆掉就好"], answer:1, explain:"到府推銷屬「訪問買賣」，依消費者保護法第19條，消費者有7日解約權，可無條件退貨。", difficulty:2},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"「到府安檢」詐騙常用「恐嚇＋高價材料」連環招，目的是？", options:["讓你緊張、快速掏錢", "保障安全", "做公益"], answer:0, explain:"先用恐嚇讓你緊張，再推銷高價材料，目的是讓你來不及思考就快速掏錢。", difficulty:2},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"阿公想換家裡的瓦斯管線，正確做法是？", options:["讓路邊陌生人進屋換", "找有執照的正規業者，先比價再施工", "自己亂接"], answer:1, explain:"更換瓦斯管線應找有執照的正規業者，先比價、簽約再施工，勿讓路邊陌生人進屋。", difficulty:2},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"自稱「電力公司」說你家電表異常要罰款，要你匯款。阿公該？", options:["匯款", "掛斷，電力公司不會電話要你匯款，自行查證", "問帳號"], answer:1, explain:"電力公司不會用電話要你匯款。接到這類電話應掛斷，自行打台電官方客服查證。", difficulty:2},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"「瓦斯安檢詐騙」常假冒的對象是？", options:["天然氣公司（如大台北瓦斯等）檢查員", "郵差", "送貨員"], answer:0, explain:"詐騙集團常假冒天然氣公司的檢查員上門，藉安檢名義推銷、收取高額費用。", difficulty:3},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"阿嬤被騙裝了濾水器，想主張消保法7日解約，前提是交易屬於？", options:["訪問買賣（到府推銷）", "店面購買", "朋友贈送"], answer:0, explain:"消保法第19條的7日解約權，適用於「訪問買賣」（到府推銷）與通訊交易。到府推銷裝濾水器正屬此類。", difficulty:3},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"正規瓦斯公司的「定期安全檢查」通常會？", options:["事先寄通知、免費或僅收材料費、出示證件", "突襲收高額費用", "只收現金"], answer:0, explain:"正規瓦斯公司定期安檢會事先寄通知、出示證件，通常免費或僅收合理材料費，不會突襲收高額費用。", difficulty:3},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"阿公遇到到府水電推銷，最穩妥的拒絕方式是？", options:["先讓他進屋再說", "不開門、不簽約、要證件、打客服查證", "直接付錢了事"], answer:1, explain:"面對到府推銷，最穩妥是不開門、不簽約、要求證件、打客服查證，別讓陌生人進屋。", difficulty:3},
+  {topic:"瓦斯與水電安檢詐騙", type:"choice", q:"若長輩在「到府安檢」中被強迫購買，可依哪部法律主張解約？", options:["消費者保護法第19條（訪問買賣7日解約）", "刑法", "公司法"], answer:0, explain:"到府安檢推銷屬訪問買賣，依消費者保護法第19條，消費者得於收受商品後7日內解除契約。", difficulty:3},
+
+  // ================= 主題7：送藥到府詐騙（15題）=================
+  {topic:"送藥到府詐騙", type:"choice", q:"有「藥師」來電說可以「送藥到府」，還比藥局便宜。阿嬤該？", options:["立刻訂藥", "藥品應向合法藥局/醫院取得，勿信來路不明送藥", "貪便宜下單"], answer:1, explain:"藥品應向合法藥局、醫院取得，勿信來路不明的電話送藥，可能是假藥或詐騙。", difficulty:1},
+  {topic:"送藥到府詐騙", type:"choice", q:"真正合法的藥品販售，會在什麼地方？", options:["合法藥局、藥師指示", "菜市場攤販", "路邊攤"], answer:0, explain:"藥品應在合法藥局、由藥師調劑販售。菜市場、路邊攤賣藥都不合法。", difficulty:1},
+  {topic:"送藥到府詐騙", type:"choice", q:"「送藥到府」詐騙常賣的是什麼？", options:["來路不明、誇大療效的假藥/保健食品", "便當", "蔬菜"], answer:0, explain:"送藥到府詐騙常賣來路不明、誇大療效的假藥或保健食品，藉此詐騙長輩。", difficulty:1},
+  {topic:"送藥到府詐騙", type:"choice", q:"阿公接到「免費送藥到府試吃」電話，要他給地址。他該？", options:["給地址", "不給，來路不明的藥不可信", "歡迎送來"], answer:1, explain:"來路不明的藥不可信。別輕易給地址、別接受免費試吃，以免陷入詐騙或健康風險。", difficulty:1},
+  {topic:"送藥到府詐騙", type:"choice", q:"藥品可以透過電話或網路「隨便」販售嗎？", options:["可以", "需符合法規，處方藥更須醫師處方，非任意電話推銷", "都可以"], answer:1, explain:"藥品販售須符合法規，處方藥更須醫師處方，不能任意用電話、網路隨便販售。", difficulty:1},
+  {topic:"送藥到府詐騙", type:"choice", q:"「送藥到府」詐騙最愛鎖定的對象是？", options:["有慢性病、行動不便的獨居長輩", "年輕人", "上班族"], answer:0, explain:"有慢性病、行動不便的獨居長輩，對藥品需求高、又不易出門查證，是詐騙集團最愛鎖定的對象。", difficulty:2},
+  {topic:"送藥到府詐騙", type:"choice", q:"詐騙集團說「這藥是醫生開的，但不用處方簽直接買」。這是？", options:["方便服務", "破綻，處方藥需處方，無處方兜售多是假藥", "正常"], answer:1, explain:"處方藥必須有處方籤才能取得。說「不用處方籤直接買」的，多是假藥或詐騙。", difficulty:2},
+  {topic:"送藥到府詐騙", type:"choice", q:"阿嬤想買藥，最正確的做法是？", options:["找電話推銷的便宜藥", "到合法藥局諮詢藥師，處方藥依醫師處方", "網拍隨便買"], answer:1, explain:"買藥應到合法藥局諮詢藥師，處方藥依醫師處方，切勿貪便宜找電話推銷或網拍。", difficulty:2},
+  {topic:"送藥到府詐騙", type:"choice", q:"「送藥到府」詐騙常先免費送一兩次，目的是？", options:["交朋友", "建立信任後再賣高價假藥或長期扣款", "做公益"], answer:1, explain:"先免費送建立信任，之後再賣高價假藥、誘你長期訂購扣款，是常見手法。", difficulty:2},
+  {topic:"送藥到府詐騙", type:"choice", q:"阿公收到「送藥到府」的藥，吃完不舒服，他該？", options:["繼續吃", "停用並就醫，保留藥品包裝向衛生局檢舉", "再買多一點"], answer:1, explain:"吃來路不明的藥不舒服，應立即停用、就醫，保留包裝向衛生局檢舉。", difficulty:2},
+  {topic:"送藥到府詐騙", type:"choice", q:"販售來路不明的假藥，可能觸犯什麼法？", options:["藥事法（偽藥禁藥）", "商標法", "專利法"], answer:0, explain:"販售偽藥、禁藥違反藥事法，情節嚴重可處刑罰。", difficulty:3},
+  {topic:"送藥到府詐騙", type:"choice", q:"阿嬤被「送藥到府」騙買了3萬元健康食品，若屬訪問買賣，她可？", options:["認賠", "依消保法第19條7日內解約退貨", "只能吃完"], answer:1, explain:"到府推銷屬訪問買賣，依消保法第19條，7日內可無條件解約退貨。", difficulty:3},
+  {topic:"送藥到府詐騙", type:"choice", q:"「處方藥」的正確取得方式是？", options:["醫師開處方→藥師調劑", "電話訂購", "朋友代買"], answer:0, explain:"處方藥須由醫師開立處方、藥師調劑，不能電話訂購或朋友代買。", difficulty:3},
+  {topic:"送藥到府詐騙", type:"choice", q:"長輩發現有人在社區「送藥到府」推銷假藥，可向哪個單位檢舉？", options:["衛生局/食藥署", "交通局", "教育局"], answer:0, explain:"販售假藥可向衛生局或衛生福利部食品藥物管理署（食藥署）檢舉。", difficulty:3},
+  {topic:"送藥到府詐騙", type:"choice", q:"「送藥到府」詐騙常利用長輩的什麼弱點？", options:["慢性病痛苦＋行動不便＋省錢心理", "愛運動", "愛唱歌"], answer:0, explain:"詐騙集團利用長輩慢性病痛苦、行動不便、想省錢的心理，推銷來路不明的藥品詐騙。", difficulty:3},
+
+  // ================= 主題8：老人健檢推銷（15題）=================
+  {topic:"老人健檢推銷", type:"choice", q:"有人來社區辦「免費老人健檢」，量完說你「問題很嚴重」要你買產品。阿公該？", options:["趕快買", "免費健檢常是誘餌，健康問題應找正規醫院", "買一箱"], answer:1, explain:"免費健檢常是推銷的誘餌。健康問題應找正規醫療院所，別被現場恐嚇式推銷牽著走。", difficulty:1},
+  {topic:"老人健檢推銷", type:"choice", q:"「免費健檢＋恐嚇賣產品」是什麼手法？", options:["愛心關懷", "常見的恐嚇行銷，先嚇唬再推銷", "政府福利"], answer:1, explain:"免費健檢＋恐嚇賣產品是常見的恐嚇行銷，先嚇唬你健康有問題，再逼你掏錢買高價產品。", difficulty:1},
+  {topic:"老人健檢推銷", type:"choice", q:"阿嬤想健檢，正確做法是？", options:["去路邊攤健檢", "到正規醫療院所或政府健檢", "信推銷員"], answer:1, explain:"健檢應到正規醫療院所或政府舉辦的健檢，別去來路不明的路邊攤、推銷會場。", difficulty:1},
+  {topic:"老人健檢推銷", type:"choice", q:"「免費健檢」攤位最愛出現在哪裡？", options:["菜市場、廟口、里民活動中心", "醫院", "學校"], answer:0, explain:"詐騙集團最愛在菜市場、廟口、里民活動中心等人多的地方擺「免費健檢」攤位。", difficulty:1},
+  {topic:"老人健檢推銷", type:"choice", q:"健檢發現異常，阿公該？", options:["買推銷員的產品", "帶報告去醫院找醫生複檢", "慌張亂買"], answer:1, explain:"健檢發現異常，應帶報告去醫院找醫生複檢，別在現場慌張亂買產品。", difficulty:1},
+  {topic:"老人健檢推銷", type:"choice", q:"詐騙集團辦「健檢」後，最常推銷的產品是？", options:["高價保健食品、器材、床墊", "蔬菜", "文具"], answer:0, explain:"健檢詐騙後最常推銷高價保健食品、健康器材、床墊等，趁你擔心健康時敲詐。", difficulty:2},
+  {topic:"老人健檢推銷", type:"choice", q:"「你的血管都塞住了，不買這個會中風」是？", options:["專業診斷", "恐嚇式銷售話術，未經醫師診斷不能當真", "善意提醒"], answer:1, explain:"未經醫師正式診斷，現場人員說「會中風、會出事」都是恐嚇式銷售話術，不能當真。", difficulty:2},
+  {topic:"老人健檢推銷", type:"choice", q:"阿嬤在「健檢推銷」會場被慫恿刷卡買了8萬的床墊。她可以反悔嗎？", options:["不行", "若屬訪問買賣，消保法7日內可解約", "認了"], answer:1, explain:"會場推銷若屬訪問買賣，依消保法第19條，7日內可無條件解約退貨。", difficulty:2},
+  {topic:"老人健檢推銷", type:"choice", q:"「免費健檢」現場要你「當場簽約、當場付錢」，這是要幹嘛？", options:["怕你回家想清楚後反悔", "方便你", "政府規定"], answer:0, explain:"要你「當場簽約、當場付錢」，是怕你回家想清楚、跟家人商量後反悔，屬於高壓行銷手法。", difficulty:2},
+  {topic:"老人健檢推銷", type:"choice", q:"阿公想確認某「健檢機構」是否合法，該？", options:["聽推銷員說", "查其是否有醫療院所/檢驗機構合法登記", "相信DM"], answer:1, explain:"應查證其是否有醫療院所、檢驗機構的合法登記，別只聽推銷員說或看DM。", difficulty:2},
+  {topic:"老人健檢推銷", type:"choice", q:"非醫療人員「隨意操作儀器判讀健康」可能涉及？", options:["違反醫事法規（密醫）", "沒問題", "只是服務"], answer:0, explain:"非醫療人員擅自操作儀器、判讀健康，可能違反醫事法規，涉及密醫行為。", difficulty:3},
+  {topic:"老人健檢推銷", type:"choice", q:"阿嬤被「健檢推銷」騙買高價產品，想申訴可撥哪支專線？", options:["1950消保專線", "165反詐騙專線", "兩者皆可視情況（涉詐騙用165，消費爭議用1950）"], answer:2, explain:"消費爭議可撥1950消保專線；若涉詐騙（如假醫療、恐嚇取財）可撥165。視情況選擇。", difficulty:3},
+  {topic:"老人健檢推銷", type:"choice", q:"「老人健檢推銷」常用的心理操縱是？", options:["製造健康恐慌＋從眾＋限時優惠", "誠實告知", "理性分析"], answer:0, explain:"詐騙集團常用製造健康恐慌、從眾心理（大家都買了）、限時優惠等手段操縱長輩掏錢。", difficulty:3},
+  {topic:"老人健檢推銷", type:"choice", q:"正確的「老人健康檢查」應由誰執行判讀？", options:["合格醫師", "推銷員", "志工"], answer:0, explain:"健康檢查的執行與結果判讀，應由合格醫師為之，而非推銷員或一般志工。", difficulty:3},
+  {topic:"老人健檢推銷", type:"choice", q:"長輩在健檢推銷會場被逼「簽了長期保養課程合約」，可依哪條主張？", options:["消保法第12條（定型化契約顯失公平無效）或19條訪問買賣解約", "只能認", "無解"], answer:0, explain:"若契約條款顯失公平，可依消保法第12條主張無效；若屬訪問買賣，可依第19條7日內解約。", difficulty:3},
+];
+
+</script>
+<script>
+// 8 大主題 × 各 15 題，難度遞增（前5題=1簡單，中5題=2中等，後5題=3困難）
+const ELDER_EXTRA_B = [
+
+  // ================= 主題9：宗教與廟宇捐獻（15題）=================
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"有人假裝廟方人員來募款，說捐錢可以「消災解厄」。阿嬤該？", options:["趕快捐錢", "先確認是否為正牌廟方，勿被恐嚇式募款騙", "把存款都捐"], answer:1, explain:"詐騙集團常假借廟方募款斂財。捐獻前先確認是否為合法登記的廟方，勿被「消災解厄」恐嚇話術牽著走。", difficulty:1},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"真正的寺廟/宗教團體募款，會有什麼程序？", options:["口頭恐嚇你要捐", "合法登記、開立收據、可查證", "只收現金不開單"], answer:1, explain:"合法的宗教團體募款會有合法登記、開立收據、可查證，不會用恐嚇方式逼你捐錢。", difficulty:1},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"「不捐錢會有災厄、會有報應」這種話術是？", options:["善意提醒", "恐嚇式募款，利用宗教恐懼斂財", "宗教本意"], answer:1, explain:"用「會有災厄、報應」恐嚇你捐錢，是利用宗教恐懼斂財，並非宗教本意。", difficulty:1},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"阿公在廟口被拉去「開運」買高價金紙、改運符。他該？", options:["趕快買", "理性判斷，別被斂財話術牽著走", "買一疊"], answer:1, explain:"廟口常有人以「開運、改運」名義兜售高價物品。應理性判斷，別被斂財話術牽著走。", difficulty:1},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"捐獻給宗教團體，阿嬤該注意什麼？", options:["有沒有合法立案、開收據、款項用途透明", "對方是不是很凶", "有沒有送贈品"], answer:0, explain:"捐獻前應注意該團體是否合法立案、是否開立收據、款項用途是否透明。", difficulty:1},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"詐騙集團假借「神明名義」要阿公匯款「點光明燈」。真光明燈會？", options:["由合法廟方辦理並開收據", "電話催你匯錢", "只收現金"], answer:0, explain:"點光明燈應由合法廟方辦理、開立收據，不會用電話催你匯款到私人帳戶。", difficulty:2},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"「大師說你有災，要買3萬的法器化解」是？", options:["佛法開示", "斂財話術，宗教不該用恐嚇逼你花錢", "有緣"], answer:1, explain:"用「你有災、要買法器化解」恐嚇逼你花錢，是斂財話術。宗教不該用恐嚇方式逼人掏錢。", difficulty:2},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"阿嬤被慫恿捐了大筆錢給「神壇」，事後反悔，法律上？", options:["認了", "若屬詐欺可報案（165），捐贈若受詐欺可主張撤銷", "無法可管"], answer:1, explain:"若對方以詐欺手段騙取捐獻，可撥165報案；受詐欺所為的捐贈，依法可主張撤銷。", difficulty:2},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"假宗教詐騙最愛鎖定誰？", options:["虔誠、求平安、遇挫折的長輩", "年輕人", "小孩"], answer:0, explain:"虔誠、求平安、近期遇到挫折的長輩，容易因恐懼或求心安而上當，是假宗教詐騙鎖定對象。", difficulty:2},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"「廟方」要阿公把退休金都捐出去「積功德」，還說別告訴家人。這是？", options:["真修行", "危險訊號，隔離家人＋斂財，應警覺", "考驗"], answer:1, explain:"要你捐出大筆錢、還叫你別告訴家人，是「隔離家人＋斂財」的危險訊號，務必警覺。", difficulty:2},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"合法宗教團體受捐贈，依法應？", options:["開立捐贈收據、可查證、財務透明", "收現金不認帳", "只收珠寶"], answer:0, explain:"合法宗教團體受捐贈應開立收據、可查證、財務透明，不會收現金不認帳。", difficulty:3},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"阿公被假「廟方」騙捐50萬，這可能構成什麼罪？", options:["詐欺罪", "只是信仰", "民事贈與"], answer:0, explain:"以假廟方名義騙取捐獻，構成刑法詐欺罪，可報警、由檢察官偵辦。", difficulty:3},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"「宗教斂財」與「正常捐獻」最大差別是？", options:["沒有差別", "斂財用恐嚇/詐騙/隔離家人逼你掏錢，正常捐獻是自願且可查證", "都一樣"], answer:1, explain:"宗教斂財用恐嚇、詐騙、隔離家人逼你掏錢；正常捐獻是自願、可查證、開收據。", difficulty:3},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"阿嬤想向某宮廟捐獻，最穩妥的查證方式是？", options:["查內政部/縣市政府宗教團體登記、看是否開立合法收據", "聽對方說", "看招牌多大"], answer:0, explain:"可查內政部或縣市政府宗教團體登記，確認其合法性，並看是否開立合法收據。", difficulty:3},
+  {topic:"宗教與廟宇捐獻", type:"choice", q:"長輩被宗教斂財詐騙，除了報警，還可？", options:["撥165反詐騙、1950消費申訴", "只能認", "再去捐"], answer:0, explain:"被宗教斂財詐騙，可撥165報案；涉及消費或金錢爭議也可撥1950消保專線申訴。", difficulty:3},
+
+  // ================= 主題10：農會與合作社消費（15題）=================
+  {topic:"農會與合作社消費", type:"choice", q:"有人自稱「農會專員」上門推銷高價農產品，阿公該？", options:["直接買", "查證是否真為農會人員，勿信來路不明推銷", "買一箱"], answer:1, explain:"詐騙集團常冒用農會名義推銷。應查證是否真為農會人員，勿信來路不明的上門推銷。", difficulty:1},
+  {topic:"農會與合作社消費", type:"choice", q:"農會、合作社販售的商品，會有什麼特徵？", options:["有標示、可查證來源、開立憑證", "沒標示", "只收現金不開單"], answer:0, explain:"農會、合作社的正規商品有標示、來源可查證、會開立憑證（收據/發票）。", difficulty:1},
+  {topic:"農會與合作社消費", type:"choice", q:"「農會推薦」的產品一定可信嗎？", options:["一定可信", "要查證是否真由農會背書，詐騙常冒名", "都很貴所以好"], answer:1, explain:"詐騙集團常冒用「農會推薦」名義。應查證是否真由農會背書，別盲目相信。", difficulty:1},
+  {topic:"農會與合作社消費", type:"choice", q:"阿嬤在菜市場買到「假有機」的菜，宣稱農會認證。她該？", options:["認了", "查驗有機認證標章，不實可申訴", "繼續買"], answer:1, explain:"宣稱有機應有合法有機認證標章。標示不實可向主管機關或1950申訴。", difficulty:1},
+  {topic:"農會與合作社消費", type:"choice", q:"冒用「農會」「合作社」名義賣東西，是為了？", options:["增加可信度讓你放下戒心", "交朋友", "好玩"], answer:0, explain:"冒用農會、合作社名義是為了增加可信度，讓長輩放下戒心而上當。", difficulty:1},
+  {topic:"農會與合作社消費", type:"choice", q:"詐騙集團假冒農會辦「團購」，收錢後消失，這叫？", options:["正常團購", "冒名團購詐騙", "促銷"], answer:1, explain:"假冒農會名義辦團購、收錢後消失，是冒名團購詐騙，應撥165報案。", difficulty:2},
+  {topic:"農會與合作社消費", type:"choice", q:"阿公向「合作社」買了瑕疵農機，對方不認帳。他可主張？", options:["認了", "民法物之瑕疵擔保，要求修補、減價或解約", "沒轍"], answer:1, explain:"商品有瑕疵，可依民法物之瑕疵擔保規定，要求修補、減少價金或解除契約。", difficulty:2},
+  {topic:"農會與合作社消費", type:"choice", q:"農會、合作社「消費」發生糾紛，長輩可向誰申訴？", options:["1950消保專線", "只能自認倒楣", "沒人管"], answer:0, explain:"農會、合作社消費糾紛，可撥1950消保專線申訴，尋求協助。", difficulty:2},
+  {topic:"農會與合作社消費", type:"choice", q:"「農會」推銷說「限量最後一箱，不買沒了」。這是？", options:["真實限量", "限時限量的促銷心理戰，別衝動", "真的有剩"], answer:1, explain:"「限量最後一箱」是限時限量的促銷心理戰，目的在逼你衝動購買，別被沖昏頭。", difficulty:2},
+  {topic:"農會與合作社消費", type:"choice", q:"阿嬤要確認某「合作社」是否真有其事，該？", options:["聽對方說", "查政府合作事業登記、打農會官方電話查證", "看名片"], answer:1, explain:"可查政府合作事業登記、打農會官方電話查證，別只聽對方說或看名片。", difficulty:2},
+  {topic:"農會與合作社消費", type:"choice", q:"假冒「農會」賣來路不明產品，可能違反？", options:["詐欺罪＋農產品標示相關法規", "沒違法", "只是行銷"], answer:0, explain:"假冒農會賣來路不明產品，可能構成詐欺罪，並違反農產品標示相關法規。", difficulty:3},
+  {topic:"農會與合作社消費", type:"choice", q:"阿公透過「農會直銷」買了高價保健品，若屬訪問買賣，他可？", options:["認賠", "消保法第19條7日內解約", "只能吃完"], answer:1, explain:"到府直銷屬訪問買賣，依消保法第19條，7日內可無條件解約退貨。", difficulty:3},
+  {topic:"農會與合作社消費", type:"choice", q:"「合作社消費」中，會員權益糾紛可循哪些管道？", options:["合作社法＋消保法申訴", "只能忍", "沒管道"], answer:0, explain:"合作社會員權益糾紛，可依合作社法及消保法相關規定申訴、救濟。", difficulty:3},
+  {topic:"農會與合作社消費", type:"choice", q:"長輩被冒名農會團購詐騙，最該先做？", options:["保留交易紀錄、打165/1950、通知銀行", "刪掉紀錄", "再下單"], answer:0, explain:"發現被冒名團購詐騙，應保留交易紀錄、撥165/1950、通知銀行，切勿刪除證據。", difficulty:3},
+  {topic:"農會與合作社消費", type:"choice", q:"判斷「農會/合作社」產品是否可靠的關鍵是？", options:["有無正式標示、發票收據、可驗證的來源與背書", "價格貴不貴", "包裝好不好看"], answer:0, explain:"判斷關鍵是有無正式標示、發票收據、可驗證的來源與背書，而非價格或包裝。", difficulty:3},
+
+  // ================= 主題11：高價收購古董（15題）=================
+  {topic:"高價收購古董", type:"choice", q:"有人說阿公家的老甕是「價值百萬的古董」，要幫他賣，但先收鑑定費。他該？", options:["付鑑定費", "「高價收購＋先收費」是詐騙，別輕信", "趕快賣"], answer:1, explain:"「高價收購＋先收鑑定費」是典型詐騙。真正的收購不會先跟你收費。", difficulty:1},
+  {topic:"高價收購古董", type:"choice", q:"「你的東西很值錢，但先繳手續費」通常是？", options:["好消息", "詐騙話術", "行情好"], answer:1, explain:"說你的東西很值錢、卻要你先繳手續費，是詐騙話術。真值錢不會要你倒貼。", difficulty:1},
+  {topic:"高價收購古董", type:"choice", q:"真正的古董收購，會先跟你要「鑑定費」嗎？", options:["會", "不會，正規收購是先談價，詐騙才先收費", "會"], answer:1, explain:"正規收購是先談價、簽約，不會先跟你要鑑定費。先收費的多是詐騙。", difficulty:1},
+  {topic:"高價收購古董", type:"choice", q:"阿嬤被慫恿把傳家寶交給「鑑定公司」，對方收高額鑑定費。她該？", options:["放心交出", "查證公司合法性，別急著付高額費用", "給錢"], answer:1, explain:"交出傳家寶前應查證公司合法性，別急著付高額鑑定費，避免受騙。", difficulty:1},
+  {topic:"高價收購古董", type:"choice", q:"「高價收購古董」詐騙最愛鎖定誰？", options:["家中有老物件的長輩", "年輕人", "小孩"], answer:0, explain:"家中有老物件、傳家寶的長輩，容易被「值錢古董」話術打動，是詐騙集團鎖定對象。", difficulty:1},
+  {topic:"高價收購古董", type:"choice", q:"詐騙集團說「你的古董很值錢，先交3萬保證金就幫你賣出高價」。這是？", options:["幫你賺錢", "先收費詐騙，收了錢就消失", "正常流程"], answer:1, explain:"要你先交「保證金」才幫你賣，是先收費詐騙，收了錢就消失。", difficulty:2},
+  {topic:"高價收購古董", type:"choice", q:"阿公想賣家裡的古董，正確做法？", options:["交給電話推銷的人", "找有信譽的鑑定/拍賣機構，多方比價、簽書面契約", "路邊攤賣"], answer:1, explain:"賣古董應找有信譽的鑑定/拍賣機構，多方比價、簽書面契約，別交給電話推銷的人。", difficulty:2},
+  {topic:"高價收購古董", type:"choice", q:"「古董鑑定費」詐騙的關鍵破綻是？", options:["先收高額費用、誇大價值、急著要你簽約", "費用太便宜", "時間太長"], answer:0, explain:"先收高額費用、誇大價值、急著要你簽約，都是古董鑑定詐騙的破綻。", difficulty:2},
+  {topic:"高價收購古董", type:"choice", q:"阿嬤已經付了「鑑定費」對方卻消失，她該？", options:["認賠", "保留證據，打165/1950報案申訴", "再付一筆"], answer:1, explain:"付了錢對方消失，應保留證據、撥165報案、1950申訴，切勿再付錢。", difficulty:2},
+  {topic:"高價收購古董", type:"choice", q:"「你這件價值千萬，但我們要拿去香港拍賣，先付運費」。這是？", options:["真的拍賣", "高價收購詐騙的連環收費話術", "好心"], answer:1, explain:"以「香港拍賣、先付運費」為由要錢，是高價收購詐騙的連環收費話術。", difficulty:2},
+  {topic:"高價收購古董", type:"choice", q:"古董買賣若發生「真假」糾紛，消費者可依？", options:["民法物之瑕疵擔保/詐欺主張", "沒保障", "自認"], answer:0, explain:"古董真假糾紛，可依民法物之瑕疵擔保主張權利；若對方蓄意詐騙，可提詐欺告訴。", difficulty:3},
+  {topic:"高價收購古董", type:"choice", q:"「高價收購古董」詐騙常伴隨要求長輩提供？", options:["銀行帳戶、個資，甚至再匯「保證金」", "興趣", "生日"], answer:0, explain:"詐騙集團會藉「辦手續」要求銀行帳戶、個資，甚至要你再匯保證金，務必警惕。", difficulty:3},
+  {topic:"高價收購古董", type:"choice", q:"判斷古董收購方是否可靠，可查？", options:["是否為合法登記公司、有無實體、評價如何、是否先收費", "招牌大不大", "名片多不多"], answer:0, explain:"判斷收購方可不可靠，查其是否合法登記、有無實體店面、評價、是否先收費。", difficulty:3},
+  {topic:"高價收購古董", type:"choice", q:"長輩被「高價收購」詐騙騙走保證金，可能構成？", options:["詐欺罪", "民事贈與", "無罪"], answer:0, explain:"以高價收購為名騙取保證金，構成刑法詐欺罪，可報警偵辦。", difficulty:3},
+  {topic:"高價收購古董", type:"choice", q:"防範古董收購詐騙，最核心的原則是？", options:["先交錢就能高價賣", "凡「先收費才能賣」都是詐騙，賣東西不該倒貼錢", "相信電話"], answer:1, explain:"賣東西不該倒貼錢。凡是要你「先收費才能賣」的，都是詐騙。", difficulty:3},
+
+  // ================= 主題12：網路交友詐騙（15題）=================
+  {topic:"網路交友詐騙", type:"choice", q:"阿公在LINE認識自稱「海外華僑」的朋友，說要匯錢才能見面。他該？", options:["匯錢", "這是交友詐騙，別匯錢", "相信真愛"], answer:1, explain:"網路交友認識的人要你匯錢才能見面，是典型交友詐騙，切勿匯款。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"網路交友對方「從不露面、只傳照片」，要小心什麼？", options:["是詐騙假身分", "對方害羞", "沒關係"], answer:0, explain:"從不視訊、不露面、只傳照片，很可能是盜用照片的詐騙假身分。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"對方自稱「美軍軍官/海外富豪」要跟你交往，是常見詐騙嗎？", options:["不是", "是，「假軍官/假富商」是典型交友詐騙", "不一定"], answer:1, explain:"自稱美軍軍官、海外富豪等，是典型網路交友詐騙的假身分套路。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"網路交友對方很快就「叫你寶貝、說愛你」，然後要錢。這是？", options:["真愛來得太快", "詐騙套路：先套感情再騙錢", "有緣分"], answer:1, explain:"很快就甜言蜜語、然後要錢，是「先套感情再騙錢」的詐騙套路。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"阿嬤在網路上認識的人要她「匯錢幫他投資」。她該？", options:["匯錢幫他", "拒絕，網路交友+投資+匯錢=詐騙鐵三角", "相信"], answer:1, explain:"網路交友＋投資＋匯錢，是詐騙鐵三角。遇到這種情況應拒絕並警惕。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"「殺豬盤」詐騙的手法是什麼？", options:["先長期培養感情（養豬），再誘你投資匯款（殺豬）", "賣豬肉", "農產品直銷"], answer:0, explain:"「殺豬盤」是先長期培養感情（養豬），取得信任後再誘你投資匯款（殺豬）。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"網路交友詐騙常利用長輩的什麼？", options:["寂寞、渴望陪伴的心理", "貪吃", "愛運動"], answer:0, explain:"網路交友詐騙常利用長輩寂寞、渴望陪伴的心理，先給予關懷再騙取金錢。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"對方要阿公用「虛擬貨幣」匯款說這樣比較安全。這是？", options:["貼心", "詐騙常要求用難追查的方式付款", "方便"], answer:1, explain:"詐騙集團常要求用虛擬貨幣等難追查的方式付款，目的是讓錢難以追回。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"阿嬤想確認網路交友對象真偽，該？", options:["相信照片", "要求視訊、查證身分，別輕信網路身分", "匯錢試探"], answer:1, explain:"應要求視訊、多方查證身分，別輕信網路照片與自述，更別匯錢試探。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"「網戀對象」說他「被海關扣留，要繳保釋金」。這是？", options:["緊急求救", "典型交友詐騙話術", "真的需要幫助"], answer:1, explain:"「被海關扣留、要繳保釋金」是典型交友詐騙話術，切勿匯款。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"網路交友詐騙（殺豬盤）可能構成什麼罪？", options:["詐欺罪", "妨害家庭", "只是感情糾紛"], answer:0, explain:"以交友為名詐騙金錢，構成刑法詐欺罪，可報警、由檢察官偵辦。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"阿公被「網戀對象」騙走積蓄，第一步該？", options:["等對方還", "立刻打165、保留對話紀錄、通知銀行、報警", "繼續聯絡"], answer:1, explain:"被網路交友詐騙，應立刻打165、保留對話紀錄、通知銀行、報警。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"網路交友「假身分」詐騙，最常見的破綻是？", options:["從不視訊、拒絕見面、身分背景誇張、很快就要錢", "太有禮貌", "話太多"], answer:0, explain:"從不視訊、拒絕見面、身分背景誇張（軍官/富豪）、很快就要錢，都是假身分詐騙的破綻。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"長輩在網路交友中「對方要借錢週轉」，正確應對？", options:["借", "網路認識的人借錢高機率是詐騙，拒絕並告知家人", "先借小額"], answer:1, explain:"網路認識的人開口借錢，高機率是詐騙，應拒絕並告知家人。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"防範網路交友詐騙，家人最該提醒長輩的一句話是？", options:["網路認識＋要你匯錢＝詐騙", "網路都是真愛", "多交朋友"], answer:0, explain:"記住：網路認識＋要你匯錢＝詐騙。這是最核心的防騙原則。", difficulty:3},
+
+  // ================= 主題13：保險續保詐騙（15題）=================
+  {topic:"保險續保詐騙", type:"choice", q:"有人自稱「保險公司」要阿公「續保」，要他匯款到私人帳戶。他該？", options:["匯款", "掛斷，續保應向原保險公司/業務確認，勿匯私人帳戶", "問帳號"], answer:1, explain:"續保繳費應向原保險公司確認，正規繳費是公司帳戶，絕不會要你匯私人帳戶。", difficulty:1},
+  {topic:"保險續保詐騙", type:"choice", q:"保險續保繳費，正規方式是？", options:["匯到私人帳戶", "依保單約定繳給保險公司帳戶，可查證", "交給路人"], answer:1, explain:"保險續保應依保單約定，繳給保險公司的公司帳戶，且可查證。", difficulty:1},
+  {topic:"保險續保詐騙", type:"choice", q:"「您的保單要失效了，快匯錢續保」的電話，阿嬤該？", options:["趕快匯", "先向保險公司客服確認保單狀態", "直接給錢"], answer:1, explain:"接到「保單將失效、快匯錢」的電話，應先向保險公司客服確認保單狀態，別貿然匯款。", difficulty:1},
+  {topic:"保險續保詐騙", type:"choice", q:"詐騙集團假冒保險公司，最愛用什麼話術？", options:["「保單將失效/被停效，快繳費」製造急迫", "恭喜中獎", "送禮物"], answer:0, explain:"詐騙集團最愛用「保單將失效、被停效，快繳費」製造急迫感，逼你慌亂匯款。", difficulty:1},
+  {topic:"保險續保詐騙", type:"choice", q:"阿公要確認續保資訊，正確做法？", options:["聽來電者", "打保單上的保險公司官方客服電話", "相信簡訊"], answer:1, explain:"確認續保資訊，應打保單上的保險公司官方客服電話，別聽來電者或簡訊一面之詞。", difficulty:1},
+  {topic:"保險續保詐騙", type:"choice", q:"「續保詐騙」常要求匯到「個人帳戶」而非公司帳戶，這是？", options:["方便", "破綻，正規繳費是公司帳戶", "正常"], answer:1, explain:"正規保險繳費是匯到公司帳戶，要求匯個人帳戶就是詐騙的破綻。", difficulty:2},
+  {topic:"保險續保詐騙", type:"choice", q:"阿嬤被騙匯了「續保費」，事後發現保單根本沒問題。她該？", options:["認了", "打165報案並通知銀行止付", "再匯確認"], answer:1, explain:"發現被騙，應打165報案、通知銀行試圖止付，切勿再匯款。", difficulty:2},
+  {topic:"保險續保詐騙", type:"choice", q:"保險契約的續保、繳費，消費者應看什麼？", options:["來電指示", "保單條款與保險公司的正式繳費通知", "路人建議"], answer:1, explain:"續保、繳費應看保單條款與保險公司的正式繳費通知，別聽來電指示。", difficulty:2},
+  {topic:"保險續保詐騙", type:"choice", q:"「我們推出升級方案，今天續保送大獎」的電話，阿公該？", options:["快升級", "別急，先向保險公司查證是否真有此方案", "給個資"], answer:1, explain:"接到「升級方案送大獎」的電話，別急著升級或給個資，先向保險公司查證真偽。", difficulty:2},
+  {topic:"保險續保詐騙", type:"choice", q:"詐騙集團說「保單借款利率超低，先付手續費」。這是？", options:["好康", "先收費詐騙，正規保單借款不會電話先收費", "正常"], answer:1, explain:"正規保單借款不會用電話要你先付手續費。先收費的必是詐騙。", difficulty:2},
+  {topic:"保險續保詐騙", type:"choice", q:"保險契約爭議，長輩可向哪個單位申訴？", options:["金融消費評議中心", "交通局", "沒地方"], answer:0, explain:"保險等金融消費爭議，可向「金融消費評議中心」申訴，尋求評議。", difficulty:3},
+  {topic:"保險續保詐騙", type:"choice", q:"「保險續保詐騙」假冒身分收款，可能構成？", options:["詐欺罪", "民事契約", "無罪"], answer:0, explain:"假冒保險公司收款，構成刑法詐欺罪，可報警偵辦。", difficulty:3},
+  {topic:"保險續保詐騙", type:"choice", q:"阿公的保單真到期了，正確續保方式是？", options:["依保單/公司正式通知，向保險公司繳費並索取收據", "匯私人帳戶", "交給推銷員"], answer:0, explain:"續保應依保單或公司正式通知，向保險公司繳費並索取收據，勿匯私人帳戶。", difficulty:3},
+  {topic:"保險續保詐騙", type:"choice", q:"判斷「續保來電」真偽的關鍵是？", options:["是否要你匯款到私人帳戶、是否催得急、可否向公司客服查證", "對方語氣", "號碼好不好記"], answer:0, explain:"判斷關鍵：是否要你匯私人帳戶、是否催得急、是否可向公司客服查證。", difficulty:3},
+  {topic:"保險續保詐騙", type:"choice", q:"長輩被保險詐騙騙錢，除了165，金融消費爭議還可？", options:["向金融消費評議中心申訴", "只能認", "沒管道"], answer:0, explain:"被保險詐騙，涉刑事撥165；金融消費爭議還可向金融消費評議中心申訴。", difficulty:3},
+
+  // ================= 主題14：里長與代購糾紛（15題）=================
+  {topic:"里長與代購糾紛", type:"choice", q:"有人自稱「里長」來推銷團購商品，阿嬤該？", options:["直接買", "先確認是否真里長，別因信任頭銜就掏錢", "買一箱"], answer:1, explain:"詐騙集團常冒用里長名義推銷。應先確認是否真里長，別因信任頭銜就掏錢。", difficulty:1},
+  {topic:"里長與代購糾紛", type:"choice", q:"「里長推薦」的商品一定沒問題嗎？", options:["一定沒問題", "詐騙常冒用里長名義，需查證", "都很便宜所以好"], answer:1, explain:"詐騙集團常冒用里長名義推薦，需查證真偽，別盲目相信「里長推薦」。", difficulty:1},
+  {topic:"里長與代購糾紛", type:"choice", q:"代購糾紛中，「先付錢、貨沒來」最常見的原因是？", options:["物流慢", "遇到詐騙或對方捲款消失", "天氣"], answer:1, explain:"「先付錢、貨沒來」最常見是遇到詐騙或對方捲款消失，應保留證據申訴。", difficulty:1},
+  {topic:"里長與代購糾紛", type:"choice", q:"阿公請人「代購」商品，該注意什麼？", options:["隨便找陌生人", "找可信管道、簽書面、保留紀錄", "直接匯款"], answer:1, explain:"請人代購應找可信管道、簽書面契約、保留付款與對話紀錄，別隨便找陌生人。", difficulty:1},
+  {topic:"里長與代購糾紛", type:"choice", q:"團購/代購「先收款」後消失，長輩該？", options:["認了", "保留證據、打165/1950申訴報案", "再匯一筆"], answer:1, explain:"團購代購收款後消失，應保留證據、撥165報案、1950申訴，切勿再匯款。", difficulty:1},
+  {topic:"里長與代購糾紛", type:"choice", q:"「里長」在群組揪團購，收錢後商品一直沒到。這屬於？", options:["里長好心", "可能是消費糾紛或詐騙，需查證並申訴", "正常"], answer:1, explain:"群組揪團購收錢後貨一直沒到，可能是消費糾紛或詐騙，需查證並申訴。", difficulty:2},
+  {topic:"里長與代購糾紛", type:"choice", q:"代購商品有瑕疵，賣家不處理，消費者可否主張？", options:["不行", "民法物之瑕疵擔保，要求修補/減價/解約", "認了"], answer:1, explain:"代購商品有瑕疵，可依民法物之瑕疵擔保，要求修補、減少價金或解約。", difficulty:2},
+  {topic:"里長與代購糾紛", type:"choice", q:"阿嬤在「里民團購」買到假貨，她可向誰申訴？", options:["1950消保專線", "只能忍", "沒人管"], answer:0, explain:"團購買到假貨屬消費糾紛，可撥1950消保專線申訴。", difficulty:2},
+  {topic:"里長與代購糾紛", type:"choice", q:"「代購」詐騙常用話術是？", options:["「保證正品、超低價、限時搶購」", "慢慢來", "隨便賣"], answer:0, explain:"代購詐騙常用「保證正品、超低價、限時搶購」等話術，誘你快速掏錢。", difficulty:2},
+  {topic:"里長與代購糾紛", type:"choice", q:"阿公要找人代購高價物品，最穩妥做法？", options:["交給群組陌生人", "找有信譽平台/店家、簽約、保留付款憑證", "現金面交沒憑證"], answer:1, explain:"代購高價物品應找有信譽平台/店家、簽約、保留付款憑證，別交給群組陌生人。", difficulty:2},
+  {topic:"里長與代購糾紛", type:"choice", q:"冒用「里長」名義行銷詐騙，可能構成？", options:["詐欺罪", "沒違法", "民事糾紛"], answer:0, explain:"冒用里長名義行銷詐騙，構成刑法詐欺罪，可報警偵辦。", difficulty:3},
+  {topic:"里長與代購糾紛", type:"choice", q:"代購商品「貨不符實」，消費者可依民法主張？", options:["物之瑕疵擔保（解除契約或減少價金）", "只能認", "沒保障"], answer:0, explain:"貨不符實可依民法物之瑕疵擔保，主張解除契約或減少價金。", difficulty:3},
+  {topic:"里長與代購糾紛", type:"choice", q:"判斷「里長代購」是否可信的關鍵？", options:["是否為真里長本人、有無憑證、可否退換貨", "群組人數", "圖片美不美"], answer:0, explain:"判斷關鍵：是否為真里長本人、有無付款憑證、可否退換貨。", difficulty:3},
+  {topic:"里長與代購糾紛", type:"choice", q:"長輩在團購/代購中「先匯款」的風險是？", options:["無風險", "款項難追回，對方若捲款即受害", "沒差"], answer:1, explain:"先匯款的風險是款項難追回，對方若捲款潛逃，長輩就血本無歸。", difficulty:3},
+  {topic:"里長與代購糾紛", type:"choice", q:"防範代購糾紛，最核心的原則是？", options:["先付全額最划算", "找可信管道、保留紀錄、不輕信陌生頭銜、金額大要簽約", "相信群組"], answer:1, explain:"防範代購糾紛：找可信管道、保留紀錄、不輕信陌生頭銜、金額大要簽書面契約。", difficulty:3},
+
+  // ================= 主題15：樂齡課程契約（15題）=================
+  {topic:"樂齡課程契約", type:"choice", q:"阿嬤報名「樂齡課程」，繳了高額學費但課程一直不開。她該？", options:["認了", "可主張退費/申訴，課程契約應保障權益", "繼續等"], answer:1, explain:"繳費後課程不開，可主張退費、向消保官申訴，課程契約應保障消費者權益。", difficulty:1},
+  {topic:"樂齡課程契約", type:"choice", q:"報名課程前，阿公該先看清楚什麼？", options:["廣告就好", "契約內容、退費規定、上課條件", "招牌"], answer:1, explain:"報名前應先看清楚契約內容、退費規定、上課條件，別只看廣告。", difficulty:1},
+  {topic:"樂齡課程契約", type:"choice", q:"「樂齡課程」簽約時，對方要你「當場繳清全額」。你該？", options:["快繳", "別急，看清楚契約與退費條款再決定", "刷卡"], answer:1, explain:"簽約時要你當場繳清全額，別急著付，先看清楚契約與退費條款再決定。", difficulty:1},
+  {topic:"樂齡課程契約", type:"choice", q:"課程契約中「不得退費」的條款，一定有效嗎？", options:["一定有效", "不一定，顯失公平的定型化契約條款可能無效（消保法第12條）", "都有效"], answer:1, explain:"定型化契約中「不得退費」等顯失公平的條款，依消保法第12條可能無效。", difficulty:1},
+  {topic:"樂齡課程契約", type:"choice", q:"阿公想上樂齡課，正確第一步？", options:["先繳錢卡位", "查機構合法性、課程內容、退費規定", "聽推銷"], answer:1, explain:"上樂齡課第一步應查機構合法性、課程內容、退費規定，別急著繳錢卡位。", difficulty:1},
+  {topic:"樂齡課程契約", type:"choice", q:"「報名就送大禮、限今天」的課程促銷，阿嬤該？", options:["快報名", "別被限時優惠衝昏頭，先了解契約內容", "刷卡"], answer:1, explain:"「報名送大禮、限今天」是促銷話術，別被沖昏頭，先了解契約內容再決定。", difficulty:2},
+  {topic:"樂齡課程契約", type:"choice", q:"課程開到一半，業者突然倒閉，已繳學費怎麼辦？", options:["認了", "可向消保官申訴，主張退還未上課程費用", "沒救"], answer:1, explain:"業者倒閉，可向消保官申訴，主張退還未上課程部分的費用。", difficulty:2},
+  {topic:"樂齡課程契約", type:"choice", q:"樂齡課程「定型化契約」中，消費者應特別注意？", options:["退費機制、解約條件、是否有不合理的終止條款", "贈品", "教室裝潢"], answer:0, explain:"定型化契約應特別注意退費機制、解約條件、是否有不合理的終止條款。", difficulty:2},
+  {topic:"樂齡課程契約", type:"choice", q:"阿公簽了課程契約想解約，對方說「簽了就不能退」。這合理嗎？", options:["合理", "不合理，需看契約是否違反消保法強制規定或顯失公平", "合理，認了"], answer:1, explain:"「簽了就不能退」未必合理，需看契約是否違反消保法強制規定或顯失公平。", difficulty:2},
+  {topic:"樂齡課程契約", type:"choice", q:"「終身課程卡、一次繳20萬」的樂齡課程，阿嬤該？", options:["快買", "高度警惕，金額大、期間長、風險高，需審慎並保留契約", "刷卡"], answer:1, explain:"一次繳20萬的終身課程，金額大、期間長、風險高，應高度警惕、審慎評估並保留契約。", difficulty:2},
+  {topic:"樂齡課程契約", type:"choice", q:"課程契約條款「學員不得退費、業者得任意變更課程」，依消保法可能？", options:["顯失公平而無效（第12條）", "完全有效", "沒影響"], answer:0, explain:"「不得退費、業者得任意變更」等顯失公平條款，依消保法第12條可能無效。", difficulty:3},
+  {topic:"樂齡課程契約", type:"choice", q:"阿公被「樂齡課程」業者慫恿辦了分期貸款繳學費，這是？", options:["方便", "高風險，課程＋貸款糾紛複雜，需謹慎", "好康"], answer:1, explain:"慫恿你辦分期貸款繳學費，風險很高，一旦課程出問題，貸款糾紛更複雜，需謹慎。", difficulty:3},
+  {topic:"樂齡課程契約", type:"choice", q:"課程消費爭議，長輩可向哪個單位申訴？", options:["1950消保專線/教育局（補習教育主管機關）", "只能忍", "沒地方"], answer:0, explain:"課程消費爭議可撥1950消保專線，補習類課程並可向教育局申訴。", difficulty:3},
+  {topic:"樂齡課程契約", type:"choice", q:"簽課程契約時，最該保留什麼證據？", options:["契約書、繳費收據、廣告文宣、對話紀錄", "贈品", "名片"], answer:0, explain:"簽約時應保留契約書、繳費收據、廣告文宣、對話紀錄，作為日後申訴證據。", difficulty:3},
+  {topic:"樂齡課程契約", type:"choice", q:"判斷「樂齡課程」機構是否可靠，關鍵是？", options:["有無合法立案、契約是否公平、退費規定是否合理", "招牌多大", "業務多會講"], answer:0, explain:"判斷機構是否可靠，看有無合法立案、契約是否公平、退費規定是否合理。", difficulty:3},
+
+  // ================= 主題16：行動支付陷阱（15題）=================
+  {topic:"行動支付陷阱", type:"choice", q:"有人說要「幫阿公設定行動支付」，卻要他的密碼和驗證碼。阿公該？", options:["給密碼", "拒絕，密碼/驗證碼絕不能給別人", "讓對方操作"], answer:1, explain:"密碼、驗證碼絕不能給任何人。有人索取就是詐騙，應拒絕。", difficulty:1},
+  {topic:"行動支付陷阱", type:"choice", q:"「驗證碼」可以告訴別人嗎？", options:["可以，方便", "絕不能，驗證碼等於你的授權，給了會被盜刷", "可以給朋友"], answer:1, explain:"驗證碼（OTP）等於你的付款授權，給了別人就會被盜刷，絕不能透露。", difficulty:1},
+  {topic:"行動支付陷阱", type:"choice", q:"掃了來路不明的QR Code，可能發生什麼？", options:["沒差", "可能被導到釣魚網站、被盜個資或扣款", "只是好玩"], answer:1, explain:"掃來路不明的QR Code，可能被導到釣魚網站、被盜個資或直接扣款。", difficulty:1},
+  {topic:"行動支付陷阱", type:"choice", q:"阿嬤收到「您有包裹要付款，掃碼支付」的簡訊。她該？", options:["掃碼付款", "先查證是否有包裹、連結是否官方", "直接點"], answer:1, explain:"收到「包裹付款」簡訊，應先查證是否真有包裹、連結是否官方，別直接掃碼付款。", difficulty:1},
+  {topic:"行動支付陷阱", type:"choice", q:"行動支付的「密碼」該怎麼設定？", options:["用生日好記", "設複雜密碼、不隨便告訴他人、定期更新", "用1234"], answer:1, explain:"行動支付密碼應設複雜、不隨便告訴他人、定期更新，別用生日、1234等簡單密碼。", difficulty:1},
+  {topic:"行動支付陷阱", type:"choice", q:"詐騙集團要阿公用「行動支付」轉帳給「解除分期」。這是？", options:["幫他解決問題", "詐騙，行動支付轉帳無法解除分期", "正常"], answer:1, explain:"行動支付轉帳無法「解除分期」。凡是叫你轉帳解除分期的，都是詐騙。", difficulty:2},
+  {topic:"行動支付陷阱", type:"choice", q:"「幫你領補助，掃這個QR碼並輸入密碼」是？", options:["政府服務", "詐騙，掃碼＋輸入密碼可能直接扣款", "好心"], answer:1, explain:"要你掃碼＋輸入密碼的「領補助」是詐騙，可能直接扣款。", difficulty:2},
+  {topic:"行動支付陷阱", type:"choice", q:"阿公收到陌生連結「您的帳戶異常，點擊驗證」。他該？", options:["點擊", "不點，釣魚連結會盜個資/帳號，直接向官方查證", "輸入密碼"], answer:1, explain:"陌生「帳戶異常」連結多是釣魚網站，會盜個資、帳號，應不點、直接向官方查證。", difficulty:2},
+  {topic:"行動支付陷阱", type:"choice", q:"行動支付綁定銀行帳戶後，長輩最該注意？", options:["帳號密碼、驗證碼不外流，設定交易通知", "隨便分享", "不用管"], answer:0, explain:"綁定帳戶後，應注意帳號密碼、驗證碼不外流，並設定交易通知即時掌握扣款。", difficulty:2},
+  {topic:"行動支付陷阱", type:"choice", q:"「朋友」用LINE要阿嬤「轉一筆錢應急」，還發了收款連結。她該？", options:["直接轉", "先電話確認本人，防帳號被盜", "點連結"], answer:1, explain:"朋友LINE要你轉錢，應先電話確認本人，防止對方帳號被盜而假冒借錢。", difficulty:2},
+  {topic:"行動支付陷阱", type:"choice", q:"行動支付被盜刷，長輩第一步該？", options:["認了", "立刻通知支付業者/銀行止付、掛失、報警165", "刪APP"], answer:1, explain:"發現被盜刷，應立刻通知支付業者/銀行止付、掛失，並撥165報警。", difficulty:3},
+  {topic:"行動支付陷阱", type:"choice", q:"「釣魚簡訊」最常見的破綻是？", options:["網址近似官方但有小差異、催得急、要輸入個資/密碼", "太長", "有表情符號"], answer:0, explain:"釣魚簡訊破綻：網址近似官方但有差異、催得急、要求輸入個資或密碼。", difficulty:3},
+  {topic:"行動支付陷阱", type:"choice", q:"阿公想用行動支付，最安全的使用習慣是？", options:["只在官方APP/商店、不點陌生連結、不透露驗證碼、開啟通知", "隨意掃碼", "密碼存手機"], answer:0, explain:"安全習慣：只在官方APP/商店操作、不點陌生連結、不透露驗證碼、開啟交易通知。", difficulty:3},
+  {topic:"行動支付陷阱", type:"choice", q:"長輩被行動支付詐騙騙錢，除了165，還可？", options:["通知支付平台申訴、1950消費申訴", "只能認", "沒管道"], answer:0, explain:"被行動支付詐騙，可撥165報案、通知支付平台申訴，消費爭議亦可撥1950。", difficulty:3},
+  {topic:"行動支付陷阱", type:"choice", q:"防範行動支付陷阱，最核心的一句話是？", options:["密碼、驗證碼、OTP絕不給任何人，不掃陌生碼、不點陌生連結", "有便宜就付", "相信簡訊"], answer:0, explain:"記住：密碼、驗證碼、OTP絕不給任何人，不掃陌生碼、不點陌生連結。", difficulty:3},
+];
+
+</script>
+<script>
+const ADULT_EXTRA_A = [
+  // ---------- 主題1：網路直播購物 ----------
+  {topic:"網路直播購物", type:"choice", q:"深夜直播主喊「最後3組！錯過再等一年！」阿宏腦波弱立刻+1，隔天卻看到同款庫存還有800件。這直播主最可能違反？", options:["沒違法，只是行銷話術","消保法第22條廣告內容應真實之義務","刑法詐欺罪"], answer:1, explain:"消保法第22條規定企業經營者應確保廣告內容真實，用「數量稀少」等不實話術誤導消費者，即屬引人錯誤之表示。", difficulty:1},
+  {topic:"網路直播購物", type:"choice", q:"直播購物屬於「通訊交易」，消費者原則上享有幾天的無條件解除契約期？", options:["3天","7天","14天"], answer:1, explain:"消保法第19條，通訊交易消費者收受商品後7日內，得不附理由退回商品或解除契約。", difficulty:1},
+  {topic:"網路直播購物", type:"choice", q:"直播主拍胸脯保證「純金打造」的手錶，阿宏媽收到卻是鍍金貨。企業經營者應負什麼責任？", options:["消費者沒問清楚，自認倒楣","依消保法第22條負不低於廣告內容之義務","只能要求直播主口頭道歉"], answer:1, explain:"消保法第22條，企業經營者對消費者所負義務不得低於廣告內容，應提供符合「純金」宣稱之商品或負賠償責任。", difficulty:1},
+  {topic:"網路直播購物", type:"choice", q:"你匯款到直播主「個人帳戶」後，直播主人間蒸發。第一步該做什麼？", options:["立即報警並撥打165反詐騙專線","等他回覆","只能認賠"], answer:0, explain:"匯款至個人帳戶後失聯，極可能涉詐欺，應立即報警、撥打165，並保留匯款紀錄向1950申訴。", difficulty:1},
+  {topic:"網路直播購物", type:"choice", q:"直播主說「全新正品」，收到的卻是二手翻新機。消費者可以主張？", options:["直播購物沒保障，認了","解除契約要求退貨退款","只能要求補寄保護貼"], answer:1, explain:"商品與廣告不符，消費者得依消保法第19條7日內退貨，或主張債務不履行解除契約退費。", difficulty:1},
+  {topic:"網路直播購物", type:"choice", q:"直播購物的「7日猶豫期」，從什麼時候開始起算？", options:["下單付款當天","收受商品後次日起算","直播結束當天"], answer:1, explain:"消保法第19條，自「收受商品或接受服務後」次日起算7日，而非下單或付款日。", difficulty:2},
+  {topic:"網路直播購物", type:"choice", q:"直播間賣的「生鮮水果」，阿宏收到發現發霉。7日無條件退貨一定適用嗎？", options:["不適用，生鮮一律不能退","生鮮屬易腐敗商品，可能排除7日無條件退貨，但可主張瑕疵擔保","一定可以無條件退"], answer:1, explain:"依通訊交易解除權合理例外情事，易於腐敗之商品可能排除7日無條件退貨；但商品有瑕疵仍可依民法瑕疵擔保主張求償。", difficulty:2},
+  {topic:"網路直播購物", type:"choice", q:"直播主宣稱保健食品「政府認證、保證抗癌」。這廣告最可能涉及？", options:["完全合法","食品不得宣稱療效，違反食品安全衛生管理法及廣告真實義務","只是誇飾沒問題"], answer:1, explain:"食品廣告不得宣稱醫療效能，違者違反食品安全衛生管理法，同時違反消保法廣告真實義務。", difficulty:2},
+  {topic:"網路直播購物", type:"choice", q:"阿宏媽看直播買了「一週瘦10公斤」產品，吃了沒效還拉肚子。她該如何自救？", options:["繼續吃，可能還沒見效","蒐集廣告與交易證據、保留就醫紀錄，向1950申訴","私訊直播主吵架"], answer:1, explain:"應保留廣告、交易紀錄與就醫證明，向消保單位或1950申訴，並可依消保法第7條請求損害賠償。", difficulty:2},
+  {topic:"網路直播購物", type:"choice", q:"直播平台沒顯示「賣家名稱、聯絡方式、退貨規則」，這可能違反？", options:["企業經營者應揭露交易資訊之義務","沒有任何問題","只是介面排版問題"], answer:0, explain:"通訊交易應充分揭露賣家身分、聯絡方式與退換貨規範，否則違反消保法及相關定型化契約應記載事項。", difficulty:2},
+  {topic:"網路直播購物", type:"choice", q:"你直播下單後，賣家說「已拆封就不能退」。依消保法這主張成立嗎？", options:["成立，拆封就不能退","原則上7日內仍可退，除非屬合理例外情事","完全看賣家心情"], answer:1, explain:"消保法第19條7日內得不附理由退貨，賣家不得單以「已拆封」拒絕，除非屬衛生用品等合理例外且已事先揭示。", difficulty:3},
+  {topic:"網路直播購物", type:"choice", q:"直播主自稱「代購」，說「代購不適用7天退貨」。這說法正確嗎？", options:["正確，代購都不可退","若以營利為目的常態販售，仍屬企業經營者，應適用消保法","代購一律可退"], answer:1, explain:"若代購者以營利為目的、反覆銷售，仍屬消保法之企業經營者，依法應適用通訊交易解除權。", difficulty:3},
+  {topic:"網路直播購物", type:"choice", q:"直播競標「得標」後你反悔不買，賣家要求賠償。這合理嗎？", options:["競標本質是要約引誘，須視契約是否成立而定","一定合理，得標就是契約","一定不合理"], answer:0, explain:"網路競標性質需依個案判斷契約是否成立，單純「得標」未付款未必當然成立買賣契約，仍應視平台規則與意思表示而定。", difficulty:3},
+  {topic:"網路直播購物", type:"choice", q:"直播主販售「盜版名牌包」，阿宏明知是仿冒還購買，事後被查獲。他的責任是？", options:["完全沒責任","可能涉及商標法相關民事或刑事責任","說不知道就沒事"], answer:1, explain:"明知盜版仍購買，可能涉及商標法相關責任；消費者應拒絕購買來源不明或明顯仿冒之商品。", difficulty:3},
+  {topic:"網路直播購物", type:"choice", q:"綜合題：下列哪個「網路直播購物」權益敘述最正確？", options:["直播購物沒有鑑賞期","通訊交易原則享7日猶豫期，但應留意易腐敗等合理例外與廣告真實性","只要是直播買的都不能退"], answer:1, explain:"網路直播購物屬通訊交易，原則上有7日猶豫期，但需注意易腐敗、已拆封等合理例外，並依廣告內容主張權利。", difficulty:3},
+
+  // ---------- 主題2：寵物買賣糾紛 ----------
+  {topic:"寵物買賣糾紛", type:"choice", q:"阿宏爸花3萬買了隻「純種柴犬」，回家發現混了土狗。他可以主張？", options:["寵物買賣不受保障","主張物之瑕疵擔保，解除契約或減少價金","只能送人"], answer:1, explain:"買賣標的與約定「純種」不符，屬瑕疵，依民法第354條、359條可解除契約或請求減少價金。", difficulty:1},
+  {topic:"寵物買賣糾紛", type:"choice", q:"寵物店買的幼犬，一周內因「犬瘟」死亡。店家該負責嗎？", options:["該，通常契約有健康保固，可要求退費或換寵物","不該，賣出就沒責任","看緣分"], answer:0, explain:"寵物買賣多約定數日健康保固期，若寵物因先天疾病短期內死亡，消費者得依契約及民法瑕疵擔保求償。", difficulty:1},
+  {topic:"寵物買賣糾紛", type:"choice", q:"買寵物時，店家沒提供「買賣契約書」和「寵物健康證明」。消費者該？", options:["直接付錢帶走","要求提供書面契約與健康證明，保障自身權益","現場口頭說好就好"], answer:1, explain:"寵物買賣應簽訂書面契約、取得健康證明，載明保固與瑕疵責任，口頭承諾日後難以舉證。", difficulty:1},
+  {topic:"寵物買賣糾紛", type:"choice", q:"網路社團買寵物，賣家說「先匯款再寄送」，匯款後賣家失聯。這最可能是？", options:["正常交易流程","詐騙，應報警並撥165","賣家太忙"], answer:1, explain:"要求先全額匯款再寄送、且事後失聯，屬典型寵物詐騙，應報警、撥165並保留對話紀錄。", difficulty:1},
+  {topic:"寵物買賣糾紛", type:"choice", q:"買回來的貓咪其實是「來路不明的走私貓」，無晶片無來源證明。消費者應？", options:["認了","拒絕購買無來源證明之動物，並可向主管機關檢舉","養大再說"], answer:1, explain:"走私動物涉及檢疫與來源不明風險，消費者應拒絕購買，並向動保及檢疫機關檢舉。", difficulty:1},
+  {topic:"寵物買賣糾紛", type:"choice", q:"寵物店買狗簽約時，店家拿出的契約字超小、條款不利消費者。這可能涉及？", options:["定型化契約條款顯失公平而無效","沒問題","消費者自己沒看清楚"], answer:0, explain:"定型化契約條款若違反誠信原則、顯失公平，依消保法第12條及民法第247條之1可能無效。", difficulty:2},
+  {topic:"寵物買賣糾紛", type:"choice", q:"買寵物發現「性別不對」——說好公的送來母的。消費者可以？", options:["要求換回約定之寵物或解約退款","忍一忍","自己再買一隻"], answer:0, explain:"給付與約定不符屬不完全給付，消費者得依民法要求換回約定之寵物，或解除契約請求退款。", difficulty:2},
+  {topic:"寵物買賣糾紛", type:"choice", q:"寵物店宣稱「已打三劑疫苗」，卻拿不出施打紀錄。消費者該？", options:["相信口頭保證","要求提供疫苗施打證明，否則視為瑕疵可求償","自己腦補"], answer:1, explain:"疫苗施打屬可查證之事實，店家應提供證明；無法證明者，消費者得主張瑕疵並要求補正或求償。", difficulty:2},
+  {topic:"寵物買賣糾紛", type:"choice", q:"買寵物的「訂金」付了，寵物還沒交付就反悔，訂金能退嗎？", options:["一定不能退","視契約約定與是否有可歸責事由而定，未約定可能應返還","一定可以全退"], answer:1, explain:"訂金返還依契約約定及是否可歸責而定；若契約未明確約定沒收條款，消費者可主張返還。", difficulty:2},
+  {topic:"寵物買賣糾紛", type:"choice", q:"寵物用品店賣的飼料「發霉變質」，害狗狗拉肚子。消費者可以？", options:["自認倒楣","主張商品瑕疵，請求退費並賠償獸醫費","把飼料丟掉就好"], answer:1, explain:"飼料變質屬商品瑕疵，消費者可依消保法第7條及民法請求退費與損害賠償（含獸醫費）。", difficulty:2},
+  {topic:"寵物買賣糾紛", type:"choice", q:"寵物美容店把狗狗「剃傷」還感染。消費者可以主張？", options:["店家應負損害賠償責任，可求償醫藥費","自認倒楣","換一家就好"], answer:0, explain:"寵物美容服務造成寵物受傷，屬債務不履行或侵權行為，可請求賠償醫藥費等損害。", difficulty:3},
+  {topic:"寵物買賣糾紛", type:"choice", q:"寵物旅館收費高昂，寄宿期間狗狗卻「失蹤」。旅館該？", options:["只退住宿費","應負保管責任並賠償寵物損失","說不關他的事"], answer:1, explain:"寵物寄宿成立寄託契約，旅館負善良管理人注意義務，寵物遺失應負賠償責任。", difficulty:3},
+  {topic:"寵物買賣糾紛", type:"choice", q:"買寵物時店家用「話術」誇大血統價值哄抬價格，事後發現名不副實。消費者可以？", options:["主張店家廣告不實、解除契約或求償","只能自認眼光差","怪自己太衝動"], answer:0, explain:"血統、品種屬買賣重要資訊，店家不實吹噓構成詐欺或瑕疵，可主張解除契約或請求賠償。", difficulty:3},
+  {topic:"寵物買賣糾紛", type:"choice", q:"領養「免費」寵物，卻被要求付高額「認養費、手續費」。這合理嗎？", options:["合理，免費只是噱頭","應釐清費用項目，避免假領養真販售","一定不合理"], answer:1, explain:"領養與販售不同，應釐清費用是否合理；以「免費領養」名義收取不合理費用，可能構成變相販售或詐欺。", difficulty:3},
+  {topic:"寵物買賣糾紛", type:"choice", q:"綜合題：下列哪個寵物買賣的消費者權益觀念正確？", options:["買寵物不用簽約","應簽書面契約、確認健康證明與保固、保留證據以主張瑕疵擔保","口頭承諾最有保障"], answer:1, explain:"寵物買賣應簽書面契約、取得健康證明、確認保固條款並保留證據，遇瑕疵可依民法及消保法求償。", difficulty:3},
+
+  // ---------- 主題3：月子中心契約 ----------
+  {topic:"月子中心契約", type:"choice", q:"月子中心收了訂金後，你因故取消，訂金能全退嗎？", options:["一定不能退","應依定型化契約退費比例規定處理，全額沒收可能不合理","一定全退"], answer:1, explain:"月子中心訂金退費應依衛福部公告之定型化契約應記載及不得記載事項辦理，全額沒收可能顯失公平。", difficulty:1},
+  {topic:"月子中心契約", type:"choice", q:"月子中心廣告說「五星級護理、24小時專人」，實際護理人員不足。這可能構成？", options:["廣告不實","沒有問題","只是宣傳"], answer:0, explain:"護理人力與服務屬重要契約內容，廣告誇大不實者，消費者可依消保法第22條主張權利。", difficulty:1},
+  {topic:"月子中心契約", type:"choice", q:"簽約前，月子中心沒給契約審閱，就要你先付大筆訂金。消費者該？", options:["直接付","要求契約審閱期並詳閱條款再簽","閉眼簽"], answer:1, explain:"定型化契約應有合理審閱期間，消費者有權先詳閱條款，業者不得拒絕或催促。", difficulty:1},
+  {topic:"月子中心契約", type:"choice", q:"入住月子中心，實際房型與簽約時不同（大房變小房）。消費者可以？", options:["要求依約提供房型或解約退款","忍一忍","加價換回"], answer:0, explain:"房型與契約不符屬不完全給付，消費者可要求依約履行或解除契約退款。", difficulty:1},
+  {topic:"月子中心契約", type:"choice", q:"月子中心「坐月子餐」食材不新鮮，媽媽吃了腸胃炎。中心該？", options:["不用負責","應負賠償責任，可求償醫藥費","退一餐的錢就好"], answer:1, explain:"月子餐屬服務內容，食安問題造成損害，中心應負賠償責任，消費者得求償醫藥費等損失。", difficulty:1},
+  {topic:"月子中心契約", type:"choice", q:"月子中心契約條款寫「消費者中途解約，訂金與已付費用全數沒收」。這條款？", options:["可能因顯失公平而無效","完全有效","看中心心情"], answer:0, explain:"中途解約沒收全部費用可能違反誠信原則、顯失公平，依消保法第12條可能無效，應按實際天數比例退費。", difficulty:2},
+  {topic:"月子中心契約", type:"choice", q:"月子中心要求「現金一次付清」才給優惠，拒絕分期或刷卡。這有問題嗎？", options:["沒問題，各憑本事","可能涉及不合理交易條件，應審慎評估","一定違法"], answer:1, explain:"要求一次付清現金、排除多元付款方式，可能增加消費者風險，應審慎並確認業者是否屬合法立案機構。", difficulty:2},
+  {topic:"月子中心契約", type:"choice", q:"月子中心宣稱「有專業護理師駐點」，實際上只有保母。消費者可以？", options:["主張廣告不實、解除契約或求償","自認倒楣","安慰自己"], answer:0, explain:"護理師駐點屬廣告重要內容，名實不符構成廣告不實，可主張解除契約或請求賠償。", difficulty:2},
+  {topic:"月子中心契約", type:"choice", q:"月子中心「嬰兒室」感染管控不佳，寶寶集體發燒。消費者可以？", options:["自行帶走就算了","主張中心違反照護義務，請求賠償並向衛生單位申訴","怪自己抵抗力差"], answer:1, explain:"嬰兒照護具高度注意義務，感染管控疏失造成損害，消費者得請求賠償並向主管機關申訴。", difficulty:2},
+  {topic:"月子中心契約", type:"choice", q:"簽月子中心契約時，哪些是「應記載事項」應特別留意？", options:["護理人員資格、收退費標準、服務內容","牆壁顏色","老闆星座"], answer:0, explain:"應留意護理人員資格、收退費標準、服務內容、退費規定等應記載事項，保障自身權益。", difficulty:2},
+  {topic:"月子中心契約", type:"choice", q:"月子中心突然「無預警歇業」，你預付的費用拿不回來。該？", options:["認賠","向消保官申訴、報案，並可向信託或履約保證機構主張","等它重開"], answer:1, explain:"預付型消費遇無預警歇業，應申訴、報案，並確認是否有信託或履約保證機制可請求返還。", difficulty:3},
+  {topic:"月子中心契約", type:"choice", q:"月子中心契約中「不得任意退費」的條款，法律上效力如何？", options:["一律無效","若違反誠信、顯失公平者無效","一律有效"], answer:1, explain:"定型化契約條款違反誠信原則、對消費者顯失公平者無效（消保法第12條），應個案認定。", difficulty:3},
+  {topic:"月子中心契約", type:"choice", q:"月子中心提供的「醫療行為」如嬰兒黃疸照護，實際是非法執行醫療。消費者該？", options:["向衛生主管機關檢舉並求償","裝作不知道","謝謝他們"], answer:0, explain:"未依法執行之醫療行為涉違法，應向衛生主管機關檢舉，並就損害請求賠償。", difficulty:3},
+  {topic:"月子中心契約", type:"choice", q:"因嬰兒早產需延後入住，月子中心卻拒絕順延、要沒收訂金。合理嗎？", options:["合理，契約就是契約","不可歸責於消費者之事由，應協商順延或退費","看中心規定"], answer:1, explain:"不可歸責於消費者之事由（如早產），應協商順延或依約退費，全額沒收可能顯失公平。", difficulty:3},
+  {topic:"月子中心契約", type:"choice", q:"綜合題：下列哪個月子中心消費觀念最正確？", options:["付了錢就不用管","簽約前詳閱契約、確認收退費與護理人力、保留證據，遇爭議申訴","口頭談好就好"], answer:1, explain:"月子中心屬預付型高額消費，應詳閱契約、確認收退費標準與護理人力、保留證據，遇爭議向1950申訴。", difficulty:3},
+
+  // ---------- 主題4：幼教與托育契約 ----------
+  {topic:"幼教與托育契約", type:"choice", q:"幼兒園要家長簽約時，沒給契約書就先收註冊費。家長該？", options:["要求先給契約書、審閱後再付費","直接付錢","閉眼簽"], answer:0, explain:"定型化契約應提供審閱，家長有權先詳閱契約條款，再決定是否簽約付費。", difficulty:1},
+  {topic:"幼教與托育契約", type:"choice", q:"孩子因故退托，幼兒園說「註冊費不退、還收違約金」。合理嗎？", options:["一定合理","退費應依定型化契約與退費規定辦理，全額沒收可能不合理","看園長心情"], answer:1, explain:"幼托退費應依定型化契約及相關規定比例辦理，全額沒收或高額違約金可能顯失公平。", difficulty:1},
+  {topic:"幼教與托育契約", type:"choice", q:"托育中心師生比嚴重超標，一個老師顧二十個小孩。家長可以？", options:["主張違反規定、影響照顧品質，可申訴","沒關係","自己多去看看"], answer:0, explain:"師生比超標違反托育規範，家長得向主管機關申訴，並主張中心未依約提供合格照顧服務。", difficulty:1},
+  {topic:"幼教與托育契約", type:"choice", q:"幼兒園說「要入學先買我們指定的教材和制服」。這合理嗎？", options:["合理，統一大宗","搭售不合理，應可選擇是否購買","看園方"], answer:1, explain:"強制搭售指定教材、制服，剝奪消費者選擇權，可能構成不合理交易條件，家長得拒絕。", difficulty:1},
+  {topic:"幼教與托育契約", type:"choice", q:"孩子在托兒所被不當管教受傷，園方推託。家長可以？", options:["主張園方違反照護義務，求償並申訴","忍氣吞聲","轉學就好"], answer:0, explain:"托育機構對受託幼童負有照護義務，不當管教造成損害應負賠償責任，並應向主管機關申訴。", difficulty:1},
+  {topic:"幼教與托育契約", type:"choice", q:"托育契約中「家長不得因任何理由退費」的條款，效力如何？", options:["一律有效","可能因顯失公平而無效","一律無效"], answer:1, explain:"剝奪消費者退費權、顯失公平之定型化契約條款，依消保法第12條可能無效。", difficulty:2},
+  {topic:"幼教與托育契約", type:"choice", q:"才藝班收了整學期學費，上兩堂課就無預警停業。家長該？", options:["認賠","申訴並要求返還未上課之費用","等復課"], answer:1, explain:"預付學費遇停業，家長得要求退還未消費部分，並向消保單位申訴。", difficulty:2},
+  {topic:"幼教與托育契約", type:"choice", q:"補習班宣傳「保證考取明星學校」，沒考上卻不退費。家長可以？", options:["主張廣告不實、依契約求償","自認倒楣","怪孩子不努力"], answer:0, explain:"「保證考取」屬廣告重要內容，未達承諾效果者，可依消保法第22條及契約主張權利。", difficulty:2},
+  {topic:"幼教與托育契約", type:"choice", q:"安親班收費項目不清不楚，家長要明細卻被拒絕。家長可以？", options:["要求提供收費明細，拒絕可申訴","算了","憑感覺付"], answer:0, explain:"收費應明確揭露項目，家長有權要求明細，業者拒絕得向消保或主管機關申訴。", difficulty:2},
+  {topic:"幼教與托育契約", type:"choice", q:"幼兒園要求家長「一次繳清三年學費」才有折扣。這有風險嗎？", options:["沒風險","預付期間過長風險高，應審慎並確認履約保證","一定划算"], answer:1, explain:"預付多年學費遇園所倒閉恐血本無歸，應審慎評估並確認是否有履約保證機制。", difficulty:2},
+  {topic:"幼教與托育契約", type:"choice", q:"孩子過敏，托育中心卻照常餵食過敏食物致送醫。中心該？", options:["應負賠償責任，家長應事先告知並保留紀錄","不用負責","怪孩子體質差"], answer:0, explain:"家長已告知過敏，中心未盡注意義務致損害，應負賠償責任；家長亦應書面告知過敏原並保留紀錄。", difficulty:3},
+  {topic:"幼教與托育契約", type:"choice", q:"托育契約中「發生任何事故，中心一概不負責」的免責條款，法律上？", options:["有效，簽了就認","違反誠信、顯失公平者無效","看情況"], answer:1, explain:"全面免除責任之定型化條款，違反誠信原則、顯失公平，依消保法第12條無效。", difficulty:3},
+  {topic:"幼教與托育契約", type:"choice", q:"私立幼兒園突然漲學費，卻說「契約寫了可調漲」。家長可以？", options:["調漲應依契約與規定，片面不合理調漲可申訴","默默接受","轉學"], answer:0, explain:"學費調漲應依契約及相關規定，業者片面不合理調漲，家長得向主管機關或消保單位申訴。", difficulty:3},
+  {topic:"幼教與托育契約", type:"choice", q:"托育中心未依約提供「雙語教學」，實際只有台語。家長可以？", options:["主張給付不符、要求補正或退費","自認倒楣","自己教"], answer:0, explain:"教學內容與契約不符，屬不完全給付，家長得要求補正、減價或退費。", difficulty:3},
+  {topic:"幼教與托育契約", type:"choice", q:"綜合題：下列哪個幼教托育消費觀念正確？", options:["簽約不用看","詳閱契約、確認收退費與照顧標準、保留證據並申訴","付錢就對了"], answer:1, explain:"幼托屬長期預付消費，應詳閱契約、確認收退費與師生比等標準、保留證據，遇爭議向1950申訴。", difficulty:3},
+
+  // ---------- 主題5：醫美與美容醫療 ----------
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美診所廣告說「無痛、零風險、保證變美」，這廣告可能？", options:["完全可信","誇大不實，醫療廣告不得保證療效","只是行銷"], answer:1, explain:"醫療廣告不得宣稱「無痛、零風險、保證療效」等誇大內容，否則違反醫療法及相關規範。", difficulty:1},
+  {topic:"醫美與美容醫療", type:"choice", q:"做醫美前，診所沒說明風險就急著讓你簽同意書。你該？", options:["直接簽","要求充分說明風險與可能後遺症再決定","閉眼簽"], answer:1, explain:"醫療行為應先充分說明風險、併發症與替代方案，取得知情同意，否則可能違反告知義務。", difficulty:1},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美手術失敗造成臉部受損，消費者可以？", options:["主張醫療過失、請求損害賠償","自認倒楣","再花錢修"], answer:0, explain:"醫療過失致損害，消費者得主張損害賠償，並保留病歷與就醫紀錄作為證據。", difficulty:1},
+  {topic:"醫美與美容醫療", type:"choice", q:"診所推銷「醫美貸」，要你分期貸款付療程費。簽約前該注意？", options:["確認總費用、利息與解約退費條款","簽就對了","相信業務"], answer:0, explain:"醫美分期貸款暗藏利息與解約限制，簽約前應確認總負擔、退費及解約條款。", difficulty:1},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美診所「實際操刀的不是你以為的名醫」。這可能涉及？", options:["欺瞞消費者、違反說明義務","沒問題","看緣分"], answer:0, explain:"消費者信賴特定醫師而締約，實際由他人操刀屬重要資訊欺瞞，違反告知義務，可主張權利。", difficulty:1},
+  {topic:"醫美與美容醫療", type:"choice", q:"美容課程（非醫療）買了分期，上兩堂想退，業者拒絕。消費者可以？", options:["依契約退費機制申請退費，業者不得無故拒絕","放棄","繼續上"], answer:0, explain:"美容瘦身課程屬預付型消費，應有退費機制，消費者可依約解約退費。", difficulty:2},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美診所用「體驗價」吸引，實際要加購高價療程才有用。這可能？", options:["違反廣告真實、構成不當招攬","沒問題","各憑本事"], answer:0, explain:"以低價體驗招攬、實則強迫加購，可能構成不實廣告或不當推銷，消費者可申訴。", difficulty:2},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美手術前，你是否有權索取並保留「病歷」？", options:["沒有","有，消費者有權索取病歷與相關紀錄","看診所"], answer:1, explain:"病人有權索取病歷複本，保留病歷有助日後爭議時舉證。", difficulty:2},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美診所廣告找網紅代言，說「我也做過，超有效」。這廣告要負責的是？", options:["只有網紅","診所與代言人可能共同負廣告不實責任","沒人負責"], answer:1, explain:"廣告不實時，診所為主要責任人，代言人若明知或應知不實仍代言，亦可能負連帶責任。", difficulty:2},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美療程「定型化契約」中的不合理條款，如「不得退費」，效力？", options:["有效","違反誠信顯失公平者無效","看心情"], answer:1, explain:"定型化契約條款違反誠信原則、顯失公平者無效（消保法第12條）。", difficulty:2},
+  {topic:"醫美與美容醫療", type:"choice", q:"消費者做醫美被誘導「先貸款再療程」，事後想取消。可以？", options:["貸款契約與療程契約應分別處理，主張解約退費","只能認了","硬著頭皮做"], answer:0, explain:"貸款與療程屬不同契約，消費者可分別主張解約，並要求退還未進行之療程費用。", difficulty:3},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美手術發生「醫療糾紛」，第一步該做什麼？", options:["蒐集病歷、就醫紀錄等證據並申請調處","私下拉布條","上網公審"], answer:0, explain:"醫療糾紛應先保留病歷與證據，向衛生局申請調處，或循法律途徑求償。", difficulty:3},
+  {topic:"醫美與美容醫療", type:"choice", q:"診所未告知療程是「侵入性手術」，只說是「簡單保養」。這構成？", options:["違反告知說明義務","沒問題","消費者該自己查"], answer:0, explain:"隱匿侵入性與風險，違反醫療告知義務，消費者得主張權利。", difficulty:3},
+  {topic:"醫美與美容醫療", type:"choice", q:"醫美診所「倒閉」後，你預付的療程費用拿得回來嗎？", options:["一定拿不回","可申訴並確認是否有履約保證或信託機制","看運氣"], answer:1, explain:"預付型醫美消費遇倒閉，應申訴並確認是否有信託、履約保證機制可請求返還。", difficulty:3},
+  {topic:"醫美與美容醫療", type:"choice", q:"綜合題：下列哪個醫美消費觀念正確？", options:["變美第一，簽約不重要","充分了解風險、詳閱契約、保留病歷與證據、理性評估分期","相信廣告就好"], answer:1, explain:"醫美消費應充分了解風險、詳閱契約、保留病歷證據、理性評估分期負擔，遇爭議申訴。", difficulty:3},
+
+  // ---------- 主題6：信用卡消費糾紛 ----------
+  {topic:"信用卡消費糾紛", type:"choice", q:"信用卡被盜刷，第一時間該做什麼？", options:["立刻通知發卡銀行辦理掛失、止付","裝作不知道","等帳單來再處理"], answer:0, explain:"發現盜刷應立即通知發卡銀行掛失、申報爭議款，越早通報越能減少損失。", difficulty:1},
+  {topic:"信用卡消費糾紛", type:"choice", q:"店家說「刷卡要加收5%手續費」。這合理嗎？", options:["合理","不合理，手續費不應轉嫁消費者","看心情"], answer:1, explain:"信用卡手續費應由店家負擔，不得轉嫁消費者，加收手續費違反信用卡定型化契約及相關規定。", difficulty:1},
+  {topic:"信用卡消費糾紛", type:"choice", q:"刷卡分期付款，實際年利率遠高於廣告宣稱。消費者該？", options:["認了","要求揭露實際利率與總費用，主張廣告不實","閉眼還"], answer:1, explain:"分期應揭露實際利率與總負擔，業者以低利率廣告誘導、實際高利，構成廣告不實。", difficulty:1},
+  {topic:"信用卡消費糾紛", type:"choice", q:"收到沒申請的信用卡，莫名其妙。你該？", options:["開卡來用","立即連絡銀行確認並停用","丟掉就好"], answer:1, explain:"未申請之信用卡可能涉盜辦，應立即連絡銀行確認、停用並報警。", difficulty:1},
+  {topic:"信用卡消費糾紛", type:"choice", q:"刷卡買東西，店家「刷兩次」多收錢。消費者可以？", options:["主張重複扣款、要求退款並申報爭議款","自認倒楣","下次小心"], answer:0, explain:"重複扣款屬錯誤交易，消費者可要求店家退款，並向發卡銀行申報爭議款。", difficulty:1},
+  {topic:"信用卡消費糾紛", type:"choice", q:"信用卡「循環利息」高得嚇人，是因為你只繳最低應繳。正確做法是？", options:["繼續只繳最低","盡量全額繳清，避免高利循環","不繳了"], answer:1, explain:"只繳最低應繳會產生高額循環利息，應盡量全額繳清，理性用卡。", difficulty:2},
+  {topic:"信用卡消費糾紛", type:"choice", q:"店家要求「最低消費金額才可刷卡」。合理嗎？", options:["合理","不合理，不得設定刷卡最低消費門檻","看店家"], answer:1, explain:"店家不得設定刷卡最低消費門檻，否則違反信用卡收單契約及相關規定。", difficulty:2},
+  {topic:"信用卡消費糾紛", type:"choice", q:"信用卡被盜刷，經查是本人疏失（卡號外流）。誰要負責？", options:["銀行全賠","依定型化契約與是否通報而定，消費者可能自負一定損失","店家全賠"], answer:1, explain:"盜刷責任依契約與是否即時通報而定，消費者未妥善保管資訊可能需自負部分損失。", difficulty:2},
+  {topic:"信用卡消費糾紛", type:"choice", q:"銀行推銷「刷卡送現金回饋」，卻設一堆隱藏條件。消費者該？", options:["詳閱回饋條件再決定","衝了再說","相信業務"], answer:0, explain:"現金回饋多有門檻與限制，應詳閱活動條款，避免被廣告話術誤導。", difficulty:2},
+  {topic:"信用卡消費糾紛", type:"choice", q:"信用卡「定型化契約」應記載事項包括哪些重點？", options:["循環利率、年費、違約金計算方式","卡片顏色","銀行Logo大小"], answer:0, explain:"信用卡定型化契約應載明循環利率、年費、違約金等，消費者應詳閱。", difficulty:2},
+  {topic:"信用卡消費糾紛", type:"choice", q:"刷卡買的商品有瑕疵，店家已停業，消費者可以？", options:["向發卡銀行申請爭議款，主張拒付","只能認賠","找警察"], answer:0, explain:"刷卡交易商品瑕疵、店家倒閉，消費者可向發卡銀行申報爭議款，主張拒付該筆款項。", difficulty:3},
+  {topic:"信用卡消費糾紛", type:"choice", q:"銀行擅自提高信用卡利率，沒事先通知。消費者可以？", options:["變更應依法定程序並通知，片面調高可申訴","默默接受","剪卡"], answer:0, explain:"銀行調整利率應依法定程序並通知持卡人，片面調高消費者可向金管會或消保單位申訴。", difficulty:3},
+  {topic:"信用卡消費糾紛", type:"choice", q:"信用卡遺失被盜刷，掛失後產生的損失，原則上由誰負擔？", options:["掛失通知後之損失原則由銀行負擔","全由消費者","全由店家"], answer:0, explain:"消費者完成掛失通知後所生之盜刷損失，原則上由銀行負擔，但掛失前損失需視個案。", difficulty:3},
+  {topic:"信用卡消費糾紛", type:"choice", q:"被推銷「代辦信用卡」，要求提供身分證影本和帳戶密碼。你該？", options:["提供","拒絕，密碼絕不可外流，疑似詐騙應報警","給一半"], answer:1, explain:"帳戶密碼絕不可提供他人，要求密碼之「代辦」極可能詐騙，應拒絕並報警。", difficulty:3},
+  {topic:"信用卡消費糾紛", type:"choice", q:"綜合題：下列哪個用卡觀念正確？", options:["密碼可以借朋友","理性用卡、即時掛失、詳閱契約、遇爭議申報爭議款","最低應繳最划算"], answer:1, explain:"應理性用卡、妥善保管卡片資訊、即時掛失、詳閱定型化契約，遇爭議即申報爭議款。", difficulty:3},
+
+  // ---------- 主題7：網路訂房糾紛 ----------
+  {topic:"網路訂房糾紛", type:"choice", q:"網路訂房平台照片是「海景房」，入住是「牆景房」。消費者可以？", options:["主張廣告不實，要求換房或退費","自認倒楣","加價換房"], answer:0, explain:"房型與廣告不符屬廣告不實，消費者可要求換房或退費，並保留訂房證據。", difficulty:1},
+  {topic:"網路訂房糾紛", type:"choice", q:"訂房臨時取消，訂金能拿回嗎？", options:["一定不能","應依定型化契約退訂比例規定辦理","一定全退"], answer:1, explain:"訂房退訂應依觀光旅館、民宿定型化契約之比例規定辦理，全額沒收可能不合理。", difficulty:1},
+  {topic:"網路訂房糾紛", type:"choice", q:"入住民宿，實際與「星級、設備」宣傳落差超大。消費者該？", options:["先拍照存證，向業者反映並申訴","認了","砸評價"], answer:0, explain:"應保留廣告與現場照片證據，向業者反映，未獲合理處理可向消保官申訴。", difficulty:1},
+  {topic:"網路訂房糾紛", type:"choice", q:"訂房平台標示「免費取消」，實際取消卻被扣款。消費者可以？", options:["主張依廣告承諾免扣款，向平台與銀行申訴","認賠","怪自己"], answer:0, explain:"「免費取消」屬平台承諾，實際扣款構成廣告不實，可向平台及發卡銀行申報爭議款。", difficulty:1},
+  {topic:"網路訂房糾紛", type:"choice", q:"到民宿發現「訂房被取消」，平台卻不通知、不退費。消費者該？", options:["要求退費並賠償，向消保單位申訴","自認倒楣","睡路邊"], answer:0, explain:"業者單方取消訂房，應退費並可能負賠償責任，消費者得申訴。", difficulty:1},
+  {topic:"網路訂房糾紛", type:"choice", q:"民宿訂金收取比例有上限嗎？", options:["想收多少就多少","訂金比例應符合定型化契約規定，不得超收","看心情"], answer:1, explain:"民宿訂金收取比例應符合定型化契約應記載事項規定，超過法定上限可能違規。", difficulty:2},
+  {topic:"網路訂房糾紛", type:"choice", q:"訂房時「稅費、清潔費」沒標示清楚，結帳才冒出。消費者可以？", options:["要求業者事先揭露全額費用，未揭露可申訴","照付","忍一下"], answer:0, explain:"訂房應揭露全額費用，隱藏性加價違反資訊揭露義務，消費者可申訴。", difficulty:2},
+  {topic:"網路訂房糾紛", type:"choice", q:"平台訂房「超賣」，到場無房可住。消費者可以？", options:["要求業者安排替代住宿並賠償","睡大廳","自認倒楣"], answer:0, explain:"超賣致無法入住，業者應安排替代住宿或退費並賠償，消費者可申訴求償。", difficulty:2},
+  {topic:"網路訂房糾紛", type:"choice", q:"訂房網站「代收代付」，你刷卡後網站倒閉。消費者該？", options:["向發卡銀行申報爭議款","認賠","找網站老闆"], answer:0, explain:"平台倒閉致訂單無法履行，消費者可向發卡銀行申報爭議款，主張拒付。", difficulty:2},
+  {topic:"網路訂房糾紛", type:"choice", q:"民宿要求「入住先付全額現金」，不接受刷卡。這有問題嗎？", options:["沒問題","應注意付款安全，確認業者身分避免詐騙","一定違法"], answer:1, explain:"訂房應確認業者身分與合法性，避免匯款至不明帳戶遭詐騙，並保留付款證明。", difficulty:2},
+  {topic:"網路訂房糾紛", type:"choice", q:"訂房平台的「取消政策」藏在隱密處、字超小。這可能涉及？", options:["未以明顯方式揭露重要資訊，違反說明義務","沒問題","消費者眼力差"], answer:0, explain:"取消政策屬重要交易資訊，應明顯揭露，隱匿或不明顯可能違反說明義務。", difficulty:3},
+  {topic:"網路訂房糾紛", type:"choice", q:"因颱風航班取消無法入住，民宿拒絕退訂。合理嗎？", options:["合理","不可抗力事由應協商退費或改期","看民宿"], answer:1, explain:"天災等不可抗力致無法入住，業者應協商退費或改期，拒絕退款可能不合理。", difficulty:3},
+  {topic:"網路訂房糾紛", type:"choice", q:"訂房「定金」與「訂金」傻傻分不清，法律上差別是？", options:["沒差","「定金」有擔保與違約效力，需注意約定文字","只是錯字"], answer:1, explain:"「定金」具擔保契約履行之效力（民法），違約時有沒收或加倍返還之效果，應注意契約用字。", difficulty:3},
+  {topic:"網路訂房糾紛", type:"choice", q:"民宿實景照騙、設備全無，消費者事後求償的關鍵是？", options:["保留廣告截圖與現場照片等證據","靠記憶","靠運氣"], answer:0, explain:"廣告不實求償關鍵在舉證，應保留訂房頁面截圖、現場照片與對話紀錄。", difficulty:3},
+  {topic:"網路訂房糾紛", type:"choice", q:"綜合題：下列哪個訂房消費觀念正確？", options:["便宜就好","確認業者合法性、詳閱取消政策、保留證據、遇超賣申訴","照片美就訂"], answer:1, explain:"訂房應確認業者合法性、詳閱取消與退訂政策、保留證據，遇超賣或廣告不實申訴。", difficulty:3},
+
+  // ---------- 主題8：團購與集資 ----------
+  {topic:"團購與集資", type:"choice", q:"團購主收了大家的錢，卻沒出貨又失聯。這最可能是？", options:["正常流程","詐騙或債務不履行，應報警並申訴","團購主太忙"], answer:1, explain:"團購主收款不出貨失聯，涉詐欺或債務不履行，應保留匯款紀錄報警並申訴。", difficulty:1},
+  {topic:"團購與集資", type:"choice", q:"團購商品是「仿冒品」，團購主說「我也是受害者」。消費者該？", options:["團購主可能仍須負出賣人責任","算了","認賠"], answer:0, explain:"團購主以營利為目的販售，可能屬出賣人，仍應負瑕疵擔保責任，消費者可求償。", difficulty:1},
+  {topic:"團購與集資", type:"choice", q:"群眾募資（集資）專案「跳票」沒出貨。消費者可以？", options:["要求退款，向平台與專案方申訴","認賠","等下一波"], answer:0, explain:"集資專案未能履約，消費者得要求退款，向集資平台申訴，並保留出資紀錄。", difficulty:1},
+  {topic:"團購與集資", type:"choice", q:"團購「生鮮食品」到貨不新鮮。團購主該？", options:["應負責退換或退款","不關他的事","怪貨運"], answer:0, explain:"團購主對商品品質應負出賣人責任，生鮮瑕疵應退換或退款。", difficulty:1},
+  {topic:"團購與集資", type:"choice", q:"團購商品與「示意圖」落差超大，圖文不符。消費者可以？", options:["主張廣告不實、退貨退款","自認倒楣","勉強用"], answer:0, explain:"商品與圖文不符屬廣告不實，消費者得依消保法主張退貨退款。", difficulty:1},
+  {topic:"團購與集資", type:"choice", q:"集資平台的角色是什麼？消費者該了解？", options:["平台僅提供媒合，應詳閱專案風險並保留紀錄","平台保證出貨","平台會賠償"], answer:0, explain:"集資平台多為媒合角色，不保證專案成功，消費者應詳閱風險、保留出資紀錄。", difficulty:2},
+  {topic:"團購與集資", type:"choice", q:"團購主要求「先全額匯款」到私人帳戶，不提供收據。有風險嗎？", options:["沒風險","風險極高，可能遭詐騙，應審慎並保留證明","一定划算"], answer:1, explain:"先全額匯款至私人帳戶、無收據，詐騙風險高，應審慎評估並保留所有交易紀錄。", difficulty:2},
+  {topic:"團購與集資", type:"choice", q:"集資專案宣稱「募資成功保證量產」，實際卻一再延期。消費者可以？", options:["要求說明進度、退款或申訴","耐心等","認賠"], answer:0, explain:"專案方應誠實揭露進度，一再延期未履約，消費者得要求退款並向平台申訴。", difficulty:2},
+  {topic:"團購與集資", type:"choice", q:"團購主「賺差價」卻沒揭露，商品價格比市價還貴。消費者該？", options:["了解團購主是否屬企業經營者，主張權利","認了","以後不跟"], answer:0, explain:"若團購主以營利為目的，屬企業經營者，消費者得依消保法主張權利。", difficulty:2},
+  {topic:"團購與集資", type:"choice", q:"團購的「湊人數」遲遲湊不滿，團購主要退你錢卻拖拖拉拉。消費者可以？", options:["要求依約退款，拖延可申訴","算了","繼續等"], answer:0, explain:"未成立之團購應退款，業者拖延退款，消費者可申訴。", difficulty:2},
+  {topic:"團購與集資", type:"choice", q:"集資專案「募款後人間蒸發」，消費者追討無門。第一步？", options:["蒐集出資紀錄、向平台申訴並報警","放棄","上網罵"], answer:0, explain:"集資詐騙應保留出資紀錄，向平台申訴、報警，並撥打165。", difficulty:3},
+  {topic:"團購與集資", type:"choice", q:"團購商品出貨延遲數月，團購主說「廠商的問題」。消費者該？", options:["團購主應負契約責任，要求履約或退款","怪廠商","認賠"], answer:0, explain:"團購主與消費者間之契約，團購主應負責履約，不能以廠商問題推託。", difficulty:3},
+  {topic:"團購與集資", type:"choice", q:"集資專案的「回饋品」與承諾規格不符。消費者可以？", options:["主張給付不符，要求補正或退款","自認倒楣","勉強收下"], answer:0, explain:"回饋品不符承諾，屬不完全給付，消費者得要求補正或退款。", difficulty:3},
+  {topic:"團購與集資", type:"choice", q:"團購主沒有「營業登記」、收現金不開發票。這有問題嗎？", options:["可能逃漏稅且消費者權益難保障","沒問題","很常見"], answer:0, explain:"無營業登記、不開發票，消費者權益難保障且涉逃漏稅，應審慎並可檢舉。", difficulty:3},
+  {topic:"團購與集資", type:"choice", q:"綜合題：下列哪個團購集資觀念正確？", options:["跟團就對了","審慎評估主揪可信度、保留交易紀錄、詳閱集資風險","匯款越快越便宜"], answer:1, explain:"團購集資應審慎評估主揪與平台可信度、保留所有交易紀錄、詳閱風險，遇爭議申訴。", difficulty:3},
+];
+
+</script>
+<script>
+const ADULT_EXTRA_B = [
+  // ---------- 主題9：預付卡與儲值 ----------
+  {topic:"預付卡與儲值", type:"choice", q:"餐廳儲值卡存了一萬元，餐廳無預警歇業。消費者該？", options:["認賠","申訴並要求返還未消費餘額","等重開"], answer:1, explain:"預付型儲值遇歇業，消費者得要求返還未消費餘額，並向消保單位申訴。", difficulty:1},
+  {topic:"預付卡與儲值", type:"choice", q:"儲值卡餘額想退費，店家卻說「儲值了就不能退」。合理嗎？", options:["合理","不合理，未消費餘額原則應可退還","看店家"], answer:1, explain:"預付卡未消費之餘額，消費者原則上有權要求退還，業者不得片面拒絕。", difficulty:1},
+  {topic:"預付卡與儲值", type:"choice", q:"儲值卡有「使用期限」，過期餘額歸零。這規定？", options:["可能違反定型化契約規範，應注意是否合理","完全合法","看運氣"], answer:0, explain:"預付卡期限與餘額處理應符合定型化契約規範，逕行歸零可能不合理。", difficulty:1},
+  {topic:"預付卡與儲值", type:"choice", q:"飲料店儲值「買十送一」，店家卻改規則不認舊卡。消費者可以？", options:["主張依原約定履行","算了","換一家"], answer:0, explain:"已成立之儲值契約，業者片面變更規則，消費者得主張依原約定履行。", difficulty:1},
+  {topic:"預付卡與儲值", type:"choice", q:"儲值卡「餘額不得找零、不得退現金」。這有問題嗎？", options:["沒問題","可能限制消費者權益，應依規定處理","看心情"], answer:1, explain:"預付卡餘額之處理應合理，全面禁止退現金可能不當限制消費者權益。", difficulty:1},
+  {topic:"預付卡與儲值", type:"choice", q:"健身房、美容等「預付型消費」最大的風險是？", options:["業者倒閉導致預付款無法取回","太便宜","太方便"], answer:0, explain:"預付型消費最大風險是業者歇業、倒閉，預付款恐無法取回，應確認履約保證。", difficulty:2},
+  {topic:"預付卡與儲值", type:"choice", q:"購買高額預付卡前，消費者應該？", options:["確認業者是否有信託或履約保證","閉眼買","看優惠多不多"], answer:0, explain:"高額預付卡應確認是否有信託、履約保證等保障機制，降低倒閉風險。", difficulty:2},
+  {topic:"預付卡與儲值", type:"choice", q:"儲值卡「轉手」給別人，店家說只認原購買人。合理嗎？", options:["合理","預付卡權益是否可轉讓應依約定，片面限制可能不合理","看店家"], answer:1, explain:"預付卡轉讓應依契約約定，業者片面禁止轉讓可能不當限制，消費者可主張。", difficulty:2},
+  {topic:"預付卡與儲值", type:"choice", q:"儲值卡被店家「併購後不認帳」，新業者說舊卡作廢。消費者可以？", options:["主張新業者承受原契約義務","認賠","找舊老闆"], answer:0, explain:"企業併購後，新業者原則上承受原契約義務，消費者得主張繼續使用或退費。", difficulty:2},
+  {topic:"預付卡與儲值", type:"choice", q:"預付卡定型化契約中「餘額一律沒收」條款，效力如何？", options:["有效","違反誠信顯失公平者無效","看情況"], answer:1, explain:"沒收未消費餘額之條款違反誠信、顯失公平，依消保法第12條可能無效。", difficulty:2},
+  {topic:"預付卡與儲值", type:"choice", q:"儲值大筆金額的「美容卡」，才用一次店就倒了。消費者該？", options:["申訴並查是否有履約保證可求償","自認倒楣","再買一張別家"], answer:0, explain:"預付美容卡遇倒閉，應申訴並確認是否有信託或履約保證，可請求返還未消費款。", difficulty:3},
+  {topic:"預付卡與儲值", type:"choice", q:"儲值卡的「履約保證機制」有哪些常見形式？", options:["信託、銀行履約保證、同業互保等","沒有這種東西","店家口頭保證"], answer:0, explain:"常見履約保證含信託、銀行保證、同業互保等，消費者應確認。", difficulty:3},
+  {topic:"預付卡與儲值", type:"choice", q:"預付卡條款說「消費者不得解約退費」。法律上？", options:["完全有效","限制消費者解約權之條款可能無效","看店家"], answer:1, explain:"剝奪消費者解約退費權之定型化條款，可能因顯失公平而無效。", difficulty:3},
+  {topic:"預付卡與儲值", type:"choice", q:"購買預付卡前，最不該做的事是？", options:["一次儲值大量金額","確認契約條款","評估店家信譽"], answer:0, explain:"應避免一次儲值過多金額，先確認契約條款、店家信譽與履約保證，分散風險。", difficulty:3},
+  {topic:"預付卡與儲值", type:"choice", q:"綜合題：下列哪個預付卡消費觀念正確？", options:["儲越多越划算","確認履約保證、保留單據、理性儲值、餘額可退","儲值卡不能退是常識"], answer:1, explain:"預付卡應確認履約保證、保留單據、理性儲值，未消費餘額原則可主張退還。", difficulty:3},
+
+  // ---------- 主題10：汽車保養維修 ----------
+  {topic:"汽車保養維修", type:"choice", q:"修車廠說「換了五樣零件」，你只看到一樣壞。消費者該？", options:["要求列明更換零件與舊品","相信技師","照單全收"], answer:0, explain:"維修應列明更換零件項目與費用，消費者有權要求檢視舊品，避免被灌水。", difficulty:1},
+  {topic:"汽車保養維修", type:"choice", q:"修車前，車廠沒報價就動手，修完開出天價帳單。消費者可以？", options:["主張未經同意之維修費用可拒絕","認賠","砍價了事"], answer:0, explain:"維修前應先報價經同意，未經同意擅自維修，消費者得拒絕支付不合理部分。", difficulty:1},
+  {topic:"汽車保養維修", type:"choice", q:"原廠保養「過保後維修」，消費者該知道什麼？", options:["可選擇非原廠，但應確認品質與保固","只能回原廠","自己亂修"], answer:0, explain:"過保後可自由選擇維修廠，但應確認零件品質與保固條款，保留單據。", difficulty:1},
+  {topic:"汽車保養維修", type:"choice", q:"車廠保養時偷換「劣質零件」，消費者事後發現。可以？", options:["主張瑕疵與詐欺，要求更換並求償","算了","再換回原廠"], answer:0, explain:"以劣質品冒充約定零件，屬瑕疵或詐欺，消費者可要求更換正品並求償。", difficulty:1},
+  {topic:"汽車保養維修", type:"choice", q:"維修完成後，消費者最該索取什麼？", options:["詳細維修明細與發票","技師名片","貼紙"], answer:0, explain:"應索取維修明細與發票，載明更換項目、費用與保固，作為日後爭議憑證。", difficulty:1},
+  {topic:"汽車保養維修", type:"choice", q:"車子修完「又壞同樣的地方」，車廠說不在保固範圍。消費者可以？", options:["主張維修保固，要求免費重修","認賠","換別家"], answer:0, explain:"維修項目通常有保固期，同樣問題再犯，消費者得主張保固免費重修。", difficulty:2},
+  {topic:"汽車保養維修", type:"choice", q:"車廠開出「不合理的維修天價」，比行情貴三倍。消費者該？", options:["比價並主張價格不合理、可申訴","直接付","認賠"], answer:0, explain:"維修費用明顯偏離行情，消費者得比價、主張不合理並向消保單位申訴。", difficulty:2},
+  {topic:"汽車保養維修", type:"choice", q:"車廠維修造成「新刮傷」，還不認帳。消費者可以？", options:["維修前拍照存證，主張車廠賠償","自認倒楣","吵架"], answer:0, explain:"維修前應拍照存證，維修造成之損傷由車廠負責，消費者得主張賠償。", difficulty:2},
+  {topic:"汽車保養維修", type:"choice", q:"保養廠推銷「一堆沒必要的加購項目」。消費者該？", options:["要求說明必要性，拒絕不必要的加購","照單全收","看心情"], answer:0, explain:"應要求車廠說明項目必要性，拒絕不必要之加購，避免被過度推銷。", difficulty:2},
+  {topic:"汽車保養維修", type:"choice", q:"維修報價單上「一堆看不懂的術語」，消費者該？", options:["要求逐項說明清楚再簽","直接簽","閉眼簽"], answer:0, explain:"維修前應要求逐項說明報價內容，確認必要與否，再決定是否施工。", difficulty:2},
+  {topic:"汽車保養維修", type:"choice", q:"中古車商保固期內，車子引擎出問題，車商推託。消費者可以？", options:["主張保固責任與物之瑕疵擔保","認賠","自己修"], answer:0, explain:"保固期內引擎重大瑕疵，消費者可依保固及民法物之瑕疵擔保主張修復或解約。", difficulty:3},
+  {topic:"汽車保養維修", type:"choice", q:"車廠用「副廠零件」冒充「原廠零件」，消費者發現。可以？", options:["主張詐欺，要求更換原廠並求償","算了","接受"], answer:0, explain:"以副廠冒充原廠屬詐欺，消費者可要求更換原廠零件並請求損害賠償。", difficulty:3},
+  {topic:"汽車保養維修", type:"choice", q:"維修廠「無照經營」卻承接維修。消費者該？", options:["應確認車廠合法性，無照業者風險高可檢舉","沒關係","相信技術"], answer:0, explain:"應確認維修廠是否合法立案，無照業者消費者權益難保障，得向主管機關檢舉。", difficulty:3},
+  {topic:"汽車保養維修", type:"choice", q:"維修糾紛中，消費者最有力的證據是什麼？", options:["維修前後照片、報價單、明細與通聯紀錄","記憶","技師口頭保證"], answer:0, explain:"保留維修前後照片、報價單、維修明細與通聯紀錄，是維修糾紛最有力的舉證。", difficulty:3},
+  {topic:"汽車保養維修", type:"choice", q:"綜合題：下列哪個汽車維修消費觀念正確？", options:["技師說了算","先報價再施工、索取明細、拍照存證、確認保固","越貴越好"], answer:1, explain:"汽車維修應先報價經同意、索取明細與發票、拍照存證、確認保固，遇爭議申訴。", difficulty:3},
+
+  // ---------- 主題11：水電裝修糾紛 ----------
+  {topic:"水電裝修糾紛", type:"choice", q:"水電師傅收了訂金就「失聯」，工程沒做。消費者該？", options:["保留契約與付款證明，申訴報案","認賠","再找師傅"], answer:0, explain:"收訂金失聯屬債務不履行或詐欺，應保留契約與付款證明，申訴並報案。", difficulty:1},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修工程「報價5萬，做到一半變15萬」。消費者可以？", options:["主張追加應事先告知同意，擅自加價可拒絕","照付","認賠"], answer:0, explain:"工程追加應事先告知並經同意，業者擅自追加費用，消費者得拒絕支付。", difficulty:1},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修完工卻「漏水、牆裂」，師傅不認帳。消費者該？", options:["主張瑕疵擔保，要求修補或賠償","自認倒楣","自己修"], answer:0, explain:"裝修瑕疵屬物之瑕疵，消費者可依民法瑕疵擔保要求修補、減少報酬或賠償。", difficulty:1},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修前，消費者最該做什麼保障自己？", options:["簽書面契約載明範圍、工期與付款方式","口頭說好就好","相信師傅"], answer:0, explain:"應簽書面契約，載明施工範圍、工期、金額與付款方式，避免日後爭議。", difficulty:1},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修工程「分期付款」怎麼約定最合理？", options:["依工程進度分期付款，勿一次付清","一次付清最乾脆","看心情"], answer:0, explain:"應依工程進度分期付款，避免一次付清後師傅失聯或工程爛尾。", difficulty:1},
+  {topic:"水電裝修糾紛", type:"choice", q:"師傅用「劣質材料」施工，事後才發現。消費者可以？", options:["主張以約定材料施工，不符者要求重做或賠償","算了","自己買料"], answer:0, explain:"材料與約定不符，消費者可要求以約定材料重做，或請求賠償。", difficulty:2},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修工程「延誤數月」未完工，師傅理由一堆。消費者可以？", options:["主張遲延，依約請求賠償或解約","繼續等","認賠"], answer:0, explain:"工程遲延，消費者得依契約主張損害賠償或解除契約。", difficulty:2},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修沒有「施工許可」卻亂改結構，消費者該？", options:["要求依法申請許可，避免違建風險","沒關係","先做再說"], answer:0, explain:"結構變更應依法申請許可，未許可施工恐成違建，消費者應要求合法程序。", difficulty:2},
+  {topic:"水電裝修糾紛", type:"choice", q:"師傅報價「低得離譜」，消費者該警覺什麼？", options:["可能偷工減料或事後追加費用","撿到便宜","馬上簽"], answer:0, explain:"異常低價可能暗藏偷工減料或事後追加，應審慎比價並詳閱契約。", difficulty:2},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修保固期內出問題，師傅說「過保了不負責」。消費者可以？", options:["主張保固責任，要求免費修補","認賠","自費修"], answer:0, explain:"裝修工程通常有保固期，保固內之瑕疵應由業者免費修補。", difficulty:2},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修工程「爛尾」——師傅收八成款跑路。消費者最該？", options:["申訴、報案並主張解除契約求償","再匯款請他回來","認賠"], answer:0, explain:"收大筆款項後落跑屬典型裝修糾紛，應立即申訴、報案，主張解除契約並求償。", difficulty:3},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修契約中「消費者不得驗收」的條款，效力？", options:["有效","剝奪驗收權，可能顯失公平而無效","看情況"], answer:1, explain:"剝奪消費者驗收權之定型化條款違反誠信、顯失公平，依消保法第12條可能無效。", difficulty:3},
+  {topic:"水電裝修糾紛", type:"choice", q:"師傅「無照」卻承接水電工程，出事消費者該？", options:["無照業者風險高，應確認資格並檢舉","沒關係","相信技術"], answer:0, explain:"水電工程涉及安全，應確認師傅證照，無照業者消費者權益難保障，得檢舉。", difficulty:3},
+  {topic:"水電裝修糾紛", type:"choice", q:"裝修糾紛的關鍵證據是什麼？", options:["書面契約、報價單、施工前後照片、付款紀錄","記憶","口頭承諾"], answer:0, explain:"書面契約、報價單、施工前後照片與付款紀錄，是裝修糾紛最有力的舉證。", difficulty:3},
+  {topic:"水電裝修糾紛", type:"choice", q:"綜合題：下列哪個裝修消費觀念正確？", options:["一次付清最方便","簽書面契約、分期付款、拍照存證、確認保固","口頭約定就好"], answer:1, explain:"裝修應簽書面契約、分期付款、拍照存證、確認保固，遇瑕疵主張擔保權利。", difficulty:3},
+
+  // ---------- 主題12：房屋仲介糾紛 ----------
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介帶看房「謊報坪數」，簽約後才發現縮水。消費者可以？", options:["主張資訊不實、求償或解約","認賠","怪自己沒量"], answer:0, explain:"坪數屬重要交易資訊，仲介不實揭露，消費者可主張損害賠償或解約。", difficulty:1},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介費什麼時候該付？消費者該注意？", options:["確認成交且依契約約定時點支付","看房就要付","簽委託就付"], answer:0, explain:"仲介費應依契約約定，通常於成交後支付，簽委託或看房即收費應警惕。", difficulty:1},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介隱瞞「凶宅」，買方買下才知情。可以？", options:["主張重大瑕疵，解除契約或求償","認了","重新裝潢"], answer:0, explain:"凶宅屬重大交易資訊，仲介與賣方隱瞞，買方可主張解除契約或請求賠償。", difficulty:1},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介要求「專任委託」，消費者該了解？", options:["專任委託限制自行成交，應詳閱條款","沒差","簽就對了"], answer:0, explain:"專任委託限制消費者自行成交與委託他家，應詳閱條款並了解權利義務。", difficulty:1},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介口頭保證「一定貸款成數」，實際貸不到。消費者該？", options:["口頭承諾難舉證，重要事項應書面載明","相信仲介","認賠"], answer:0, explain:"貸款成數等承諾應寫入書面，口頭保證日後難舉證，消費者應要求書面確認。", difficulty:1},
+  {topic:"房屋仲介糾紛", type:"choice", q:"看房後「斡旋金」付了，交易沒成，斡旋金能退嗎？", options:["依約定處理，未成交原則應退還","一定不退","看仲介心情"], answer:0, explain:"斡旋金於交易未成立時，原則應依契約退還，消費者應確認契約約定。", difficulty:2},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介「一屋二賣」，收了兩邊斡旋金。消費者可以？", options:["主張仲介違約，要求返還並求償","自認倒楣","繼續等"], answer:0, explain:"一屋二賣涉違約或詐欺，消費者可要求返還斡旋金並請求賠償。", difficulty:2},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介謊報「屋況全新」，實際漏水嚴重。消費者可以？", options:["主張不實告知、求償或解約","認賠","自己修"], answer:0, explain:"屋況屬重要資訊，仲介不實告知，消費者得主張損害賠償或解除契約。", difficulty:2},
+  {topic:"房屋仲介糾紛", type:"choice", q:"買方「反悔」不買了，仲介能沒收斡旋金嗎？", options:["視契約與是否可歸責而定","一定可以","一定不行"], answer:0, explain:"斡旋金沒收應依契約約定與是否可歸責於買方而定，消費者應詳閱條款。", difficulty:2},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介收「服務費」卻沒提供相對服務。消費者可以？", options:["主張費用與服務不相當，協商或申訴","照付","認賠"], answer:0, explain:"仲介應提供相對應之服務，收費與服務不相當，消費者可協商或申訴。", difficulty:2},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介隱瞞房屋「海砂屋、輻射屋」。這構成？", options:["重大瑕疵，可主張解約求償","小事","看運氣"], answer:0, explain:"海砂屋、輻射屋屬重大瑕疵，仲介與賣方隱瞞，買方可解除契約或求償。", difficulty:3},
+  {topic:"房屋仲介糾紛", type:"choice", q:"買賣契約中「仲介免責條款」，說仲介對屋況不負責。效力？", options:["有效","免除仲介說明義務、顯失公平者無效","看情況"], answer:1, explain:"仲介對重要資訊負說明義務，全面免責條款違反誠信、顯失公平者無效。", difficulty:3},
+  {topic:"房屋仲介糾紛", type:"choice", q:"仲介「聯合賣家哄抬價格」，消費者事後發現。可以？", options:["主張詐欺或違反誠信，求償","認賠","怪自己"], answer:0, explain:"仲介聯合哄抬價格違反誠信與說明義務，消費者可主張權利。", difficulty:3},
+  {topic:"房屋仲介糾紛", type:"choice", q:"消費者買房前，最重要的查證動作是？", options:["調閱不動產說明書與實價登錄、親自查看","相信仲介","看廣告"], answer:0, explain:"應調閱不動產說明書、實價登錄並親自查看屋況，保留證據以保障權益。", difficulty:3},
+  {topic:"房屋仲介糾紛", type:"choice", q:"綜合題：下列哪個買房消費觀念正確？", options:["仲介說好就好","詳閱契約與說明書、查實價、書面載明承諾、保留證據","便宜就買"], answer:1, explain:"買房應詳閱契約與不動產說明書、查實價登錄、重要承諾書面化、保留證據，遇瑕疵主張權利。", difficulty:3},
+
+  // ---------- 主題13：成人進修課程 ----------
+  {topic:"成人進修課程", type:"choice", q:"補習班收了整期學費，才上兩堂想退。消費者可以？", options:["依退費規定申請退還未上課程費用","不能退","認賠"], answer:0, explain:"進修課程應有退費機制，消費者可依約退還未上課之費用。", difficulty:1},
+  {topic:"成人進修課程", type:"choice", q:"補習班廣告說「保證考取證照」，沒考上卻不退費。消費者可以？", options:["主張廣告不實、依約求償","自認倒楣","怪自己笨"], answer:0, explain:"「保證考取」屬廣告重要內容，未達成者依消保法第22條及契約主張權利。", difficulty:1},
+  {topic:"成人進修課程", type:"choice", q:"線上課程買了發現「內容超水」。消費者可以？", options:["主張給付不符，要求退費或補正","認賠","勉強看完"], answer:0, explain:"課程內容與宣傳不符，屬不完全給付，消費者得要求退費或補正。", difficulty:1},
+  {topic:"成人進修課程", type:"choice", q:"補習班「倒閉」，預付學費拿不回。消費者該？", options:["申訴並確認是否有履約保證","認賠","等復課"], answer:0, explain:"預付學費遇倒閉，應申訴並確認是否有信託、履約保證機制可請求返還。", difficulty:1},
+  {topic:"成人進修課程", type:"choice", q:"課程廣告「名師授課」，實際是新手代打。消費者可以？", options:["主張廣告不實、要求更換或退費","算了","湊合上"], answer:0, explain:"師資屬重要內容，名實不符構成廣告不實，消費者得要求更換或退費。", difficulty:1},
+  {topic:"成人進修課程", type:"choice", q:"補習班契約中「不得退費」條款，效力如何？", options:["有效","違反誠信顯失公平者無效","看心情"], answer:1, explain:"剝奪退費權之定型化條款違反誠信、顯失公平，依消保法第12條可能無效。", difficulty:2},
+  {topic:"成人進修課程", type:"choice", q:"分期付款繳學費，補習班倒了，貸款還要繼續繳嗎？", options:["貸款與課程契約應分別處理，可主張拒付並申訴","照繳","不繳了"], answer:0, explain:"課程契約未履行，消費者可主張拒付未上課部分，並向銀行申報爭議、申訴。", difficulty:2},
+  {topic:"成人進修課程", type:"choice", q:"補習班「體驗課」免費，實際是要你簽高價課程。消費者該？", options:["理性評估，勿被體驗課綁架","馬上簽","衝了"], answer:0, explain:"免費體驗課常為招攬手段，應理性評估需求與契約，勿衝動簽高價課程。", difficulty:2},
+  {topic:"成人進修課程", type:"choice", q:"補習班「不給契約審閱」就要你當場簽。消費者該？", options:["要求審閱期並詳閱條款再簽","閉眼簽","簽就對了"], answer:0, explain:"定型化契約應有合理審閱期，消費者有權詳閱條款後再決定。", difficulty:2},
+  {topic:"成人進修課程", type:"choice", q:"線上課程「觀看期限」藏很隱密，看完一半就鎖。消費者可以？", options:["主張未明確揭露期限、要求補足或退費","認賠","再買一次"], answer:0, explain:"觀看期限屬重要資訊，未明確揭露致消費者損失，得主張補足或退費。", difficulty:2},
+  {topic:"成人進修課程", type:"choice", q:"補習班宣稱「政府補助、保證就業」，實際都沒有。消費者可以？", options:["主張不實廣告、解除契約求償","認賠","怪自己天真"], answer:0, explain:"「政府補助、保證就業」屬廣告重要內容，不實者消費者可主張解除契約求償。", difficulty:3},
+  {topic:"成人進修課程", type:"choice", q:"進修課程「退費規定」的依據是什麼？", options:["定型化契約應記載及不得記載事項之退費規定","老闆高興","看心情"], answer:0, explain:"補習班退費應依定型化契約應記載及不得記載事項辦理，消費者應了解。", difficulty:3},
+  {topic:"成人進修課程", type:"choice", q:"課程「學員成果」全是造假見證。這構成？", options:["不實廣告，消費者得主張權利","沒問題","參考就好"], answer:0, explain:"造假見證屬不實廣告，誤導消費者，得依消保法主張權利。", difficulty:3},
+  {topic:"成人進修課程", type:"choice", q:"報名進修課程，消費者最該保留的證據是？", options:["契約、收據、廣告與課程紀錄","名片","口頭承諾"], answer:0, explain:"契約、收據、廣告截圖與課程紀錄是退費與求償的關鍵證據。", difficulty:3},
+  {topic:"成人進修課程", type:"choice", q:"綜合題：下列哪個進修課程消費觀念正確？", options:["貴就是好","詳閱契約與退費規定、保留證據、理性評估分期","簽了就認命"], answer:1, explain:"進修課程應詳閱契約與退費規定、保留證據、理性評估分期，遇爭議申訴。", difficulty:3},
+
+  // ---------- 主題14：直播帶貨 ----------
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨喊「最後一件」，你搶到後發現根本還有貨。這屬？", options:["引人錯誤之表示，可能違反廣告真實義務","合法話術","消費者活該"], answer:0, explain:"「最後一件」等虛假稀缺話術屬引人錯誤之表示，違反消保法廣告真實義務。", difficulty:1},
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨的商品，消費者有7日猶豫期嗎？", options:["原則有，屬通訊交易","沒有","看直播主"], answer:0, explain:"直播帶貨屬通訊交易，原則上適用消保法第19條7日猶豫期。", difficulty:1},
+  {topic:"直播帶貨", type:"choice", q:"直播主宣稱「原廠正品」，實際是高仿。消費者可以？", options:["主張廣告不實、退貨求償","認賠","自認倒霉"], answer:0, explain:"商品與宣稱不符，消費者得依消保法主張退貨及求償。", difficulty:1},
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨匯款到「個人帳戶」後失聯。第一步？", options:["報警並撥打165","等回覆","認賠"], answer:0, explain:"匯款至個人帳戶失聯極可能詐欺，應立即報警、撥165並保留紀錄。", difficulty:1},
+  {topic:"直播帶貨", type:"choice", q:"直播主說「七天無理由退貨」，實際卻拒絕。消費者可以？", options:["主張依承諾退貨，向平台申訴","算了","忍一下"], answer:0, explain:"「七天無理由退貨」屬業者承諾，拒絕履行者，消費者可向平台申訴。", difficulty:1},
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨「生鮮食品」能無條件退嗎？", options:["易腐敗商品可能排除7日無條件退，但有瑕疵仍可求償","一律可退","一律不可退"], answer:0, explain:"生鮮易腐敗商品可能排除7日無條件退貨，但商品有瑕疵仍可主張瑕疵擔保。", difficulty:2},
+  {topic:"直播帶貨", type:"choice", q:"直播主「自己用過」推薦，實際根本沒用過。這構成？", options:["不實代言，可能負廣告不實責任","沒問題","參考就好"], answer:0, explain:"直播主虛偽陳述使用經驗，屬不實代言，可能與業者負廣告不實責任。", difficulty:2},
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨的商品來源不明、無標示。消費者該？", options:["拒絕購買，避免劣質或仿冒風險","買了再說","湊合用"], answer:0, explain:"來源不明、無標示商品風險高，應拒絕購買，保障自身權益。", difficulty:2},
+  {topic:"直播帶貨", type:"choice", q:"直播主販售「保健食品」宣稱療效。這違反？", options:["食品安全衛生管理法及廣告真實義務","沒問題","只是話術"], answer:0, explain:"食品不得宣稱醫療效能，違反食品安全衛生管理法及消保法廣告真實義務。", difficulty:2},
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨平台沒顯示賣家資訊。消費者該？", options:["要求揭露賣家資訊，保障退貨與申訴管道","算了","相信平台"], answer:0, explain:"通訊交易應揭露賣家資訊，未揭露者消費者應警惕，並要求平台提供。", difficulty:2},
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨「競標」得標反悔，賣家索賠。合理嗎？", options:["視契約是否成立而定","一定合理","一定不合理"], answer:0, explain:"網路競標需視契約是否成立而定，單純得標未必成立買賣契約。", difficulty:3},
+  {topic:"直播帶貨", type:"choice", q:"直播主宣稱「限量聯名款」，實際是自行貼標。消費者可以？", options:["主張詐欺、退貨求償","認賠","收藏起來"], answer:0, explain:"偽稱聯名款屬詐欺，消費者得主張退貨及損害賠償。", difficulty:3},
+  {topic:"直播帶貨", type:"choice", q:"直播帶貨「已拆封不能退」的說法，依消保法？", options:["原則上7日內仍可退，除非合理例外","成立","看直播主"], answer:0, explain:"消保法第19條7日內得不附理由退貨，賣家不得單以「已拆封」拒絕。", difficulty:3},
+  {topic:"直播帶貨", type:"choice", q:"直播主「自稱代購」推卸退貨責任。消費者該知道？", options:["營利目的常態販售仍屬企業經營者，適用消保法","代購都不可退","只能認賠"], answer:0, explain:"若代購以營利為目的反覆販售，仍屬企業經營者，適用消保法通訊交易解除權。", difficulty:3},
+  {topic:"直播帶貨", type:"choice", q:"綜合題：下列哪個直播帶貨消費觀念正確？", options:["搶便宜就好","確認賣家資訊、保留證據、享7日猶豫期、遇詐騙撥165","直播不能退是常識"], answer:1, explain:"直播帶貨屬通訊交易，應確認賣家、保留證據、主張7日猶豫期，遇詐騙撥165。", difficulty:3},
+
+  // ---------- 主題15：行動支付與電子錢包 ----------
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子錢包被「盜刷/盜轉」，第一時間該？", options:["立即通知平台凍結並報警","裝沒事","等帳單"], answer:0, explain:"發現異常交易應立即通知平台凍結帳戶、變更密碼並報警。", difficulty:1},
+  {topic:"行動支付與電子錢包", type:"choice", q:"收到「帳戶異常」簡訊，要你點連結輸入密碼。這可能是？", options:["釣魚詐騙，切勿點擊或提供密碼","官方通知","好事"], answer:0, explain:"要求點連結輸入密碼之簡訊多為釣魚詐騙，切勿點擊或提供任何密碼。", difficulty:1},
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子錢包餘額「儲值後想提領」，業者拒絕。消費者可以？", options:["主張未消費餘額可提領或退還","認賠","再儲值"], answer:0, explain:"電子錢包未消費餘額，消費者原則有權提領或退還，業者不得片面拒絕。", difficulty:1},
+  {topic:"行動支付與電子錢包", type:"choice", q:"綁定信用卡做行動支付，卡片被盜刷。消費者該？", options:["通知發卡銀行申報爭議款並掛失","自認倒楣","怪自己"], answer:0, explain:"行動支付綁卡盜刷，應通知發卡銀行掛失、申報爭議款。", difficulty:1},
+  {topic:"行動支付與電子錢包", type:"choice", q:"掃QR Code付款，結果是「假碼」被詐。消費者該？", options:["確認收款方身分、保留紀錄並報警","認賠","怪科技"], answer:0, explain:"掃碼前應確認收款方身分，遭假碼詐騙應保留紀錄報警。", difficulty:1},
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子錢包「手續費」沒標清楚，儲值才發現被扣。消費者可以？", options:["要求事先揭露費用，未揭露可申訴","認賠","算了"], answer:0, explain:"電子錢包費用應事先揭露，隱藏性收費違反資訊揭露義務，可申訴。", difficulty:2},
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子支付帳戶「被他人綁定盜用」。消費者該？", options:["立即解除綁定、通知平台並報警","不理","慢慢處理"], answer:0, explain:"帳戶被盜綁，應立即解除綁定、通知平台、變更密碼並報警。", difficulty:2},
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子錢包餘額「轉帳給陌生人」後才知是詐騙。能追回嗎？", options:["立即連絡平台凍結並報警，追回視個案","一定追不回","一定追得回"], answer:0, explain:"遭詐轉帳應立即連絡平台凍結交易並報警，能否追回視個案而定。", difficulty:2},
+  {topic:"行動支付與電子錢包", type:"choice", q:"行動支付業者「片面變更契約條款」。消費者該？", options:["業者應依法通知，片面變更可申訴","默默接受","剪卡"], answer:0, explain:"契約條款變更應依法定程序通知，業者片面變更消費者可申訴。", difficulty:2},
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子支付帳戶「儲值上限」與「資安」消費者該注意？", options:["了解儲值上限並開啟雙重驗證","沒差","越多越好"], answer:0, explain:"應了解儲值上限、開啟雙重驗證等資安機制，保障帳戶安全。", difficulty:2},
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子支付機構「倒閉」，你的餘額拿得回嗎？", options:["電子支付機構有信託或銀行履約保證機制可保障","拿不回","看運氣"], answer:0, explain:"電子支付機構依法應有信託或銀行履約保證，消費者餘額有保障。", difficulty:3},
+  {topic:"行動支付與電子錢包", type:"choice", q:"把「帳號密碼」借給朋友使用，出事誰負責？", options:["帳戶本人可能須負相關責任","朋友負責","沒人負責"], answer:0, explain:"帳戶密碼屬個人保管義務，借人使用衍生爭議，帳戶本人可能須負責。", difficulty:3},
+  {topic:"行動支付與電子錢包", type:"choice", q:"行動支付遭「盜刷」，消費者責任與誰負擔？", options:["依即時通報與否及契約約定而定","全由消費者","全由業者"], answer:0, explain:"盜刷損失負擔依是否即時通報及契約約定而定，應即時通知以減少損失。", difficulty:3},
+  {topic:"行動支付與電子錢包", type:"choice", q:"電子錢包「個資外洩」導致損失。消費者該？", options:["通知業者、報警並可主張業者個資保護責任","自認倒楣","不理"], answer:0, explain:"個資外洩致損害，消費者應通知業者、報警，並可主張業者個資保護責任。", difficulty:3},
+  {topic:"行動支付與電子錢包", type:"choice", q:"綜合題：下列哪個行動支付消費觀念正確？", options:["密碼可以告訴客服","保護密碼、開啟雙重驗證、即時通報異常、確認收款方","掃碼不用看"], answer:1, explain:"行動支付應保護密碼、開啟雙重驗證、即時通報異常交易、掃碼前確認收款方身分。", difficulty:3},
+
+  // ---------- 主題16：跨境投資詐騙 ----------
+  {topic:"跨境投資詐騙", type:"choice", q:"網路「投資群組」保證「穩賺不賠、月獲利20%」。這最可能是？", options:["詐騙，切勿相信高報酬保證","好機會","理財顧問"], answer:0, explain:"「穩賺不賠、高報酬」屬典型投資詐騙話術，應提高警覺、拒絕投入。", difficulty:1},
+  {topic:"跨境投資詐騙", type:"choice", q:"陌生人加LINE推銷「海外虛擬幣投資」。你該？", options:["拒絕並封鎖，可撥165求證","先投小錢試試","相信他"], answer:0, explain:"陌生投資推銷多為詐騙，應拒絕、封鎖並撥165反詐騙專線求證。", difficulty:1},
+  {topic:"跨境投資詐騙", type:"choice", q:"投資平台「獲利了結」卻要你先繳「稅金、保證金」才能領錢。這？", options:["二次詐騙手法，切勿再匯款","正常流程","照做"], answer:0, explain:"以繳稅、保證金名義要求再匯款才能出金，屬典型二次詐騙，切勿再匯。", difficulty:1},
+  {topic:"跨境投資詐騙", type:"choice", q:"「假投資群組」裡老師、學員獲利截圖全是假的。消費者該？", options:["認清是話術陷阱，勿被群眾氛圍騙","跟進","羨慕"], answer:0, explain:"詐騙群組以假獲利截圖營造氛圍，消費者應認清話術，勿被群眾效應誤導。", difficulty:1},
+  {topic:"跨境投資詐騙", type:"choice", q:"投資前查證「平台合法性」，最該看？", options:["是否經主管機關核准、有無合法登記","網站美不美","獲利多不多"], answer:0, explain:"應查證平台是否經金融主管機關核准、有無合法登記，避免誤入非法平台。", difficulty:1},
+  {topic:"跨境投資詐騙", type:"choice", q:"被投資詐騙後，第一時間該？", options:["立即報警、撥165並保留匯款與對話紀錄","再匯錢救回","找駭客"], answer:0, explain:"遭投資詐騙應立即報警、撥165，保留匯款與對話紀錄，切勿再匯款或找不明「駭客」。", difficulty:2},
+  {topic:"跨境投資詐騙", type:"choice", q:"「穩賺不賠」的投資承諾，法律上合理嗎？", options:["不合理，任何投資都有風險，保證獲利多為詐騙","合理","看運氣"], answer:0, explain:"任何投資均有風險，「穩賺不賠」違反投資常理，多為詐騙話術。", difficulty:2},
+  {topic:"跨境投資詐騙", type:"choice", q:"投資平台「出金」一直拖延、客服愛理不理。這警訊是？", options:["可能詐騙，應立即停損、保全證據","正常","再等"], answer:0, explain:"出金拖延、客服失聯屬詐騙警訊，應立即停損、保全證據並報警。", difficulty:2},
+  {topic:"跨境投資詐騙", type:"choice", q:"「假冒投顧老師」帶單操作，實則對賭。消費者該？", options:["認清無牌投顧風險，拒絕匯款","跟單","相信專業"], answer:0, explain:"假冒投顧、無牌帶單多為詐騙，應查證執照並拒絕匯款。", difficulty:2},
+  {topic:"跨境投資詐騙", type:"choice", q:"投資「保本又高利」的商品，消費者該警覺？", options:["高利保本違反常理，多為龐氏騙局","賺到了","衝"], answer:0, explain:"「保本高利」違反投資常理，多為龐氏騙局，消費者應高度警覺。", difficulty:2},
+  {topic:"跨境投資詐騙", type:"choice", q:"跨境投資詐騙的「跨境」特性，消費者該了解？", options:["追討困難、管轄複雜，事前防詐更重要","很好追","不用怕"], answer:0, explain:"跨境詐騙追討困難、管轄複雜，事前防範、查證合法性比事後追討更重要。", difficulty:3},
+  {topic:"跨境投資詐騙", type:"choice", q:"「AI量化投資、保證年化50%」的廣告，消費者該？", options:["高度懷疑，查證是否合法並報警","投下去","分享朋友"], answer:0, explain:"年化50%保證獲利明顯不合理，應高度懷疑、查證並可向165或1950反映。", difficulty:3},
+  {topic:"跨境投資詐騙", type:"choice", q:"投資詐騙常利用的「人性弱點」是什麼？", options:["貪婪與急迫感（限時、名額有限）","理性","謹慎"], answer:0, explain:"詐騙常利用貪婪與急迫感，製造「限時、名額有限」壓力，消費者應保持理性。", difficulty:3},
+  {topic:"跨境投資詐騙", type:"choice", q:"被詐騙後「找駭客幫你追回」，這通常？", options:["也是二次詐騙","能追回","可靠"], answer:0, explain:"聲稱可駭客追回詐騙款者，多為二次詐騙，切勿再付款。", difficulty:3},
+  {topic:"跨境投資詐騙", type:"choice", q:"綜合題：下列哪個投資防詐觀念正確？", options:["高報酬就要衝","查證平台合法性、拒絕保證獲利、遇詐撥165、勿再匯款","相信群組老師"], answer:1, explain:"投資應查證平台合法性、拒絕「保證獲利」話術、遇詐撥165、切勿為出金再匯款。", difficulty:3},
+];
+
+</script>
+<script>
+const YOUTH_EXTRA_A = [
+
+// ===== 主題 1：手遊抽卡與轉蛋 =====
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子存了一個月零用錢，就為了抽那個「傳說神角」，結果十連抽全是重複垃圾角。他氣到要把手機丟進馬桶。冷靜後他該？", options:["抽卡本來就靠運氣，認清機率別被一時上頭綁架，設停損點","再儲一單，下一抽一定出","偷媽媽的信用卡繼續抽"], answer:0, explain:"轉蛋是機率機制，連續沒中不代表下一抽會中（無保底時更是如此）。理性抽卡應設停損點，別被「再一抽就出」的賭徒心態綁架。", difficulty:1},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"遊戲寫著「SSR 機率 3%」，兒子抽了 50 抽還是沒出貨，氣到懷疑人生。關於機率，他該懂什麼？", options:["50 抽沒出就代表機率是假的","機率是獨立事件，3% 不代表抽 50 次必中，可能運氣差也可能樣本不足","官方一定偷調機率"], answer:1, explain:"抽卡每次都是獨立事件，3% 機率不代表抽 100 次必中 3 次。若懷疑業者未依規定揭露機率或作假，可向主管機關反映，而非憑感覺下定論。", difficulty:1},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子課金抽卡抽到錢包見底，才發現遊戲其實根本沒公布轉蛋中獎機率。這合理嗎？", options:["轉蛋機率是商業機密，不用公布","依規定付費轉蛋應揭露中獎機率，沒公布可申訴","官方說了算"], answer:1, explain:"依「網路連線遊戲服務定型化契約應記載及不得記載事項」，業者應揭露付費抽取的機率資訊，未揭露可向主管機關或消保單位反映。", difficulty:1},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"女兒問：「免費轉蛋和花錢抽的轉蛋，法律上有差嗎？」正確答案是？", options:["完全沒差","花錢的轉蛋屬消費行為，業者負有揭露機率等義務，消費者權益受消保法保護","免費的才受保護"], answer:1, explain:"付費轉蛋構成消費行為，受消保法規範，業者應揭露機率、契約應公平。免費的機率揭露義務較低，但花錢的就要講清楚。", difficulty:1},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子抽到傳說角太開心，截圖 PO 到班群炫耀，結果帳號密碼也一起入鏡。他犯了什麼錯？", options:["炫耀有理","把帳密暴露在截圖裡，容易遭盜用或詐騙","截圖會中毒"], answer:1, explain:"炫耀時不小心露出帳號、密碼或個人資訊，容易被有心人盜用帳號或冒充詐騙，分享前務必檢查截圖內容。", difficulty:1},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"同學說：「我知道一個代儲平台，抽卡課金只要半價！」兒子心動了。他該？", options:["趕快下單，省一半超爽","代儲常涉盜刷黑卡，帳號可能被鎖，甚至捲入詐欺，切勿貪小便宜","拉全班一起用"], answer:1, explain:"超低價代儲多半來自盜刷、黑市管道，輕則帳號被封、儲值被收回，重則涉及詐欺或洗錢，千萬別碰。", difficulty:2},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子用媽媽的信用卡課金抽卡，一口氣刷了三萬，媽媽發現後暴怒。依法媽媽能做什麼？", options:["只能罵一頓","兒子是限制行為能力人，未經同意的大額消費，媽媽可主張契約不生效力並請求退款","錢已花出，只能認賠"], answer:1, explain:"滿 7 歲未滿 18 歲屬限制行為能力人，未得法定代理人同意的契約，法定代理人得拒絕承認使其不生效力，並向平台申請退款。", difficulty:2},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"抽卡抽到一半，遊戲無預警停機維修，兒子剛課的點數還沒用就不見了。他該？", options:["自認倒楣","截圖保留消費紀錄，向遊戲客服申訴要求補償或退款","砸鍵盤洩憤"], answer:1, explain:"儲值點數因停機而無法使用，應保留儲值與消費紀錄向業者申訴，爭議無法解決可向消保單位申訴。", difficulty:2},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子抽卡抽到破產，開始跟同學借錢、偷賣弟弟的玩具來課金。這代表？", options:["他很有上進心","課金可能已成癮，影響生活與人際，應求助並設購買限制","這是青少年正常的娛樂方式"], answer:1, explain:"借錢、變賣物品、影響生活去課金已是成癮徵兆，應主動設定購買上限、尋求家長或專業協助。", difficulty:2},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"遊戲推出「保底池」，廣告寫「抽滿 100 抽必出限定角」，但兒子抽滿 100 抽只拿到普通角。他該？", options:["廣告都嘛騙人的，算了","若業者廣告不實（未兌現保底承諾），可依廣告內容主張權益並申訴","再抽 100 抽看看"], answer:1, explain:"業者的廣告承諾（保底）構成契約內容，未兌現屬廣告不實，消費者可保留證據向業者主張，並向消保單位申訴。", difficulty:2},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子抽卡抽到一半被「遊戲官方客服」私訊，說「帳號抽卡異常，要你提供帳密驗證」。他該？", options:["馬上提供帳密","官方不會主動要帳密，這是詐騙釣魚，應無視並透過官方管道查證","回傳驗證碼"], answer:1, explain:"詐騙常冒充客服，以「異常」「中獎」為由索取帳密或驗證碼。官方不會主動索取，應無視並循官方管道確認。", difficulty:3},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子未成年課金申請退款，平台以「已使用數位內容不退款」拒絕。這個拒絕有道理嗎？", options:["完全有道理，數位內容一律不能退","數位內容原則上不適用 7 日鑑賞期，但未成年人未經同意的大額課金，家長仍可依民法主張契約不生效力","平台最大，只能吞"], answer:1, explain:"數位內容通常不適用 7 日解除權，但未成年未經法定代理人同意的契約，家長可依民法（限制行為能力人）主張不生效力並請求退款，兩者是不同層次的法律問題。", difficulty:3},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"想防止小孩在手機上亂課金抽卡，家長最務實的做法是？", options:["把手機砸了","開啟 App 內購買限制、購買需認證，並使用家庭共享的「詢問購買」","每天搜身"], answer:1, explain:"開啟裝置的「App 內購買限制」「購買需認證」及家庭共享的「詢問購買」，是防止未成年誤課金最有效又務實的做法。", difficulty:3},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子玩的遊戲是國外廠商營運，課金抽卡發生糾紛。他還能主張權益嗎？", options:["國外遊戲無從救濟","跨境消費爭議仍可申訴，台灣消保單位可受理，雖程序較繁但非無門","只能自認倒楣"], answer:1, explain:"跨境消費爭議仍可透過消保會線上申訴等管道處理，雖然程序較複雜，但並非完全無救濟途徑。", difficulty:3},
+  {topic:"手遊抽卡與轉蛋", type:"choice", q:"兒子看直播主抽卡，直播主說「這池超好抽，跟著課一定出貨」，結果兒子課了照樣沒中。直播主的話能信嗎？", options:["直播主有加持","直播主課金常是業配或流量操作，機率不會因他一句話改變，別被示範效應誤導","跟著課一定回本"], answer:1, explain:"直播主抽卡示範常帶業配或流量目的，觀看者易被「示範效應」誤導，實際機率不會因直播主的說法而改變。", difficulty:3},
+
+// ===== 主題 2：網紅聯名商品 =====
+  {topic:"網紅聯名商品", type:"choice", q:"女兒最愛的網紅推出「聯名限量香水」，廣告拍得美到冒泡。她準備搶購，該先做什麼？", options:["閉眼下單","先確認是不是網紅本人／官方管道販售，避免被仿冒或假代言","直接匯款搶快"], answer:1, explain:"網紅聯名商品常被仿冒或遭冒名詐騙，購買前應確認是官方正版管道，別被「限量」沖昏頭。", difficulty:1},
+  {topic:"網紅聯名商品", type:"choice", q:"網紅推薦一款「超有效美白面膜」，女兒用了大過敏。網紅需要負責嗎？", options:["網紅只是推薦，完全不關他的事","網紅屬薦證廣告，若明知或可得而知不實仍推薦，可能與業者負連帶責任","過敏只能怪自己皮膚"], answer:1, explain:"網紅推薦商品屬「薦證廣告」，依法若明知或可得而知內容不實卻仍薦證，可能須與廣告主負連帶賠償責任。", difficulty:1},
+  {topic:"網紅聯名商品", type:"choice", q:"網紅聯名 T 恤一件賣 1999，女兒收到發現是夜市 199 的品質，圖案還印歪。她該？", options:["網紅的東西都這樣","商品與廣告品質明顯不符可主張退貨，並向消保單位申訴","自己拿去重印"], answer:1, explain:"商品品質與廣告描述不符，屬廣告不實或瑕疵，可要求退貨退款，保留購買與開箱證據向消保單位申訴。", difficulty:1},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒看網紅直播「聯名手錶原價 8000 今天只要 1999」，限時最後 30 組。她該？", options:["手刀搶購","先查證原價是否屬實、賣家是否可信，別被限時限量催著走","借錢也要買"], answer:1, explain:"「原價很高、今天超便宜、限量」是典型促銷話術，甚至可能誇大原價。應先查證真實性，別被催促感綁架。", difficulty:1},
+  {topic:"網紅聯名商品", type:"choice", q:"網紅在貼文推薦產品，卻沒標註「業配／廣告」。這有什麼問題？", options:["沒問題","網紅收費薦證應揭露業配關係，未揭露可能違反公平交易法","網紅不用講清楚"], answer:1, explain:"網紅收受報酬所做的薦證，依公平交易法應揭露其與業者之關係（業配），未揭露恐構成不實廣告或不公平競爭。", difficulty:1},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒買的「網紅聯名款」收到竟是來路不明的山寨貨，包裝連品牌名都拼錯。她該？", options:["山寨也有山寨的美","保留證據要求退貨退款，並可檢舉仿冒","送朋友當禮物"], answer:1, explain:"賣家用仿冒品冒充網紅聯名正版屬不實銷售，可要求退貨退款，並向平台或主管機關檢舉仿冒行為。", difficulty:2},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒發現網紅推的「聯名款」其實根本沒和那家品牌合作，是網紅自己瞎掰。這構成什麼？", options:["有創意","虛偽不實的薦證廣告，消費者可主張權益，網紅可能受罰","網紅的個人自由"], answer:1, explain:"捏造聯名、代言不實屬虛偽不實廣告，消費者可據此主張權益，主管機關可依公平交易法裁處。", difficulty:2},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒在網紅貼文留言，結果有「小編」私訊說「恭喜中獎，先匯手續費才能領聯名獎品」。她該？", options:["趕快匯手續費","中獎還要求先付款是詐騙老套路，應無視並打 165 查證","問能不能分期"], answer:1, explain:"「中獎先匯手續費／保證金」是典型詐騙，正規活動不會要求中獎者先付款，應無視並撥 165 反詐騙專線。", difficulty:2},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒在網紅限動買聯名商品，是「加 LINE 私下匯款」交易。這種交易方式有什麼風險？", options:["沒風險，網紅人好","脫離平台的私下交易缺乏保障，出問題難追償，詐騙高發","私下交易更便宜更好"], answer:1, explain:"要求脫離平台私下匯款，缺乏平台金流與糾紛保障，賣家消失難追償，是詐騙高風險訊號。", difficulty:2},
+  {topic:"網紅聯名商品", type:"choice", q:"網紅聯名商品預購要等三個月，女兒付了訂金後網紅宣布「項目取消」。她該？", options:["訂金打水漂","賣家無法履約應退還款項，拒絕可申訴，別讓訂金白白消失","怪自己衰"], answer:1, explain:"預購商品若無法履約，賣家應退還款項。拒絕退款可向消保單位申訴，保留付款紀錄是關鍵。", difficulty:2},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒被網紅「聯名限量」話術洗腦，刷了信用卡分期買了一堆用不到的東西。這反映什麼？", options:["她有眼光","網紅帶貨易引發衝動消費，應冷靜評估需求與預算","賺到就是賺到"], answer:1, explain:"網紅帶貨擅長營造「不買會後悔」的氛圍，消費者易衝動消費，應先列需求清單、設預算，理性評估。", difficulty:3},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒買的網紅聯名商品有瑕疵，賣家卻說「聯名商品售出不退」。這條款有效嗎？", options:["有效，白紙黑字","定型化契約若違反誠信、顯失公平，依法無效，消費者仍可主張權益","看賣家心情"], answer:1, explain:"「售出概不退換」等定型化契約條款若違反誠信原則、對消費者顯失公平，依消保法第 12 條規定無效。", difficulty:3},
+  {topic:"網紅聯名商品", type:"choice", q:"網紅聯名商品有糾紛想申訴，可撥哪支全國統一消費者服務專線？", options:["1950","168","104"], answer:0, explain:"1950 是全國各縣市政府消費者服務中心的統一申訴專線，消費糾紛可撥打諮詢與申訴。", difficulty:3},
+  {topic:"網紅聯名商品", type:"choice", q:"女兒收到的「聯名商品」是假貨，賣家已失聯，訊息已讀不回。她最該？", options:["認賠買教訓","保留付款與對話證據，向平台申訴並撥 165、報案","去網紅那裏洗版"], answer:1, explain:"賣家失聯且賣假貨屬詐欺，應保留完整證據向平台申訴，並撥 165 反詐騙專線或報案。", difficulty:3},
+  {topic:"網紅聯名商品", type:"choice", q:"網紅直播帶貨，女兒看完想退貨，網紅說「直播特賣不適用 7 天鑑賞期」。對嗎？", options:["對，特賣不退","網購直播仍屬通訊交易，原則上享 7 日鑑賞期（除法定例外），賣家不能片面剝奪","看商品價格"], answer:1, explain:"直播帶貨屬通訊交易，消費者原則上享消保法第 19 條 7 日解除權，賣家不得以「特賣」為由片面剝奪。", difficulty:3},
+
+// ===== 主題 3：二手球鞋交易 =====
+  {topic:"二手球鞋交易", type:"choice", q:"兒子在社團看到「AJ 一代限量款只要 3000」，賣家說「加 LINE 私下轉帳比較快」。他該？", options:["趕快轉帳搶鞋","拒絕私下交易，堅持平台金流與驗貨保障","先轉一半當訂金"], answer:1, explain:"要求脫離平台私下轉帳是詐騙高風險訊號，應堅持使用平台交易、驗鞋流程與金流保障。", difficulty:1},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子買二手球鞋，賣家信誓旦旦「保證真品」，收到後鞋標字體怪怪的。他該？", options:["穿就對了","先找專業管道驗鞋，發現假鞋立刻主張退貨退款","轉賣給別人"], answer:1, explain:"二手鞋真假難辨，應先送驗或對照細節，確認假貨可主張退貨退款，保留交易證據。", difficulty:1},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子在網拍跟「個人賣家」買二手鞋，穿兩天就脫膠。他能主張 7 日鑑賞期退貨嗎？", options:["一定可以","個人賣家若非企業經營者，通常不適用消保法 7 日鑑賞期，退貨依民法與雙方約定","個人賣家一定不能退"], answer:1, explain:"消保法 7 日鑑賞期適用於「企業經營者」，個人賣家若非常態營利，通常不適用，交易前應確認清楚並約定瑕疵責任。", difficulty:1},
+  {topic:"二手球鞋交易", type:"choice", q:"賣家說這雙鞋是「9.9 成新只穿過一次」，兒子收到鞋底都磨平了。這算什麼？", options:["描述與實物不符","賣家誇大描述，商品與說明不符可主張退貨","二手鞋本來就這樣"], answer:0, explain:"「9.9 成新」與實際磨損嚴重明顯不符，屬商品描述不實，消費者可據此主張退貨退款，並保留開箱證據。", difficulty:1},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子看上一雙絕版鞋，賣家說「先付全額才幫你保留，不然會被搶走」。他該？", options:["馬上付全額","要求使用平台第三方擔保或貨到付款，拒絕無保障的全額預付","付一半就好"], answer:1, explain:"要求先付全額且無任何保障是詐騙訊號，應堅持平台金流擔保或貨到付款，降低風險。", difficulty:1},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子在國外平台買到一雙假鞋，賣家消失。跨國消費糾紛他該先做什麼？", options:["自認倒楣","保留證據向平台申訴，並可向消保單位反映跨境爭議","再買一雙比較"], answer:1, explain:"跨境消費糾紛仍可透過平台申訴與消保管道處理，保留付款、對話、開箱證據是關鍵。", difficulty:2},
+  {topic:"二手球鞋交易", type:"choice", q:"賣家說「鞋子的瑕疵我有拍給你看，二手交易不退不換」。兒子收到發現還有更大問題。這條款？", options:["白紙黑字必須遵守","若隱瞞重大瑕疵或條款顯失公平，消費者仍可主張權益，不能一句「不退換」就免責","只能認了"], answer:1, explain:"賣家隱瞞重大瑕疵仍須負責；「一律不退換」若顯失公平也不當然有效，消費者可主張民法瑕疵擔保等權利。", difficulty:2},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子面交球鞋，賣家約在超商一手交錢一手交貨，但拒絕讓兒子當場拆箱檢查。他該？", options:["算了相信賣家","面交應要求當場檢查商品，確認無誤再付款，拒絕檢查要警覺","直接付錢走人"], answer:1, explain:"面交應堅持當場驗貨，確認尺寸、瑕疵、真偽再付款，賣家若拒絕檢查，要提高警覺。", difficulty:2},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子買球鞋先轉了 2000 訂金，之後賣家失聯。他該？", options:["當繳學費","保留轉帳與對話紀錄，撥 165 或報案","再轉 2000 看他會不會出現"], answer:1, explain:"收訂金後失聯是詐騙，應保留轉帳明細、對話紀錄等證據，撥 165 反詐騙專線或報案。", difficulty:2},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子發現自己買的「真品」其實是仿冒，而且賣家是專門賣假鞋的慣犯。他除了退貨還能？", options:["摸摸鼻子","檢舉仿冒，必要時報案，賣假鞋可能涉商標法刑責","幫賣家介紹客人"], answer:1, explain:"明知而販售仿冒品可能違反商標法，涉及刑責，消費者可向平台檢舉並報案，遏止慣犯。", difficulty:2},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子在球鞋社團交易，被要求「先加好友、用 LINE 轉帳」。社團管理員該如何提醒大家？", options:["不用管","強調透過平台交易、勿私下轉帳、保留紀錄，避免詐騙","鼓勵大家私下交易"], answer:1, explain:"社團應宣導使用平台金流、拒絕私下轉帳、保留交易紀錄，降低成員遭詐騙的風險。", difficulty:3},
+  {topic:"二手球鞋交易", type:"choice", q:"買到假鞋想申訴，但賣家只是沒公司行號的個人。消費者還有救濟管道嗎？", options:["個人賣家就沒救","可依民法瑕疵擔保主張權益，涉及詐欺可報案，並透過平台申訴","只能自認倒楣"], answer:1, explain:"個人賣家雖不一定適用消保法鑑賞期，但仍受民法（買賣瑕疵擔保）拘束，涉詐欺可報案，並可透過平台申訴。", difficulty:3},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子看到同一賣家天天賣「全新限量鞋」且價格低到離譜。這最可能是？", options:["他是大盤商","詐騙或販售仿冒品的高風險訊號，價格異常便宜要警覺","他很佛心"], answer:1, explain:"天天有貨、價格異常便宜的「限量鞋」賣家，高機率是詐騙或賣仿冒品，切勿貪小便宜。", difficulty:3},
+  {topic:"二手球鞋交易", type:"choice", q:"買二手鞋前，最推薦的「防詐自保三步驟」是？", options:["看心情決定","確認賣家身分／評價、要求平台交易與驗鞋、保留完整證據","越便宜越好直接買"], answer:1, explain:"防詐自保三步驟：確認賣家可信度、走平台金流並驗鞋、保留對話與付款證據，缺一不可。", difficulty:3},
+  {topic:"二手球鞋交易", type:"choice", q:"兒子面交時發現鞋子是假貨當場拒絕，賣家惱羞威脅。他該？", options:["硬碰硬","保持冷靜離開現場，必要時報警，勿與賣家肢體或言語衝突","乖乖付錢了事"], answer:1, explain:"面交遇假貨或威脅，應以自身安全為重，冷靜離開並報警處理，勿激化衝突。", difficulty:3},
+
+// ===== 主題 4：演唱會黃牛票 =====
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒心愛的偶像開唱，正規票 5 分鐘秒殺，黃牛開價翻三倍。她能買嗎？", options:["為了偶像值得","加價轉售票券已違反文創法，買黃牛票也有風險，應走正規退換票與候補機制","拜託媽媽買黃牛"], answer:1, explain:"藝文表演票券加價轉售（黃牛）已違反文化創意產業發展法，可處罰鍰甚至刑責，消費者也不宜助長黃牛。", difficulty:1},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒在網上看到「原價讓票」的好心人，但要求「先轉帳再寄票」。她該？", options:["好心人不會騙人","先轉帳無保障，可能票財兩空，應透過官方或可驗證管道交易","多轉一點表示誠意"], answer:1, explain:"「先轉帳後寄票」缺乏保障，詐騙常以此手法詐財，應使用可驗證、有保障的交易方式。", difficulty:1},
+  {topic:"演唱會黃牛票", type:"choice", q:"加價轉售演唱會門票的黃牛，依法可能面臨什麼後果？", options:["沒事","依文創法可處票面金額一定倍數罰鍰，以不正方法搶票更可能涉刑責","頂多被罵"], answer:1, explain:"文化創意產業發展法規定，加價轉售藝文表演票券可處罰鍰，以掃票程式等不正方式取得更可能處刑責。", difficulty:1},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒搶不到票，黃牛說「用我的掃票程式，保證幫你搶到，先付 2000 手續費」。她該？", options:["趕快付錢","使用掃票程式搶票本身違法，付手續費還可能被騙，應拒絕","問黃牛能不能打折"], answer:1, explain:"以掃票程式等不正方式搶票違反文創法，付手續費給黃牛更有詐騙風險，應拒絕並向官方反映。", difficulty:1},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒買了演唱會票，當天臨時有事不能去，想退票。她該知道？", options:["票買了不能退","藝文表演票券應載明退換票機制，依售票契約規定辦理退票","只能送人"], answer:1, explain:"依規定藝文表演票券應訂定退換票機制，消費者可依售票網公告的退票規定辦理，別以為一定不能退。", difficulty:1},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒在黃牛那買到「假票」，進場時被攔下，黃牛已封鎖她。她該？", options:["哭著回家","保留交易證據報案，買假票遭詐可撥 165","硬闖入場"], answer:1, explain:"買到假票遭詐騙，應保留對話與付款證據，撥 165 反詐騙專線或報案，切勿硬闖。", difficulty:2},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒看黃牛票比原價便宜，心想「黃牛虧本讓票」。這可能嗎？", options:["可能是假票或詐騙，比原價低的黃牛票要提高警覺","黃牛良心發現","一定是最划算的票"], answer:0, explain:"黃牛票通常加價，若反常地低於原價，高機率是假票或詐騙，切勿因貪便宜上當。", difficulty:2},
+  {topic:"演唱會黃牛票", type:"choice", q:"演唱會退票被收高額「退票手續費」，女兒覺得不合理。她該？", options:["手續費隨業者開心","退票手續費應合理且事先公告，過高可向消保單位申訴","退票就該被剝皮"], answer:1, explain:"退票手續費應於售票時明確公告且合理，若明顯過高、顯失公平，消費者可向消保單位申訴。", difficulty:2},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒把搶到的票原價轉讓給朋友，順手多收 500「跑腿費」。這樣可以嗎？", options:["好朋友沒差","加價轉售藝文票券即可能違反文創法，即便是「跑腿費」也要小心","原價轉讓本來就該收錢"], answer:1, explain:"藝文表演票券加價轉售即有違反文創法的風險，所謂「跑腿費」可能構成加價，應避免。", difficulty:2},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒被慫恿「集資買黃牛票」，說大家一起分攤比較便宜。正確態度是？", options:["人多力量大","集資買黃牛票一樣違法且有詐騙風險，應拒絕並宣導走正規管道","大家一起被騙也甘心"], answer:1, explain:"集資買黃牛票不能改變其違法本質，且更容易被詐騙，應拒絕並宣導使用正規售票與候補機制。", difficulty:2},
+  {topic:"演唱會黃牛票", type:"choice", q:"售票網站加價賣「套裝組合」（票＋周邊＋手續費）變相抬高價格。這算黃牛嗎？", options:["不算，有附周邊","若變相加價轉售票券，仍可能被認定違反文創法，應留意","業者一定有良心"], answer:1, explain:"以套裝、捆綁等方式變相加價販售票券，仍可能被認定違反文創法的加價轉售，消費者與業者都應留意。", difficulty:3},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒發現黃牛用程式掃光票券，害粉絲都買不到。她可以向哪個單位檢舉？", options:["打給里長","向文化部或警政單位檢舉，掃票行為可能涉刑責","發文罵一罵就好"], answer:1, explain:"以不正方法搶票違反文創法，可向文化部或警政單位檢舉，遏止黃牛亂象。", difficulty:3},
+  {topic:"演唱會黃牛票", type:"choice", q:"女兒買到黃牛票後悔了，想去檢舉黃牛。她能怎麼做？", options:["檢舉也沒用","保留黃牛加價販售的證據，向主管機關檢舉","幫黃牛保守秘密"], answer:1, explain:"檢舉黃牛需保留加價販售、交易紀錄等證據，向文化部等主管機關檢舉，可遏止不法。", difficulty:3},
+  {topic:"演唱會黃牛票", type:"choice", q:"演唱會因故取消，女兒的票錢怎麼退？", options:["票錢沒了","主辦單位應依公告的退票機制全額退費，消費者保留票券與付款紀錄申請","只能換下一場"], answer:1, explain:"演唱會取消，主辦方應依售票契約公告的機制辦理退票退費，消費者可保留票券與付款紀錄申請，權益受保障。", difficulty:3},
+  {topic:"演唱會黃牛票", type:"choice", q:"關於演唱會票券消費，下列哪個觀念最正確？", options:["黃牛票是自由的市場行為","拒買黃牛、走正規管道、了解退換票規定，才是保護自己又守法","搶不到票就去買假票"], answer:1, explain:"拒買黃牛票、透過正規管道購票、了解退換票機制，既能保護自身權益，也能遏止違法黃牛行為。", difficulty:3},
+
+// ===== 主題 5：打工薪資糾紛 =====
+  {topic:"打工薪資糾紛", type:"choice", q:"兒子打工第一個月，老闆說「前三個月是學習期，不給薪水」。這合理嗎？", options:["合理，學東西要付學費","不合理，提供勞務就應領薪，不得以「學習期」為由不給薪","看老闆心情"], answer:1, explain:"勞工提供勞務即有請求薪資的權利，「學習期不給薪」違反勞動法令，工讀生同樣受保障。", difficulty:1},
+  {topic:"打工薪資糾紛", type:"choice", q:"兒子打工領到薪水，發現比說好的少，老闆說「扣制服費和清潔費」。他該？", options:["默默吞下","要求老闆說明扣款名目與薪資明細，不合理扣款可申訴","怪自己太認真"], answer:1, explain:"雇主應提供薪資明細，不得任意以不明名目扣薪，消費者可要求說明，不合理扣款可向勞政單位申訴。", difficulty:1},
+  {topic:"打工薪資糾紛", type:"choice", q:"女兒 16 歲想去打工，法律上有什麼規定？", options:["未成年不能打工","15 歲以上未滿 18 歲打工，需法定代理人同意，且工作時間受限制","隨時都可以打工"], answer:1, explain:"15 歲以上未滿 18 歲屬童工範疇，打工需法定代理人同意，工時也受勞基法特別保護。", difficulty:1},
+  {topic:"打工薪資糾紛", type:"choice", q:"兒子打工被要求加班到半夜，卻只給原本的時薪。加班費怎麼算？", options:["老闆說沒有就沒有","依法加班應給加班費，延長工時有加成規定","加班是為了磨練"], answer:1, explain:"勞工延長工時，雇主應依勞基法給付加班費（加成），不得以「責任制」或口頭規避。", difficulty:1},
+  {topic:"打工薪資糾紛", type:"choice", q:"女兒打工，老闆說「沒做滿一個月就走，不發薪水」。合法嗎？", options:["合法，老闆規定最大","不合法，實際提供的勞務期間都應給薪","離職就該被扣薪"], answer:1, explain:"勞工離職時，雇主仍應就其實際工作期間給付薪資，不得以「未做滿」為由拒發。", difficulty:1},
+  {topic:"打工薪資糾紛", type:"choice", q:"兒子打工，老闆用 LINE 口頭談好薪水，沒簽任何契約。出問題時他該？", options:["沒契約就認了","保留對話、出勤、薪資紀錄，即便口頭約定也受保障，可申訴","下次記得錄音威脅老闆"], answer:1, explain:"勞動契約不以書面為必要，口頭約定亦有效，但應保留對話、出勤紀錄等證據，以利主張權益。", difficulty:2},
+  {topic:"打工薪資糾紛", type:"choice", q:"女兒打工被要求先交 3000 元「押金和保證金」。這正常嗎？", options:["正常，很多工作都要","雇主不得預扣勞工工資或收取保證金，要求繳交押金違反法令","為了工作值得"], answer:1, explain:"雇主不得以任何理由預扣工資或向勞工收取保證金，要求先繳押金是違法行為，應拒絕。", difficulty:2},
+  {topic:"打工薪資糾紛", type:"choice", q:"兒子打工時摔傷，老闆說「工讀生沒勞保，自己處理」。這樣對嗎？", options:["對，工讀生沒保障","雇主應為勞工投保，工讀生一樣要有勞保，職災雇主須負責","自己認衰"], answer:1, explain:"雇主依法應為勞工（含工讀生）投保勞保，工作中受傷屬職災，雇主應負相關責任，不得以未投保規避。", difficulty:2},
+  {topic:"打工薪資糾紛", type:"choice", q:"女兒打工的店突然倒了，老闆失聯，積欠兩個月薪水。她該？", options:["自認倒楣","向勞政單位申訴，申請工資墊償等救濟，並保留出勤與薪資證據","去砸店"], answer:1, explain:"雇主倒閉欠薪，勞工可向勞政單位申訴，並透過工資墊償基金等機制救濟，保留證據是關鍵。", difficulty:2},
+  {topic:"打工薪資糾紛", type:"choice", q:"兒子打工，老闆用「實習生」名義讓他做正職的工作，卻只給極低津貼。他該？", options:["實習生就該吃虧","以實習為名行勞務剝削，仍可能構成僱傭關係，應依法給薪，可申訴","忍到畢業"], answer:1, explain:"以「實習生」名義規避薪資，若實際提供勞務、受指揮監督，仍可能成立僱傭關係，雇主應依法給薪。", difficulty:2},
+  {topic:"打工薪資糾紛", type:"choice", q:"女兒打工被要求簽「自願放棄加班費」的切結書。這份切結書有效嗎？", options:["簽了就要遵守","勞基法保障屬強行規定，放棄加班費的約定無效，仍可主張","老闆開心就好"], answer:1, explain:"勞基法對加班費等保障屬強行規定，勞工不得預先拋棄，要求簽放棄切結書的約定無效。", difficulty:3},
+  {topic:"打工薪資糾紛", type:"choice", q:"兒子打工薪水被以「遲到一次扣 500」亂扣，一個月被扣到快歸零。他該？", options:["遲到就該罰","罰扣工資需符合法令與合理性，天價罰款顯失公平，可申訴","下次不遲到就好"], answer:1, explain:"雇主不得任意以高額罰款苛扣工資，違反法令或顯失公平的罰則，勞工可向勞政單位申訴。", difficulty:3},
+  {topic:"打工薪資糾紛", type:"choice", q:"打工遇到薪資糾紛，可以向哪個機關申訴？", options:["衛生所","各縣市政府勞工局（勞動局）或勞動部，也可撥 1955","里長辦公室"], answer:1, explain:"薪資、工時等勞資爭議，可向縣市政府勞工局申訴，或撥勞動部 1955 專線諮詢。", difficulty:3},
+  {topic:"打工薪資糾紛", type:"choice", q:"女兒打工發現老闆沒幫她投保，還要求超時工作。她該採取什麼行動？", options:["忍氣吞聲保住工作","蒐集證據後向勞政單位檢舉，未投保與超時都違法","跟老闆吵架"], answer:1, explain:"未投保勞保、超時工作均違反法令，勞工應蒐集證據向勞政單位檢舉申訴，維護自身權益。", difficulty:3},
+  {topic:"打工薪資糾紛", type:"choice", q:"關於工讀生打工權益，下列哪個觀念最正確？", options:["工讀生沒保障是常態","工讀生同樣受勞基法保障，簽約、留紀錄、懂申訴管道，才能保護自己","老闆說了算"], answer:1, explain:"工讀生與一般勞工同樣受勞基法保障，打工前了解契約內容、保留紀錄、熟悉申訴管道，才能真正保護自己。", difficulty:3},
+
+// ===== 主題 6：網路交友詐騙 =====
+  {topic:"網路交友詐騙", type:"choice", q:"兒子在交友軟體認識「正妹」，才聊三天對方就說「家裡急用，借我 5000」。他該？", options:["真愛無價，借了","網路剛認識就借錢是典型詐騙訊號，應拒絕並提高警覺","借一半表示誠意"], answer:1, explain:"剛認識不久就開口借錢，是「感情詐騙／殺豬盤」的典型起手式，應拒絕並警覺。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"女兒的網友說「視訊一下」，結果開鏡頭的是帥哥，聊沒多久卻開始推銷投資。這是？", options:["真愛兼賺錢","交友軟體上突然推銷投資、加密貨幣，是詐騙高風險訊號","天上掉下來的機會"], answer:1, explain:"交友對象突然轉向推銷投資、虛擬貨幣，多半是詐騙集團的「殺豬盤」套路，應立即警覺並封鎖。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"兒子的女網友說「要去國外找你，機票錢先幫我出，見面就還」。他該？", options:["為愛刷卡","未見面就先墊錢是詐騙話術，應拒絕","馬上匯機票錢"], answer:1, explain:"以「見面」為餌要求先墊付機票、手續費等，是常見詐騙話術，未見面就別轉帳。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"女兒的網友傳來一個「交友專用 App」連結，要她下載註冊。她該？", options:["照著下載","不明來源連結可能藏木馬或釣魚程式，切勿隨意下載註冊","問對方好不好用"], answer:1, explain:"來路不明的 App 連結可能竊取個資、植入木馬，切勿隨意下載，應使用官方商店下載。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"兒子被網友慫恿「先互傳照片」建立信任，對方卻拿照片威脅要散布。這是？", options:["情趣","性勒索／影像勒索，應停止接觸、保存證據並報警","自己太蠢"], answer:1, explain:"以私密影像威脅勒索屬犯罪，應立即停止接觸、保存對話證據並報警，切勿配合匯款。", difficulty:1},
+  {topic:"網路交友詐騙", type:"choice", q:"兒子的女網友說「我的帳戶被凍結，借我戶頭轉一下錢，給你分紅」。他該？", options:["賺外快","提供帳戶可能成詐騙共犯或洗錢工具，切勿出借帳戶","借戶頭沒什麼"], answer:1, explain:"出借帳戶給他人收款，可能淪為詐騙集團的人頭帳戶，涉及洗錢與詐欺共犯，後果嚴重。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"女兒的網友身世淒慘、天天哭訴，讓她越陷越深，最後開口借大筆錢。她該？", options:["同情心氾濫就借","情感操控是詐騙手法，應保持理性、與信任的人商量","把壓歲錢都匯過去"], answer:1, explain:"詐騙常利用同情與情感操控，讓人失去判斷。遇到大筆金錢請求，務必冷靜並與家人朋友商量。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"兒子在交友軟體被要求「先買遊戲點數當保證金，才能見面」。這正常嗎？", options:["正常流程","要求買點數、匯款作保證金是詐騙，正規交友不需付款","為了見面值得"], answer:1, explain:"以「保證金」「解鎖」名義要求購買遊戲點數或匯款，是典型詐騙，正規交友絕不會要你付錢。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"女兒的帥哥網友自稱「國外軍醫」，說要寄貴重包裹回台，要她付關稅。她該？", options:["幫他付關稅","這是經典「包裹詐騙」，應拒絕並封鎖","問包裹值多少錢"], answer:1, explain:"「軍醫／富商寄包裹、要你付關稅或手續費」是經典跨國詐騙劇本，應拒絕並封鎖。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"兒子發現自己被詐騙了，心裡害怕又丟臉，最該做什麼？", options:["隱瞞到底","告訴信任的家人並保留證據，撥 165 或報案，越早處理越好","自己找駭客報復"], answer:1, explain:"遭詐騙後應勇於求助，告知家人、保留證據、撥 165 或報案，及早處理才能減少損失，別因羞恥而延誤。", difficulty:2},
+  {topic:"網路交友詐騙", type:"choice", q:"女兒的網友約她「私下見面」，還指定地點、要她別告訴家人。她該？", options:["偷偷赴約","未成年人見網友應有大人陪同、告知家人，且選公開場所，安全第一","帶零用錢去"], answer:1, explain:"未成年與網友見面風險高，應告知家人、由大人陪同、選公開場所，切勿獨自赴約。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"交友詐騙常見的「殺豬盤」是什麼？", options:["養豬教學","詐騙集團長期經營感情取得信任後，再誘導投資詐財的手法","豬肉料理直播"], answer:1, explain:"「殺豬盤」指詐騙集團先培養感情、取得信任（養豬），再誘騙投資或借錢一次榨乾（殺豬），是常見網路交友詐騙。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"兒子被網友慫恿一起「投資虛擬幣保證賺」，還秀出高獲利截圖。他該？", options:["跟著一起賺","保證獲利、高報酬是詐騙鐵證，截圖可造假，應拒絕並警覺","先投小錢試試"], answer:1, explain:"「保證獲利」「高報酬」是詐騙核心話術，獲利截圖可後製造假，切勿投入，應拒絕並提高警覺。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"遇到疑似網路交友詐騙，要查證或報案該撥哪支專線？", options:["165 反詐騙專線","104 查號台","168 理財專線"], answer:0, explain:"165 是警政署反詐騙諮詢專線，遇到疑似詐騙可撥打求證或報案，切勿自行匯款。", difficulty:3},
+  {topic:"網路交友詐騙", type:"choice", q:"下列哪個交友行為最安全？", options:["剛認識就匯款","不輕信來路不明的連結與金錢請求，見面告知家人並選公開場合","把帳戶借給對方用"], answer:1, explain:"網路交友安全關鍵：不輕信不明連結、不隨意匯款或出借帳戶、見面告知家人並選公開場所。", difficulty:3},
+
+// ===== 主題 7：遊戲點數詐騙 =====
+  {topic:"遊戲點數詐騙", type:"choice", q:"兒子接到電話：「你的帳號被盜，要買遊戲點數驗證身分才能解鎖。」他該？", options:["趕快去買點數","任何要求「買點數」解鎖、驗證的電話都是詐騙，直接掛斷","問要買多少"], answer:1, explain:"詐騙常以「帳號被盜、中獎、解鎖」為由要求購買遊戲點數，正規客服絕不會這樣做，應直接掛斷。", difficulty:1},
+  {topic:"遊戲點數詐騙", type:"choice", q:"女兒網購後接到客服：「訂單設定成分期，要你買點數解除。」她該？", options:["照做解除分期","這是「解除分期付款」詐騙，正規退款不需買點數，掛斷並打 165","買點數解除比較快"], answer:1, explain:"「訂單設成分期、要買點數解除」是經典詐騙話術，正規平台不會要求購買點數，應掛斷並撥 165。", difficulty:1},
+  {topic:"遊戲點數詐騙", type:"choice", q:"兒子的「遊戲好友」說：「幫我買點數儲值，之後還你現金，還多給你。」他該？", options:["有賺頭","以「代買點數、事後還現金」為餌的常是詐騙或洗錢，應拒絕","幫朋友應該的"], answer:1, explain:"「代買點數再還現金」可能涉及詐騙或洗錢，切勿出借帳戶或代購，以免捲入麻煩。", difficulty:1},
+  {topic:"遊戲點數詐騙", type:"choice", q:"女兒看到「點數特價 5 折，限時搶購」的廣告，連結到一個陌生網站。她該？", options:["手刀搶購","超低價點數多是詐騙或盜刷管道，陌生網站風險高，應拒絕","拉同學一起買"], answer:1, explain:"遠低於市價的點數多是詐騙或來自盜刷，陌生網站交易風險極高，切勿貪小便宜。", difficulty:1},
+  {topic:"遊戲點數詐騙", type:"choice", q:"兒子被要求「買點數後把序號拍照傳給我」。為什麼這很危險？", options:["沒什麼","點數序號等同現金，一經使用就無法追回，傳出去就等於送錢","對方很需要點數"], answer:1, explain:"遊戲點數序號等同現金，被他人使用後難以追回，把序號傳給陌生人等於白白送錢。", difficulty:1},
+  {topic:"遊戲點數詐騙", type:"choice", q:"兒子收到「恭喜抽中限定造型，先買點數解鎖領取資格」的訊息。他該？", options:["開心領獎","中獎還要求先買點數是詐騙，應無視並查證","問造型長怎樣"], answer:1, explain:"「中獎先買點數／付手續費」是詐騙套路，正規活動不會要求中獎者先付款，應無視並查證。", difficulty:2},
+  {topic:"遊戲點數詐騙", type:"choice", q:"女兒的「客服」要求她「視訊操作點數購買流程，否則帳號會停權」。她該？", options:["乖乖照做","這是話術施壓，正規客服不會要求買點數或視訊操作，應掛斷","趕快買點數保帳號"], answer:1, explain:"以「停權」「封號」威脅逼買點數是詐騙施壓手法，正規客服不會這樣做，應掛斷並循官方管道查證。", difficulty:2},
+  {topic:"遊戲點數詐騙", type:"choice", q:"兒子被騙去買了 3000 元點數，才發現上當。他第一時間該？", options:["認賠","立即聯繫購買管道看能否止付，並撥 165 報案，保留序號與對話證據","把點數用掉"], answer:1, explain:"遭點數詐騙應第一時間聯繫通路能否止付，並撥 165 報案、保留序號與對話紀錄，爭取追回機會。", difficulty:2},
+  {topic:"遊戲點數詐騙", type:"choice", q:"女兒在蝦皮看到「代儲點數 8 折」，賣家要她「加 LINE 私下轉帳」。她該？", options:["私下轉帳省錢","私下轉帳的代儲高機率是詐騙，應拒絕並在平台內交易","轉一半試水溫"], answer:1, explain:"要求私下轉帳的代儲點數，往往是詐騙或盜刷，應拒絕私下交易，堅持平台金流保障。", difficulty:2},
+  {topic:"遊戲點數詐騙", type:"choice", q:"兒子想買遊戲點數，最安全的方式是？", options:["找最便宜的私下賣家","透過遊戲官方或正規授權通路購買","在路邊攤買點數卡"], answer:1, explain:"購買點數應透過官方或正規授權通路，避免私下交易與來路不明的低價點數，保障自身權益。", difficulty:2},
+  {topic:"遊戲點數詐騙", type:"choice", q:"詐騙集團為什麼特別愛叫受害者「買遊戲點數」？", options:["點數好喝","點數等值現金、序號易變現、難追蹤，是詐騙洗錢的常用管道","點數有收藏價值"], answer:1, explain:"遊戲點數等值現金、序號容易變現且難以追蹤，成為詐騙集團詐財與洗錢的常用工具。", difficulty:3},
+  {topic:"遊戲點數詐騙", type:"choice", q:"兒子被慫恿「買點數借給朋友解任務，之後還你」。這可能涉及什麼風險？", options:["純粹助人","可能涉及詐騙或洗錢，自己成了人頭，還可能觸法","沒風險"], answer:1, explain:"以各種名義要求代買點數，可能讓自己淪為詐騙或洗錢的人頭，涉及法律責任，應拒絕。", difficulty:3},
+  {topic:"遊戲點數詐騙", type:"choice", q:"女兒被騙買點數，賣點數的通路（超商）有責任賠償嗎？", options:["一定有","通路通常只是販售端，責任在詐騙者，應保留購買紀錄並報案，通路無詐騙故意一般不負賠償","通路要全賠"], answer:1, explain:"超商等通路僅是販售點數，除非知情參與，否則不負賠償責任，受害應保留紀錄報案，追討詐騙者。", difficulty:3},
+  {topic:"遊戲點數詐騙", type:"choice", q:"遇到「買點數」相關的可疑要求，正確處理方式是？", options:["照做最快","一律先警覺、不配合、掛斷或封鎖，並撥 165 查證","先問問對方累不累"], answer:1, explain:"凡涉及「買點數」的可疑要求，應一律警覺、拒絕配合，必要時撥 165 查證，切勿輕信。", difficulty:3},
+  {topic:"遊戲點數詐騙", type:"choice", q:"下列哪個「點數」情境最可能是詐騙？", options:["在官方商店原價買點數","陌生人要求你買點數並把序號傳給他，或用來「解鎖、退款、領獎」","在遊戲內正常儲值"], answer:1, explain:"陌生人要求買點數並交出序號，或用於解鎖、退款、領獎、解除分期等，幾乎都是詐騙。", difficulty:3},
+
+// ===== 主題 8：線上轉帳詐騙 =====
+  {topic:"線上轉帳詐騙", type:"choice", q:"兒子收到簡訊：「您的帳戶遭凍結，點擊連結重新驗證。」他該？", options:["點連結驗證","這是釣魚簡訊，切勿點擊，直接向銀行官方管道查證","回撥簡訊電話"], answer:1, explain:"「帳戶凍結、點連結驗證」是釣魚詐騙，連結可能竊取帳密，應透過銀行官方管道（官網、客服）查證。", difficulty:1},
+  {topic:"線上轉帳詐騙", type:"choice", q:"女兒網購的賣家說「轉帳失敗，重新提供你的卡號和驗證碼」。她該？", options:["乖乖提供","正規交易不需提供驗證碼，索取卡號驗證碼是詐騙，應拒絕","重轉一次試試"], answer:1, explain:"任何要求提供信用卡卡號、安全碼、驗證碼的都是詐騙，正規交易與退款都不需要這些資訊。", difficulty:1},
+  {topic:"線上轉帳詐騙", type:"choice", q:"兒子要轉帳給同學買東西，轉帳前最重要的動作是？", options:["手速要快","再三確認收款帳號、金額正確，避免誤轉或遭詐","看心情轉"], answer:1, explain:"轉帳前務必核對收款帳號、戶名與金額，避免轉錯帳或遭詐騙，轉出後很難追回。", difficulty:1},
+  {topic:"線上轉帳詐騙", type:"choice", q:"女兒接到「銀行客服」說「你的網銀被盜用，先把錢轉到安全帳戶」。她該？", options:["趕快轉錢保平安","銀行不會要求把錢轉到「安全帳戶」，這是詐騙，掛斷並向銀行查證","轉一點試試"], answer:1, explain:"「轉到安全帳戶」是詐騙話術，銀行絕不會要求客戶把錢轉出，應掛斷並向銀行官方查證。", difficulty:1},
+  {topic:"線上轉帳詐騙", type:"choice", q:"兒子在拍賣平台交易，賣家要求「改用 LINE 私下轉帳，省手續費」。他該？", options:["省錢又方便","脫離平台私下轉帳缺乏保障，詐騙高發，應拒絕","轉過去省手續費"], answer:1, explain:"要求脫離平台私下轉帳是詐騙高風險訊號，應堅持平台金流，出問題才有保障與追償管道。", difficulty:1},
+  {topic:"線上轉帳詐騙", type:"choice", q:"兒子誤轉帳給錯的人，對方拒不還錢。他該？", options:["自認倒楣","保留轉帳紀錄，先聯繫銀行，可依民法請求返還，必要時報警","再轉一次逼他"], answer:1, explain:"誤轉帳款，受款人無權保有，可依民法不當得利請求返還，先聯繫銀行協助，拒還可報警或提告。", difficulty:2},
+  {topic:"線上轉帳詐騙", type:"choice", q:"女兒被假客服騙著操作轉帳，錢已轉出。她第一時間該？", options:["放棄治療","立即聯繫銀行通報、申請凍結或止付，並撥 165 報案","再轉一次看能不能追回"], answer:1, explain:"遭詐轉帳後應第一時間聯繫銀行通報、申請止付凍結，並撥 165 報案，動作越快越有機會攔截。", difficulty:2},
+  {topic:"線上轉帳詐騙", type:"choice", q:"兒子收到「網路銀行更新通知」的 Email，要他點連結登入。他該？", options:["點進去更新","不點不明連結，直接開官方 App 或官網查證，防釣魚","回覆信件給資料"], answer:1, explain:"釣魚信件會偽裝銀行通知，誘使登入假網站竊取帳密，應直接使用官方 App 或官網查證，勿點連結。", difficulty:2},
+  {topic:"線上轉帳詐騙", type:"choice", q:"女兒的「朋友」用 LINE 說急用錢，要她轉帳救急。她最該？", options:["朋友開口就轉","先以電話或視訊向本人求證，帳號可能被盜，防冒名詐騙","轉一半意思一下"], answer:1, explain:"詐騙常盜用 LINE 帳號冒名借錢，接到借錢訊息應先以電話或視訊向本人求證，切勿直接轉帳。", difficulty:2},
+  {topic:"線上轉帳詐騙", type:"choice", q:"兒子看到「投資保證獲利，先轉入金到指定帳戶」的廣告。他該？", options:["先投小錢","保證獲利、指定私人帳戶收款是詐騙特徵，應拒絕","問有沒有保本"], answer:1, explain:"「保證獲利」「匯款到私人帳戶」是投資詐騙的典型特徵，正規投資不會這樣操作，應拒絕並警覺。", difficulty:2},
+  {topic:"線上轉帳詐騙", type:"choice", q:"轉帳給陌生人時，怎麼判斷收款帳號可能有問題？", options:["看不出來","帳號為私人戶且說詞反覆、要求私下交易、催促匯款，都是警訊","戶名很長就安全"], answer:1, explain:"要求私下交易、催促匯款、說詞前後不一、匯入不明私人帳戶，都是詐騙警訊，應暫停並查證。", difficulty:3},
+  {topic:"線上轉帳詐騙", type:"choice", q:"兒子被詐騙集團當成人頭，出借帳戶收了一筆來路不明的錢。他會怎樣？", options:["賺到了","可能涉洗錢與詐欺共犯，帳戶被列警示，後果嚴重","沒關係"], answer:1, explain:"出借帳戶收不明款項，可能淪為詐騙人頭，涉及洗錢與詐欺共犯刑責，帳戶遭警示凍結，後果極嚴重。", difficulty:3},
+  {topic:"線上轉帳詐騙", type:"choice", q:"女兒轉帳後發現對方是詐騙，已經過了兩天。還能追回嗎？", options:["一定追不回","立即報案並通報銀行，警方可協調警示帳戶攔阻，仍有機會但越早越好","等對方良心發現"], answer:1, explain:"即使已過數日，仍應立即報案並通報銀行，透過警示帳戶機制攔阻，時間越早成功機會越高。", difficulty:3},
+  {topic:"線上轉帳詐騙", type:"choice", q:"線上轉帳交易最安全的習慣是？", options:["越方便越好","只透過官方管道與平台、核對帳號、不私下轉帳、不點不明連結","朋友介紹的就安全"], answer:1, explain:"安全的轉帳習慣：用官方與平台管道、再三核對帳號金額、拒絕私下轉帳、不點不明連結。", difficulty:3},
+  {topic:"線上轉帳詐騙", type:"choice", q:"接到疑似詐騙的轉帳要求，第一步該做什麼？", options:["先轉再說","停下動作、不配合、立即撥 165 查證","問對方要多少"], answer:1, explain:"遇到疑似詐騙轉帳要求，應立即停止、拒絕配合，並撥 165 反詐騙專線查證，切勿先行轉帳。", difficulty:3},
+
+];
+
+</script>
+<script>
+const YOUTH_EXTRA_B = [
+
+// ===== 主題 9：網拍賣家詐騙 =====
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒在拍賣網站看到超便宜的耳機，賣家評價卻全是「新帳號、零成交」。她該？", options:["便宜就先買","新帳號、零評價、價格異常低是詐騙訊號，應避開","賭一把"], answer:1, explain:"全新帳號、零評價、價格遠低於行情，是網拍詐騙的典型特徵，應避開這類賣家。", difficulty:1},
+  {topic:"網拍賣家詐騙", type:"choice", q:"賣家說「商品在海外倉庫，要先匯款才出貨，走海運要一個月」。女兒該？", options:["匯款等貨","未出貨先收全額、且來源不明的賣家常是詐騙，應拒絕","多匯一點催他快出"], answer:1, explain:"要求先匯全額、貨源不明、出貨時間誇張長的，常是詐騙賣家，應提高警覺。", difficulty:1},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒下單後，賣家說「系統出錯，要你重複下單，之前那筆會自動退款」。她該？", options:["照做重下單","這是詐騙話術，誘使你重複付款，應停止並向平台查證","重下單比較安心"], answer:1, explain:"「系統出錯要重複下單」是詐騙常用話術，誘使消費者多次付款，應停止並向平台查證。", difficulty:1},
+  {topic:"網拍賣家詐騙", type:"choice", q:"網拍商品標價 99 元，結帳才發現運費加包裝費要 300。女兒該？", options:["閉眼下單","結帳前看清總價，低價誘餌、隱藏費用是常見手法","怪自己沒看清"], answer:1, explain:"低價商品搭配高額運費、隱藏費用是常見手法，結帳前應看清總金額再決定。", difficulty:1},
+  {topic:"網拍賣家詐騙", type:"choice", q:"賣家要求女兒「貨到付款」卻寄來來路不明的商品（不是你訂的）。她該？", options:["照樣付錢收下","「幽靈包裹」詐騙，收到未訂購的商品應拒收並反映","打開看看"], answer:1, explain:"收到自己沒訂購的貨到付款包裹，是「幽靈包裹」詐騙，應拒收並向物流或平台反映。", difficulty:1},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒網拍交易，賣家突然說「平台故障，改 LINE 私下轉帳給你優惠」。她該？", options:["私下轉帳拿優惠","要求脫離平台的私下交易是詐騙訊號，應拒絕","轉過去再回報平台"], answer:1, explain:"賣家引導脫離平台私下交易，通常為了規避平台監管與保障，出問題難追償，應拒絕。", difficulty:2},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒付款後，賣家一直「已讀不回」，還把商品下架、帳號停用。她該？", options:["認賠","保留訂單與付款紀錄，向平台申訴並撥 165、報案","等賣家良心發現"], answer:1, explain:"付款後賣家失聯、下架商品、停用帳號是詐騙徵兆，應保留證據向平台申訴並報案。", difficulty:2},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒想確認賣家是否可信，最該看什麼？", options:["賣家頭貼帥不帥","成交評價、成立時間、是否企業認證、有無異常低價","商品照片多不多"], answer:1, explain:"判斷賣家可信度應看成交評價、帳號成立時間、是否認證、價格是否異常，而非表面形象。", difficulty:2},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒買到假貨想退貨，賣家要求「先給五星好評才處理退貨」。她該？", options:["給好評求退貨","以好評要脅才處理售後，不合理，應拒絕並向平台申訴","寫差評報復"], answer:1, explain:"以「先給好評才處理」要脅消費者，是規避負評與售後責任的手法，應拒絕並向平台申訴。", difficulty:2},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒在網拍看到「正品保障、假一賠十」，收到卻還是假貨。這承諾能要求兌現嗎？", options:["廣告而已","賣家的承諾構成契約內容，可要求依承諾處理，拒絕可申訴","假一賠十是騙人的"], answer:1, explain:"「假一賠十」等賣家承諾屬契約內容，消費者可據此主張，賣家拒履行可向消保單位申訴。", difficulty:2},
+  {topic:"網拍賣家詐騙", type:"choice", q:"網拍賣家要求女兒「先匯訂金，商品到台灣再付尾款」。這種方式？", options:["很合理","訂金匯入私人帳戶且無保障，風險高，應使用平台擔保","訂金不用給太多"], answer:1, explain:"預付訂金且缺乏平台保障，風險高，詐騙常收款後失聯，應優先使用平台金流擔保。", difficulty:3},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒被騙後想求償，但賣家在國外、找不到人。她還有什麼救濟？", options:["完全沒救","可向平台申訴、申請交易爭議，並向消保單位反映跨境爭議","自己飛去討債"], answer:1, explain:"跨境詐騙雖難追償，仍可向平台申訴、申請爭議款，並向消保單位反映，非完全無救濟。", difficulty:3},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒發現自己成了「幽靈包裹」受害者，最該採取的行動是？", options:["付錢認衰","拒收、保留物流單據，向平台或 165 反映","拆開用掉"], answer:1, explain:"幽靈包裹應拒收並保留單據，向平台、物流反映或撥 165，切勿付款收下。", difficulty:3},
+  {topic:"網拍賣家詐騙", type:"choice", q:"網拍交易想避開詐騙，下列哪個習慣最正確？", options:["越便宜越好","只透過平台交易、查證賣家評價、拒私下轉帳、保留證據","私下轉帳省手續費"], answer:1, explain:"避開網拍詐騙的關鍵：走平台交易、查證賣家、拒絕私下轉帳、保留完整交易證據。", difficulty:3},
+  {topic:"網拍賣家詐騙", type:"choice", q:"女兒網拍糾紛多次協調不成，可以尋求哪個正式救濟管道？", options:["發文公審","向縣市政府消保官申訴或申請消費爭議調解","找網紅爆料"], answer:1, explain:"消費爭議協調不成，可向縣市政府消保官申訴、申請消費爭議調解，是正式的救濟管道。", difficulty:3},
+
+// ===== 主題 10：直播斗內與打賞 =====
+  {topic:"直播斗內與打賞", type:"choice", q:"兒子看直播，主播甜甜地喊「刷一顆火箭就回你私訊喔」。他該？", options:["刷爆火箭","打賞換互動是話術，應理性看待，別為虛榮衝動花錢","把零用錢都刷下去"], answer:1, explain:"主播以「打賞換私訊、互動」誘導消費，應理性看待，別為一時虛榮衝動斗內。", difficulty:1},
+  {topic:"直播斗內與打賞", type:"choice", q:"兒子未成年，用爸媽的卡刷了好幾萬斗內主播。家長能怎麼處理？", options:["罵一頓就好","未成年未經同意的大額斗內，家長可主張契約不生效力並請求退款","斗內不能退"], answer:1, explain:"未成年未經法定代理人同意的斗內消費，家長可依民法主張契約不生效力，向平台申請退款。", difficulty:1},
+  {topic:"直播斗內與打賞", type:"choice", q:"直播間一直慫恿「再刷一點就上榜、就差你一個」，兒子越刷越停不下來。這是？", options:["熱情","斗內成癮徵兆，應設上限、冷靜評估，避免被氛圍綁架","主播很需要他"], answer:1, explain:"直播常營造「差一點上榜」的氛圍刺激消費，刷到停不下來是成癮徵兆，應設上限並冷靜。", difficulty:1},
+  {topic:"直播斗內與打賞", type:"choice", q:"女兒打賞後悔想退款，平台卻說「斗內是贈與，不能退」。她該知道？", options:["贈與真的不能退","斗內在法律上定位複雜，未成年或遭詐可爭取，但自願斗內退費通常困難","斗內一定全額退"], answer:1, explain:"自願斗內在法律上常被視為贈與或消費，退費困難；但未成年未經同意或遭詐騙時，可依民法或報案爭取。", difficulty:1},
+  {topic:"直播斗內與打賞", type:"choice", q:"主播私訊兒子：「幫我刷禮物衝榜，事後我把錢退你，還分紅。」他該？", options:["有分紅就刷","「刷完退你錢」常是詐騙或誘騙話術，錢一去難回，應拒絕","刷一點試試"], answer:1, explain:"「先刷、事後退錢還分紅」是誘騙話術，斗內出去的錢通常難以追回，切勿輕信。", difficulty:1},
+  {topic:"直播斗內與打賞", type:"choice", q:"兒子看直播時，突然跳出「儲值 999 送大禮」的限時活動，倒數計時逼他下單。他該？", options:["手刀儲值","限時倒數是催促消費的手法，應冷靜評估，別被時間壓力逼著刷","問主播划算嗎"], answer:1, explain:"「限時倒數」是利用時間壓力促使人衝動消費的手法，看到倒數更應放慢、理性評估。", difficulty:2},
+  {topic:"直播斗內與打賞", type:"choice", q:"女兒把一個月的零用錢全斗內了，之後吃土。她最該學到什麼？", options:["下個月繼續刷","斗內前應設定預算上限，量力而為，別超過負擔","怪主播太會撒嬌"], answer:1, explain:"斗內屬娛樂消費，應量力而為、設定預算，避免影響基本生活與開銷。", difficulty:2},
+  {topic:"直播斗內與打賞", type:"choice", q:"直播間的主播其實是「公會／公司」在背後操控話術催斗內。消費者該？", options:["照刷不誤","認清背後是商業操作，保持理性，別被話術牽著走","跟主播談感情"], answer:1, explain:"許多直播背後是公會商業運作，用話術刺激消費，消費者應認清本質、保持理性。", difficulty:2},
+  {topic:"直播斗內與打賞", type:"choice", q:"兒子斗內後帳號莫名被停權，斗內的錢也不見了。他該？", options:["認賠","向平台申訴釐清停權原因，主張退還未使用款項，可向消保單位反映","再儲值解鎖"], answer:1, explain:"帳號停權應向平台申訴釐清，未使用的儲值款項可主張退還，爭議可向消保單位反映。", difficulty:2},
+  {topic:"直播斗內與打賞", type:"choice", q:"主播以「可憐身世」博取同情，誘使觀眾不斷斗內。這是？", options:["真心分享","情感操控式募款／誘騙，應理性看待，避免過度投入","主播很辛苦"], answer:1, explain:"以悲情身世博取同情、誘導斗內，是情感操控手法，消費者應保持理性，量力而為。", difficulty:2},
+  {topic:"直播斗內與打賞", type:"choice", q:"女兒被主播慫恿「借錢也要刷禮物衝榜」，她陷入什麼風險？", options:["衝榜光榮","被誘導超支、舉債消費，可能財務失控，應堅守預算底線","主播會感謝她"], answer:1, explain:"被誘導借錢、超支斗內，會讓財務失控，應堅守預算底線，拒絕超過能力的消費。", difficulty:3},
+  {topic:"直播斗內與打賞", type:"choice", q:"未成年斗內想退款，正確的做法是？", options:["自認倒楣","由法定代理人出面，主張未成年契約不生效力，向平台申請退款","找主播私下喬"], answer:1, explain:"未成年斗內退款，應由法定代理人依民法主張契約不生效力，向平台申請，必要時申訴。", difficulty:3},
+  {topic:"直播斗內與打賞", type:"choice", q:"斗內糾紛想申訴，可撥哪支消費者服務專線？", options:["1950","165","110"], answer:0, explain:"1950 是全國各縣市政府消費者服務中心統一申訴專線，消費糾紛可撥打諮詢與申訴。", difficulty:3},
+  {topic:"直播斗內與打賞", type:"choice", q:"兒子被主播騙說「刷禮物就能約見面」，刷了好幾萬卻被冷處理。他該？", options:["繼續刷到她見面","這是誘騙消費，保留對話證據可申訴或報案，別再投入","換個主播刷"], answer:1, explain:"以「見面」為餌誘騙斗內，屬誘騙消費，應保留證據、停止投入，必要時申訴或報案。", difficulty:3},
+  {topic:"直播斗內與打賞", type:"choice", q:"關於直播打賞，最理性的消費態度是？", options:["刷到上榜才帥","量力而為、設上限、認清話術，把斗內當娛樂而非投資","有刷有回報"], answer:1, explain:"把斗內當娛樂消費，量力而為、設定上限、認清商業話術，才是最理性的態度。", difficulty:3},
+
+// ===== 主題 11：虛擬貨幣詐騙 =====
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"兒子的網友說：「投資虛擬幣保證月賺 30%，穩賺不賠！」他該？", options:["趕快投入","保證獲利、穩賺不賠是詐騙鐵證，應拒絕並警覺","先投小錢試試"], answer:1, explain:"「保證獲利」「穩賺不賠」是虛擬貨幣詐騙的核心話術，正規投資不存在保證獲利，應拒絕。", difficulty:1},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"女兒被慫恿下載某個「投資 App」，看到帳面獲利飆升想加碼。她該？", options:["加碼賺更多","詐騙平台會造假獲利誘人加碼，帳面數字不能當真，應查證平台真偽","問朋友要投多少"], answer:1, explain:"詐騙平台常偽造獲利數字，誘使加碼後無法出金，帳面獲利不可信，應查證平台是否為假。", difficulty:1},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"兒子在假平台賺到「帳面 10 萬」，想領出來卻被要求「先繳稅金／保證金」。他該？", options:["繳錢領款","「先繳稅金／保證金才能出金」是詐騙，正規平台不會這樣","再投一點湊門檻"], answer:1, explain:"以「繳稅金、保證金才能出金」為由要求先付款，是典型詐騙，正規平台不會這樣操作。", difficulty:1},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"女兒被拉進「投資群組」，裡面老師天天報明牌，群友狂po獲利截圖。她該？", options:["跟著老師賺","群組多是詐騙集團自導自演，獲利截圖可造假，別輕信","問能不能先看老師證照"], answer:1, explain:"投資群組常是詐騙集團操盤，群友與獲利截圖多為自導自演造假，切勿輕信。", difficulty:1},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"兒子的「幣圈大神」要他「匯款到指定私人帳戶買幣」。這正常嗎？", options:["大神都這樣","要求匯款到私人帳戶是詐騙特徵，正規交易應走合法交易所","照做就對了"], answer:1, explain:"要求把錢匯到私人帳戶而非合法交易所，是虛擬貨幣詐騙的典型特徵，應拒絕。", difficulty:1},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"女兒被騙後，詐騙集團說「再匯一筆就能把之前的錢一起拿回來」。她該？", options:["匯錢救回損失","這是「二次詐騙」，目的再榨一次，切勿再匯","再信最後一次"], answer:1, explain:"詐騙集團常以「再匯一筆就能解凍、追回」進行二次詐騙，切勿再匯，應立即報案。", difficulty:2},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"兒子想投資虛擬貨幣，最該先了解什麼？", options:["跟著網紅買就對","虛擬貨幣高波動、高風險且詐騙多，應先搞懂風險、使用合法管道","閉眼梭哈"], answer:1, explain:"虛擬貨幣價格波動劇烈、詐騙猖獗，投資前應充分了解風險，並使用合法、有監管的交易管道。", difficulty:2},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"女兒被要求「提供網銀帳密，幫你自動操作賺幣」。她該？", options:["交給專業的","交出帳密可能帳戶被盜、淪為人頭，切勿提供","先問報酬多少"], answer:1, explain:"要求交出網銀帳密代操，是詐騙或盜用帳戶的手法，可能淪為人頭帳戶，切勿提供。", difficulty:2},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"兒子的「幣圈朋友」說可以「幫你把詐騙損失追回來，但要先付手續費」。他該？", options:["付錢委託","「追回詐騙款要先付款」是二次詐騙，應拒絕並透過警方處理","問他成功率"], answer:1, explain:"聲稱能追回詐騙款卻要先收費，通常是二次詐騙，追回應透過警方或正規法律管道。", difficulty:2},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"女兒看到「免費送幣，先轉一些幣給我驗證帳戶」的活動。她該？", options:["轉幣領免費幣","「先轉幣驗證、解鎖」是詐騙，免費送幣不會要你先付","轉一點無所謂"], answer:1, explain:"「先轉幣、先付款才能領獎／解鎖」是詐騙話術，正規送幣活動不會要求你先付出。", difficulty:2},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"兒子投資虛擬幣被騙走大筆錢。他第一時間該？", options:["自認倒楣","立即保留證據、撥 165 報案，並通報相關單位","找駭客報復"], answer:1, explain:"遭虛擬貨幣詐騙應立即保留交易、對話證據，撥 165 或報案，爭取追查與攔阻。", difficulty:3},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"為什麼詐騙集團特別愛用「虛擬貨幣」詐財？", options:["虛擬幣好喝","匿名性高、跨境難追蹤、變現快，是詐騙與洗錢的熱門工具","虛擬幣有香味"], answer:1, explain:"虛擬貨幣具匿名性、跨境與難追蹤的特性，容易變現，成為詐騙集團詐財與洗錢的常用工具。", difficulty:3},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"判斷虛擬貨幣投資平台是否合法，最該看什麼？", options:["介面漂不漂亮","是否為合法註冊、受監管的交易所，有無明確公司與申訴管道","推薦人帥不帥"], answer:1, explain:"判斷平台合法性，應看是否合法註冊、受監管，有無明確公司資訊與申訴管道，而非外觀。", difficulty:3},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"兒子的「投資老師」要他「把錢轉到海外帳戶避稅」。他該？", options:["照做避稅","誘導轉帳到海外私人帳戶是詐騙訊號，且可能涉洗錢，應拒絕","問能避多少稅"], answer:1, explain:"誘導把錢轉到海外私人帳戶，是詐騙與洗錢的常見手法，應拒絕並警覺。", difficulty:3},
+  {topic:"虛擬貨幣詐騙", type:"choice", q:"關於虛擬貨幣投資，最正確的觀念是？", options:["有內線穩賺","高風險、高波動、詐騙多，別輕信保證獲利，用合法管道並量力而為","梭哈翻倍"], answer:1, explain:"虛擬貨幣投資風險極高、詐騙猖獗，應保持理性、拒絕保證獲利話術、使用合法管道並量力而為。", difficulty:3},
+
+// ===== 主題 12：共享單車與電動車 =====
+  {topic:"共享單車與電動車", type:"choice", q:"兒子騎共享單車，騎完忘了上鎖，車被別人騎走，APP 一直計費。他該？", options:["認賠一直扣","立即透過 APP 上鎖或報客服處理，釐清費用，別放任計費","不管它"], answer:1, explain:"共享單車忘了上鎖會持續計費，應立即上鎖或聯繫客服處理，避免費用無限累積。", difficulty:1},
+  {topic:"共享單車與電動車", type:"choice", q:"女兒租共享電動車，APP 顯示「需先儲值 500 才能開通」。她該？", options:["儲值開通","先了解儲值規則與退款方式再儲值，避免儲值金卡死","儲越多越好"], answer:1, explain:"租車前應先了解儲值、押金的規則與退款方式，避免儲值金無法退回、權益受損。", difficulty:1},
+  {topic:"共享單車與電動車", type:"choice", q:"兒子騎共享單車摔傷，車也摔壞了。誰該負責？", options:["全怪車子","釐清原因：若因車況不良可向業者求償，若自身操作不當則自負，並了解賠償條款","一定是自己的錯"], answer:1, explain:"騎乘意外應釐清原因，車況不良所致可向業者主張，自身疏失則需負責，使用前應了解賠償條款。", difficulty:1},
+  {topic:"共享單車與電動車", type:"choice", q:"女兒租共享電動車，APP 的「使用條款」長到看不完就按同意。這樣好嗎？", options:["沒差","條款含計費、賠償、個資等重要內容，應閱讀或至少了解重點","大家都不看"], answer:1, explain:"定型化契約條款含計費、賠償、個資等關鍵資訊，同意前應了解重點，避免權益受損。", difficulty:1},
+  {topic:"共享單車與電動車", type:"choice", q:"共享單車 APP 自動續訂「月租方案」，兒子忘了取消被扣款。他該？", options:["當作不知道","了解自動續訂條款並立即取消，爭議可申訴","怪業者偷偷扣"], answer:1, explain:"自動續訂常藏在使用條款中，應留意並主動取消，若業者未充分告知可申訴。", difficulty:1},
+  {topic:"共享單車與電動車", type:"choice", q:"兒子租共享電動車，還車後 APP 仍顯示「使用中」持續計費。他該？", options:["自認倒楣","截圖存證，向客服反映異常計費，要求更正與退款","再租一次覆蓋紀錄"], answer:1, explain:"還車後異常計費，應截圖存證並向客服反映，要求更正與退還多收費用。", difficulty:2},
+  {topic:"共享單車與電動車", type:"choice", q:"女兒的共享單車「押金」一直退不回來，客服推拖拉。她該？", options:["放棄押金","保留繳費紀錄向客服申訴，不成可向消保單位反映","去砸他們的車"], answer:1, explain:"押金退還受阻，應保留繳費紀錄向業者申訴，協調不成可向消保單位反映或申訴。", difficulty:2},
+  {topic:"共享單車與電動車", type:"choice", q:"兒子騎共享單車，發現車的煞車根本是壞的，還被收了錢。他該？", options:["認了","車況不良屬業者責任，拍照存證申訴要求退款，避免危險","硬騎完它"], answer:1, explain:"車輛故障屬業者應負責事項，消費者應拍照存證、停止使用並申訴退款，也避免危險。", difficulty:2},
+  {topic:"共享單車與電動車", type:"choice", q:"女兒租共享電動車時，業者要求「掃碼下載不明 App」才能借車。她該？", options:["照掃","先確認 App 是否官方、來源是否安全，避免下載到釣魚程式","掃了再說"], answer:1, explain:"要求下載來路不明的 App 可能藏釣魚或木馬，應確認是否為官方 App、來源是否安全。", difficulty:2},
+  {topic:"共享單車與電動車", type:"choice", q:"共享服務的「計費標準」寫得含糊，兒子騎完發現被多收很多。他該？", options:["多收就多收","定型化契約計費應明確，含糊多收可申訴，要求退還不合理費用","下次自己算好"], answer:1, explain:"計費標準屬契約重要事項應明確，若含糊致多收，消費者可申訴要求退還不合理費用。", difficulty:2},
+  {topic:"共享單車與電動車", type:"choice", q:"兒子未成年，用共享服務儲值一大筆錢。家長能主張什麼？", options:["只能認了","未成年未經同意的儲值契約，家長可主張不生效力並請求退款","儲值不能退"], answer:1, explain:"未成年未經法定代理人同意的大額儲值，家長可依民法主張契約不生效力並請求退款。", difficulty:3},
+  {topic:"共享單車與電動車", type:"choice", q:"共享單車業者無預警倒閉，兒子儲值的錢拿不回來。他該？", options:["自認倒楣","向消保單位申訴，保留儲值紀錄，必要時參與集體救濟","去公司門口抗議"], answer:1, explain:"業者倒閉致儲值金受損，可向消保單位申訴、保留紀錄，並留意集體救濟管道。", difficulty:3},
+  {topic:"共享單車與電動車", type:"choice", q:"女兒騎共享車，APP 定位不準，害她「跨區」被收高額調度費。她該？", options:["付錢了事","定位異常導致的不合理收費，應存證申訴要求更正","怪手機太爛"], answer:1, explain:"因定位異常導致的跨區、調度費，應截圖存證向業者申訴，要求更正不合理收費。", difficulty:3},
+  {topic:"共享單車與電動車", type:"choice", q:"使用共享服務前，最該先確認的「三件事」是？", options:["車帥不帥","計費規則、押金與退款方式、賠償責任條款","路況順不順"], answer:1, explain:"使用共享服務前，應先確認計費規則、押金與退款方式、賠償責任條款，才能保護權益。", difficulty:3},
+  {topic:"共享單車與電動車", type:"choice", q:"共享服務發生消費糾紛，正確的申訴管道是？", options:["發限動抱怨","向業者客服申訴，不成向縣市消保官或 1950 申訴","上網公審員工"], answer:1, explain:"共享服務糾紛應先向業者客服申訴，協調不成再向縣市政府消保官或撥 1950 申訴。", difficulty:3},
+
+// ===== 主題 13：電競周邊消費 =====
+  {topic:"電競周邊消費", type:"choice", q:"兒子買了一支「電競滑鼠」標榜 20000 DPI，結果手感跟路邊 199 一樣。他該？", options:["電競都這樣","商品與廣告不符可主張退貨，保留開箱與規格證據申訴","自己改裝"], answer:1, explain:"商品規格與廣告宣稱不符，屬廣告不實或瑕疵，可主張退貨退款，保留證據向消保單位申訴。", difficulty:1},
+  {topic:"電競周邊消費", type:"choice", q:"女兒網購電競鍵盤，收到發現軸體壞了兩顆。她想退貨，賣家說「拆封不退」。她該？", options:["拆封就認了","瑕疵商品賣家應負責，「拆封不退」不適用於商品瑕疵，可主張退換","自己修一修"], answer:1, explain:"商品有瑕疵時，「拆封不退」不能免責，消費者仍可主張退換貨或修補。", difficulty:1},
+  {topic:"電競周邊消費", type:"choice", q:"兒子買電競耳機，網購到貨後想退，但他已經拆開試戴。還能退嗎？", options:["拆了就不能退","網購享 7 日鑑賞期，可合理檢視與試用，非惡意損壞仍可退貨","試戴就一定要買"], answer:1, explain:"通訊交易 7 日鑑賞期內，消費者得合理檢視商品，正常試戴不影響解除契約的權利。", difficulty:1},
+  {topic:"電競周邊消費", type:"choice", q:"女兒在賣場看到電競螢幕「原價 15000 特價 9999」，但查不到原價依據。她該？", options:["特價就搶","先查證原價是否屬實，誇大原價的促銷可能涉廣告不實","相信標籤"], answer:1, explain:"「原價特價」應查證原價真實性，誇大原價誘導消費可能構成廣告不實。", difficulty:1},
+  {topic:"電競周邊消費", type:"choice", q:"兒子的電競鍵盤買三天就壞，賣家說「人為損壞不保固」。他該？", options:["保固是擺飾","要求賣家說明故障原因，非人為瑕疵應依保固處理，拒絕可申訴","再買一支"], answer:1, explain:"商品短期內故障，若非人為造成，屬瑕疵應依保固處理，賣家不能片面推給人為損壞。", difficulty:1},
+  {topic:"電競周邊消費", type:"choice", q:"兒子買的「電競筆電」收到竟是翻新機，規格也縮水。他該？", options:["翻新也能用","以翻新冒充全新、規格不符屬不實銷售，可要求退貨退款並申訴","便宜就算了"], answer:1, explain:"以翻新機冒充全新、規格縮水屬不實銷售，消費者可要求退貨退款，並保留證據申訴。", difficulty:2},
+  {topic:"電競周邊消費", type:"choice", q:"電競周邊標榜「水貨」賣超便宜，但沒有台灣保固。女兒該？", options:["水貨便宜就好","水貨無代理商保固，故障維修與退換都麻煩，購買前要想清楚","水貨跟公司貨一樣"], answer:1, explain:"水貨缺乏台灣代理商保固，故障時維修、退換貨都困難，購買前應評估風險。", difficulty:2},
+  {topic:"電競周邊消費", type:"choice", q:"兒子網購電競滑鼠，拆箱過程全程沒錄影，結果收到是空盒。他該？", options:["沒錄影就沒救","雖沒錄影仍可保留訂單與物流證據申訴，但開箱錄影是重要自保","認賠再買"], answer:1, explain:"開箱錄影是重要自保證據，但即使沒錄影，仍可保留訂單、物流紀錄向平台申訴爭取權益。", difficulty:2},
+  {topic:"電競周邊消費", type:"choice", q:"女兒買電競耳機，賣家強調「個人衛生用品，售出概不退換」。這條款？", options:["衛生用品本來就不能退","若屬通訊交易且非客製，原則仍享 7 日鑑賞期，不得以衛生用品為由一律拒絕","看賣家良心"], answer:1, explain:"即便宣稱衛生用品，通訊交易原則上仍享 7 日鑑賞期，賣家不得片面以「售出概不退換」剝奪消費者權利。", difficulty:2},
+  {topic:"電競周邊消費", type:"choice", q:"兒子的電競設備保固期內送修，修了一個月還沒回來。他該？", options:["慢慢等","依保固與契約主張，修復拖延可要求說明、加速處理或合理補償","自己拆開修"], answer:1, explain:"保固期內送修，業者應合理時限內處理，拖延可要求說明、加速或合理補償，爭議可申訴。", difficulty:2},
+  {topic:"電競周邊消費", type:"choice", q:"兒子買電競鍵盤附贈的「限量滑鼠墊」寄來是贈品價值的雜牌貨。他能計較嗎？", options:["贈品不用計較","贈品也是契約一部分，品質不符可主張，不能因「贈品」就免責","贈品壞了就丟"], answer:1, explain:"贈品亦屬交易的一部分，若品質與約定不符，消費者仍可主張權益，賣家不能以「贈品」推責。", difficulty:3},
+  {topic:"電競周邊消費", type:"choice", q:"女兒在實體店買電競滑鼠，回家發現不合手想退，店員說「實體店不適用鑑賞期」。對嗎？", options:["對，實體店不能退","實體店原則上無 7 日鑑賞期，能否退換依店家政策與商品瑕疵，購買前應確認","實體店一定可退"], answer:1, explain:"7 日鑑賞期適用通訊交易，實體店面消費原則上無鑑賞期，能否退換依店家政策與瑕疵情形，購買前應問清楚。", difficulty:3},
+  {topic:"電競周邊消費", type:"choice", q:"兒子被慫恿「集資團購電競設備，比市價便宜三成」，主揪卻消失了。他該？", options:["團購被騙自認","集資團購無保障、主揪失聯屬詐騙，保留證據撥 165 報案","再拉人補虧損"], answer:1, explain:"集資團購缺乏保障，主揪收款失聯屬詐騙，應保留轉帳與對話證據，撥 165 或報案。", difficulty:3},
+  {topic:"電競周邊消費", type:"choice", q:"購買電競周邊想避開陷阱，最該養成的習慣是？", options:["越便宜越買","查證規格與原價、走正規通路、保留發票與開箱證據","看網紅推薦就買"], answer:1, explain:"避開電競周邊消費陷阱，應查證規格與原價、走正規通路、保留發票與開箱錄影等證據。", difficulty:3},
+  {topic:"電競周邊消費", type:"choice", q:"電競周邊消費糾紛，最正式有效的救濟方式是？", options:["上網黑店家","向消保官申訴、申請消費爭議調解","找網紅爆料"], answer:1, explain:"消費糾紛協調不成，可向縣市政府消保官申訴或申請消費爭議調解，是正式有效的救濟管道。", difficulty:3},
+
+// ===== 主題 14：動漫展周邊 =====
+  {topic:"動漫展周邊", type:"choice", q:"女兒在動漫展排隊搶「限量手辦」，結果被黃牛掃光，只能在網上買翻倍價。她該？", options:["為了本命買爆","抵制黃牛、走官方再販或候補，別助長哄抬","拜託黃牛讓一支"], answer:1, explain:"動漫展限量周邊常被黃牛哄抬，消費者應抵制加價轉售，留意官方再販與候補機制。", difficulty:1},
+  {topic:"動漫展周邊", type:"choice", q:"女兒買到「官方限定」手辦，回家發現是做工粗糙的盜版。她該？", options:["盜版也是愛","賣盜版冒充正版屬不實銷售，保留證據要求退貨並檢舉","拿去賣同學"], answer:1, explain:"以盜版冒充官方正版屬不實銷售，消費者可要求退貨退款並檢舉販售仿冒行為。", difficulty:1},
+  {topic:"動漫展周邊", type:"choice", q:"兒子在展場買周邊，攤位說「現金交易打九折，不開發票」。他該？", options:["現金打折賺到","不開發票、現金交易缺乏保障，出問題難求償，應索取憑證","現金比較潮"], answer:1, explain:"不開發票、要求現金交易的攤位，缺乏交易憑證與保障，出問題難求償，應索取收據或發票。", difficulty:1},
+  {topic:"動漫展周邊", type:"choice", q:"女兒看到「展場限定、賣完就絕版」的海報，衝動買了一堆。她該先？", options:["限量就搶","先評估需求與預算，「限定絕版」是促銷話術，別被洗腦","刷爆信用卡"], answer:1, explain:"「限定絕版」是常見促銷話術，容易誘發衝動消費，購買前應評估需求與預算。", difficulty:1},
+  {topic:"動漫展周邊", type:"choice", q:"兒子的壓克力立牌拿到就裂了，攤位說「展場商品售出不退」。他該？", options:["裂了認衰","商品有瑕疵賣家應負責，「售出不退」不能免除瑕疵責任","用三秒膠黏"], answer:1, explain:"商品有瑕疵時，「售出不退」不能免責，消費者可主張退換貨或修補。", difficulty:1},
+  {topic:"動漫展周邊", type:"choice", q:"女兒在展場外被推銷「原廠流出限量手辦」，價錢便宜一半。她該？", options:["撿到寶","「原廠流出」多為盜版或詐騙話術，應拒絕並警覺","多買幾支囤"], answer:1, explain:"「原廠流出」「工廠尾單」常是盜版或詐騙話術，來路不明的低價周邊應拒絕。", difficulty:2},
+  {topic:"動漫展周邊", type:"choice", q:"兒子預購動漫周邊付了全額，等了半年沒消息，店家電話變空號。他該？", options:["當作收藏夢碎","保留付款紀錄報案，預購收款後失聯屬詐騙","再等等看"], answer:1, explain:"預購付全額後店家失聯屬詐騙，應保留付款與訂購證據，撥 165 或報案。", difficulty:2},
+  {topic:"動漫展周邊", type:"choice", q:"女兒買的官方徽章，回家發現圖案印反、掉漆嚴重。她該？", options:["瑕疵品正常","保留購買憑證與照片，向官方或攤位要求退換貨","自己塗一塗"], answer:1, explain:"周邊有明顯瑕疵，應保留憑證與照片，向賣家或官方要求退換貨，維護自身權益。", difficulty:2},
+  {topic:"動漫展周邊", type:"choice", q:"兒子的「限量盲抽徽章」重複抽到三個一樣的，攤位說「盲抽不能換」。他該？", options:["盲抽本來就靠運氣","了解盲抽規則後再決定，若商家未揭露機率或顯失公平可反映","重複的拿去丟"], answer:1, explain:"盲抽是機率機制，購買前應了解規則；若業者未揭露抽取內容或機率、顯失公平，可向主管機關反映。", difficulty:2},
+  {topic:"動漫展周邊", type:"choice", q:"女兒在展場被「山寨攤位」騙，賣的盜版周邊包裝幾可亂真。她該？", options:["買到算倒楣","向主辦單位反映攤位問題、要求退貨，並檢舉盜版","轉賣回本"], answer:1, explain:"展場遇山寨攤位賣盜版，應向主辦單位反映、要求退貨，並檢舉販售仿冒行為。", difficulty:2},
+  {topic:"動漫展周邊", type:"choice", q:"女兒在二手平台買「會場限定」周邊，賣家開價比原價貴三倍。她該？", options:["為限定買單","二手加價哄抬應理性評估，留意有無詐騙，別盲目追高","越貴越值得"], answer:1, explain:"二手平台哄抬限定周邊價格，應理性評估行情與詐騙風險，避免盲目追高。", difficulty:3},
+  {topic:"動漫展周邊", type:"choice", q:"兒子在展場刷卡買周邊，回家對帳發現被多刷一筆。他該？", options:["多刷算了","保留簽單與帳單，向發卡銀行申請爭議款並向店家反映","自己吞下"], answer:1, explain:"消費金額與實際不符，應保留簽單、帳單等證據，向發卡銀行申請爭議款並向店家反映。", difficulty:3},
+  {topic:"動漫展周邊", type:"choice", q:"女兒預購的周邊到貨後品質與樣品差很大，官方卻說「樣品僅供參考」。她該？", options:["參考就參考","商品與樣品／廣告明顯不符可主張退貨，「僅供參考」不能免責","下次別預購"], answer:1, explain:"商品與樣品、廣告明顯不符屬不實銷售，業者不能以「樣品僅供參考」免責，消費者可主張退貨。", difficulty:3},
+  {topic:"動漫展周邊", type:"choice", q:"購買動漫周邊想避開盜版與詐騙，最正確的做法是？", options:["哪裡便宜買哪裡","認明官方授權、保留購買憑證、抵制盜版與來路不明的低價品","加一堆轉賣群"], answer:1, explain:"避開盜版與詐騙，應認明官方授權通路、保留購買憑證、抵制盜版與來路不明的低價品。", difficulty:3},
+  {topic:"動漫展周邊", type:"choice", q:"女兒買到盜版周邊且賣家失聯，最有效的處理是？", options:["自己默默哭","保留證據報案並向平台／官方檢舉盜版","上網公審賣家"], answer:1, explain:"買到盜版且賣家失聯，應保留證據報案，並向平台或官方檢舉販售仿冒，遏止不法。", difficulty:3},
+
+// ===== 主題 15：補習班退費 =====
+  {topic:"補習班退費", type:"choice", q:"兒子報名補習班，繳了整期學費，上了一堂課覺得不適合想退費。能退嗎？", options:["繳了就不能退","依法補習班應依上課比例退費，未上課部分可要求退還","退費想都別想"], answer:1, explain:"依短期補習班退費規定，消費者開課後退費應按比例退還未上課部分，並非繳了就全沒了。", difficulty:1},
+  {topic:"補習班退費", type:"choice", q:"女兒報名補習班，業者要她簽一份「退費權利放棄切結書」。她該？", options:["簽了省事","放棄退費權利的條款顯失公平，依法無效，應拒絕簽署","不簽不能上課就簽"], answer:1, explain:"要求消費者放棄法定退費權利的定型化條款，違反誠信、顯失公平，依消保法第 12 條無效。", difficulty:1},
+  {topic:"補習班退費", type:"choice", q:"兒子報名前，補習班連契約都不給看，只叫他在平板上一路按「下一步」。他該？", options:["快速完成報名","定型化契約有審閱期間，應先看契約內容再簽，別急著同意","按下一步就好"], answer:1, explain:"定型化契約依法有審閱期間，消費者應先詳閱契約內容（含退費、課程變更等）再簽署。", difficulty:1},
+  {topic:"補習班退費", type:"choice", q:"補習班招生說「名師授課」，實際上課的是沒經驗的工讀生。女兒該？", options:["有老師就好","授課師資與廣告不符屬不實招攬，可主張權益並申訴","忍一忍"], answer:1, explain:"補習班以「名師」招攬卻更換師資，屬廣告不實或契約不符，消費者可主張權益並申訴。", difficulty:1},
+  {topic:"補習班退費", type:"choice", q:"女兒的補習班無預警倒閉，學費繳了一整年只上兩個月。她該？", options:["倒閉自認倒楣","保留繳費與契約，向消保單位申訴，並留意集體求償管道","去堵老師"], answer:1, explain:"補習班倒閉，消費者應保留繳費與契約證據，向消保單位申訴，並留意集體求償或履約保證機制。", difficulty:1},
+  {topic:"補習班退費", type:"choice", q:"兒子報名「保證班」沒考上，想依「考不上退費」退錢，補習班卻不認帳。他該？", options:["保證班都是唬人","業者的承諾構成契約內容，保留契約與廣告證據要求履行，拒絕可申訴","重考一次"], answer:1, explain:"「考不上退費」等承諾屬契約內容，消費者可依契約要求履行，業者拒絕可申訴。", difficulty:2},
+  {topic:"補習班退費", type:"choice", q:"女兒開課前就反悔想退費，補習班說「開課前退費只能退 7 成」。合理嗎？", options:["業者說了算","開課前退費應依規定退還大部分費用，扣除必要手續費後比例過低可申訴","7 成很佛了"], answer:1, explain:"開課前退費，業者只能扣除合理手續費，若退還比例過低顯失公平，消費者可申訴。", difficulty:2},
+  {topic:"補習班退費", type:"choice", q:"兒子用分期方式繳補習費，退費時補習班說「分期利息不退」。他該？", options:["利息白繳","退費計算應合理，消費者應了解契約中的分期與退費條款，不合理可申訴","分期本來就虧"], answer:1, explain:"分期付款的退費計算應合理，消費者應詳閱契約，業者以不合理名目苛扣可申訴。", difficulty:2},
+  {topic:"補習班退費", type:"choice", q:"女兒報名線上課程，看了幾集覺得內容超空洞想退。她該知道？", options:["數位內容不能退","線上課程是否可退依契約與消保法，若未開始或內容不符可爭取，別自動放棄","線上課一定全退"], answer:1, explain:"線上課程退費依契約與消保法規定，若課程內容與廣告不符、未完整提供，消費者可爭取退費。", difficulty:2},
+  {topic:"補習班退費", type:"choice", q:"補習班說「轉班、退費手續費高達 30%」，女兒覺得太誇張。她該？", options:["手續費隨人開","退費手續費應合理，過高顯失公平可申訴","30% 很正常"], answer:1, explain:"退費、轉班手續費應合理，高達三成的苛扣若顯失公平，消費者可向消保單位申訴。", difficulty:2},
+  {topic:"補習班退費", type:"choice", q:"兒子未成年，自己簽了補習班契約並繳了大筆學費。家長能主張什麼？", options:["簽了就認","未成年未經同意簽的契約，家長可主張不生效力並請求退費","契約簽了不能反悔"], answer:1, explain:"未成年簽訂補習契約未經法定代理人同意，家長可依民法主張契約不生效力，請求退費。", difficulty:3},
+  {topic:"補習班退費", type:"choice", q:"女兒想退費，補習班卻要她「先寫放棄申訴的聲明才處理」。她該？", options:["寫了快退錢","以放棄申訴權利作為退費條件不合法，應拒絕並直接申訴","為了退錢委屈一下"], answer:1, explain:"要求消費者放棄申訴權利作為退費條件，是違法且不合理的，應拒絕並向消保單位申訴。", difficulty:3},
+  {topic:"補習班退費", type:"choice", q:"補習班退費糾紛，正確的申訴管道是？", options:["教育局或消保單位","各縣市教育局、消保官或撥 1950","找立委陳情"], answer:0, explain:"補習班退費糾紛可向各縣市教育局或消保單位申訴，也可撥 1950 消費者服務專線諮詢。", difficulty:3},
+  {topic:"補習班退費", type:"choice", q:"報名補習班前，最該先做的功課是？", options:["看裝潢豪不豪華","詳閱契約、了解退費規定與師資、保留繳費憑證","聽招生話術"], answer:1, explain:"報名前應詳閱契約、了解退費規定與師資、保留繳費憑證，才能在發生糾紛時保護自己。", difficulty:3},
+  {topic:"補習班退費", type:"choice", q:"女兒的補習班未依規定給定型化契約審閱期，就直接要她簽約。這代表？", options:["正常流程","業者程序違反規定，消費者權益可能受損，應要求審閱再簽","大家都這樣"], answer:1, explain:"未給定型化契約審閱期間即要求簽約，違反規定，消費者應要求先審閱再簽，保障自身權益。", difficulty:3},
+
+// ===== 主題 16：線上訂閱陷阱 =====
+  {topic:"線上訂閱陷阱", type:"choice", q:"兒子看到「免費試用 7 天」的影音平台，註冊要綁信用卡。他該？", options:["免費就綁","了解試用期後是否自動續訂與收費，設提醒，避免被默默扣款","綁了試用超爽"], answer:1, explain:"「免費試用」常綁定自動續訂，試用期後自動扣款，註冊前應了解條款並設取消提醒。", difficulty:1},
+  {topic:"線上訂閱陷阱", type:"choice", q:"女兒的 App 訂閱被自動續訂扣款，她根本忘了有這回事。她該？", options:["認賠每月扣","立即取消自動續訂，並向平台反映，爭議可申訴","放著不管"], answer:1, explain:"自動續訂若未充分告知，消費者應立即取消並向平台反映，必要時申訴要求退款。", difficulty:1},
+  {topic:"線上訂閱陷阱", type:"choice", q:"兒子想取消訂閱，卻找不到「取消」按鈕，客服電話永遠忙線。這代表？", options:["客服太忙","取消訂閱困難是常見陷阱，應透過官方管道積極處理，必要時申訴","繼續訂閱算了"], answer:1, explain:"故意把取消做得困難是常見手法，消費者應積極透過官方管道取消，必要時申訴或停用付款。", difficulty:1},
+  {topic:"線上訂閱陷阱", type:"choice", q:"女兒訂閱一個月 99 元的服務，半年後發現變 299，平台從沒通知。她該？", options:["漲價就漲價","調漲前應通知消費者，未通知擅自漲價可申訴，要求說明與退差","怪自己沒看帳單"], answer:1, explain:"訂閱費調漲應事先通知消費者，未通知擅自漲價不合理，消費者可申訴要求說明與退還差額。", difficulty:1},
+  {topic:"線上訂閱陷阱", type:"choice", q:"兒子看到「首月 0 元」的訂閱，條款藏著「需綁約 12 個月」。他該？", options:["0 元先訂再說","先看清綁約與後續收費條款，首月優惠常藏長期綁約","綁 12 個月也划算"], answer:1, explain:"「首月 0 元」常附長期綁約與後續高額收費，訂閱前應詳閱條款，別被首月優惠迷惑。", difficulty:1},
+  {topic:"線上訂閱陷阱", type:"choice", q:"女兒訂閱的 App 刪掉了，但訂閱費還一直扣。她該？", options:["刪 App 就取消","刪除 App 不等於取消訂閱，需另在商店或平台取消訂閱","沒關係小錢"], answer:1, explain:"刪除 App 不會自動取消訂閱，需在 App Store、Google Play 或平台內另行取消，否則仍會扣款。", difficulty:2},
+  {topic:"線上訂閱陷阱", type:"choice", q:"兒子未成年，用自己的手機綁媽媽的卡訂閱一堆服務，扣了好幾千。媽媽該？", options:["只能付錢","未成年未經同意的訂閱，家長可主張契約不生效力並申請退款","怪手機太方便"], answer:1, explain:"未成年未經法定代理人同意的訂閱消費，家長可依民法主張契約不生效力，向平台申請退款。", difficulty:2},
+  {topic:"線上訂閱陷阱", type:"choice", q:"女兒的訂閱在免費試用期就被扣款，平台說「試用期只有 3 天」。她該？", options:["3 天就 3 天","若試用期資訊與實際不符，屬不實揭露，可申訴要求退款","怪自己沒看"], answer:1, explain:"試用期長短應明確揭露，若與實際扣款不符，屬不實資訊，消費者可申訴要求退款。", difficulty:2},
+  {topic:"線上訂閱陷阱", type:"choice", q:"兒子訂閱服務想退款，業者說「數位服務一經使用不退」。他該知道？", options:["數位服務都不能退","數位內容雖常有例外，但業者未充分告知自動續訂等情形，消費者仍可爭取","退了也白退"], answer:1, explain:"數位服務退費雖有例外規定，但業者未充分告知續訂、收費等資訊時，消費者仍可主張權益爭取退款。", difficulty:2},
+  {topic:"線上訂閱陷阱", type:"choice", q:"女兒的訂閱費被重複扣款，同一期扣了兩次。她該？", options:["扣兩次算了","保留帳單，向平台與發卡銀行反映重複扣款，要求退還多扣","下次注意就好"], answer:1, explain:"重複扣款應保留帳單證據，向平台反映並向發卡銀行申請爭議款，要求退還多扣費用。", difficulty:2},
+  {topic:"線上訂閱陷阱", type:"choice", q:"如何防止「不知不覺被訂閱扣款」？最有效的是？", options:["眼不見為淨","定期檢視訂閱清單、設付款提醒、用家庭共享審核，主動管理","等帳單來再說"], answer:1, explain:"防止訂閱扣款陷阱，應定期檢查訂閱清單、設定扣款提醒、運用家庭共享的購買審核，主動管理。", difficulty:3},
+  {topic:"線上訂閱陷阱", type:"choice", q:"兒子被「免費試用」吸引綁卡，試用期結束前忘了取消，被扣整年費。他該？", options:["一年就認了","立即取消續訂，並向平台說明爭取退款，保留申訴權利","再續一年"], answer:1, explain:"試用期後自動扣款，應立即取消續訂，向平台說明爭取退款，並保留向消保單位申訴的權利。", difficulty:3},
+  {topic:"線上訂閱陷阱", type:"choice", q:"女兒的訂閱平台條款字超小、藏了一堆自動續訂與解約條件。這有問題嗎？", options:["小字是常態","定型化契約應清楚揭露，隱藏不利條款可能顯失公平而無效","小字比較精緻"], answer:1, explain:"定型化契約應清楚、合理揭露，故意隱藏自動續訂、解約等不利條款，可能因顯失公平而無效。", difficulty:3},
+  {topic:"線上訂閱陷阱", type:"choice", q:"線上訂閱發生糾紛想申訴，可撥哪支消費者服務專線？", options:["1950","165","1919"], answer:0, explain:"1950 是全國各縣市政府消費者服務中心統一申訴專線，訂閱糾紛可撥打諮詢與申訴。", difficulty:3},
+  {topic:"線上訂閱陷阱", type:"choice", q:"關於線上訂閱，最正確的消費觀念是？", options:["免費試用一定賺","詳閱條款、留意自動續訂、主動取消、保留紀錄，才不會被陷阱坑","訂了不取消沒差"], answer:1, explain:"正確的訂閱觀念：詳閱條款、留意自動續訂、主動管理取消、保留紀錄，避免掉入訂閱陷阱。", difficulty:3},
+
+];
+
+</script>
+<script>
+function bankOf(group){
+  let base=[], extra=[];
+  if(group==='elder'){ base=(typeof ELDER_QUESTIONS!=='undefined')?ELDER_QUESTIONS:[]; extra=(typeof ELDER_EXTRA_A!=='undefined'?ELDER_EXTRA_A:[]).concat(typeof ELDER_EXTRA_B!=='undefined'?ELDER_EXTRA_B:[]); }
+  if(group==='adult'){ base=(typeof ADULT_QUESTIONS!=='undefined')?ADULT_QUESTIONS:[]; extra=(typeof ADULT_EXTRA_A!=='undefined'?ADULT_EXTRA_A:[]).concat(typeof ADULT_EXTRA_B!=='undefined'?ADULT_EXTRA_B:[]); }
+  if(group==='youth'){ base=(typeof YOUTH_QUESTIONS!=='undefined')?YOUTH_QUESTIONS:[]; extra=(typeof YOUTH_EXTRA_A!=='undefined'?YOUTH_EXTRA_A:[]).concat(typeof YOUTH_EXTRA_B!=='undefined'?YOUTH_EXTRA_B:[]); }
+  return base.concat(extra);
+}
 let actx=null;
 function audio(){ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); }
 function beep(f,d,t='sine',v=.2){ if(!actx)return; const o=actx.createOscillator(),g=actx.createGain(); o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d); }
@@ -1059,50 +1913,48 @@ function sndCoin(){ beep(900,.08,'square',.12);setTimeout(()=>beep(1200,.1,'squa
 function sndWin(){ [523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>beep(f,.16),i*110)); }
 function sndClick(){ beep(500,.05,'sine',.12); }
 
-// ============ 狀態 ============
 const app=document.getElementById('app');
-let role=null, stage='title';
-let hp=5, maxHp=5, coins=0, cleared=0, shield=0, doubleNext=false;
-let currentCity=0, usedQ=new Set(), pendingNPC=null;
+let role=null, hp=5, maxHp=5, coins=0, cleared=0, shield=0, doubleNext=false;
+let currentCity=0, usedQ=new Set(), pets=[], streak=0, bestStreak=0;
+let levelQ=[], levelQIdx=0, levelRight=0, answered=false;
+let npcState=null, timerInterval=null, timeLeft=0;
+let stage='title';
 
 function $(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;}
 function render(n){app.innerHTML='';app.appendChild(n);}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-
 function getVehicle(){ let v=VEHICLES[0]; for(const x of VEHICLES){ if(cleared>=x.unlock) v=x; } return v; }
 function getOutfit(){ let o=OUTFITS[0]; for(const x of OUTFITS){ if(cleared>=x.unlock) o=x; } return o; }
+function hasPet(id){ return pets.some(p=>p.id===id); }
 
-// ============ 頂欄 ============
 function hud(){
   const h=$('div','hud');
   const left=$('div','left');
-  const av=$('div','avatar',role.emoji);
-  left.appendChild(av);
+  const av=$('div','avatar',role.emoji); left.appendChild(av);
   const info=$('div','');
   info.appendChild($('div','',role.name));
   info.appendChild($('div','','第 '+(currentCity+1)+' 站'));
   info.firstChild.style.fontWeight='800';
-  info.lastChild.style.fontSize='12px';info.lastChild.style.color='#7a6a55';
-  left.appendChild(info);
-  h.appendChild(left);
+  info.lastChild.style.fontSize='11px';info.lastChild.style.color='#7a6a55';
+  left.appendChild(info); h.appendChild(left);
   const stats=$('div','stats');
-  const hpC=$('div','chip','❤️ '+hp+'/'+maxHp); stats.appendChild(hpC);
-  const coinC=$('div','chip','🪙 '+coins); stats.appendChild(coinC);
-  const veh=$('div','chip',getVehicle().emoji+' '+getVehicle().name); stats.appendChild(veh);
-  const outf=$('div','chip',getOutfit().emoji); stats.appendChild(outf);
-  if(shield>0) stats.appendChild($('div','chip','🛡️ x'+shield));
+  stats.appendChild($('div','chip','❤️ '+hp+'/'+maxHp));
+  stats.appendChild($('div','chip','🪙 '+coins));
+  stats.appendChild($('div','chip',getVehicle().emoji+' '+getVehicle().name));
+  stats.appendChild($('div','chip',getOutfit().emoji));
+  if(shield>0) stats.appendChild($('div','chip','🛡️x'+shield));
+  pets.forEach(p=>stats.appendChild($('div','chip',p.emoji)));
   h.appendChild(stats);
   return h;
 }
 
-// ============ 標題/選角 ============
+// ============ 選角 ============
 function showTitle(){
   const wrap=$('div','');
   const card=$('div','card title-screen');
   card.appendChild($('span','mascot','🗺️'));
   card.appendChild($('h1','','消保環島大冒險'));
-  card.appendChild($('div','sub','一家六口環島去！<br>選一個角色，踏上台灣 22 縣市的消費大冒險'));
-  card.appendChild($('div','q-tag','🎯 答題過關 · 🧭 環島尋寶 · 👕 越過越升級'));
+  card.appendChild($('div','sub','一家六口環島去！<br>每站 5 題，路上有 NPC、貓狗夥伴、尋寶驚喜！'));
   const grid=$('div','role-grid');
   ROLES.forEach(r=>{
     const c=$('div','role-card');
@@ -1110,206 +1962,121 @@ function showTitle(){
     c.appendChild($('div','r-name',r.name));
     c.appendChild($('div','r-age',r.age));
     c.appendChild($('div','r-group',r.groupName));
-    c.onclick=()=>{ audio();sndClick(); role=r; hp=maxHp; coins=0; cleared=0; shield=0; doubleNext=false; currentCity=0; usedQ=new Set(); startGame(); };
+    c.onclick=()=>{ audio();sndClick(); role=r; maxHp=r.hp; hp=maxHp; coins=0; cleared=0; shield=0; doubleNext=false; currentCity=0; usedQ=new Set(); pets=[]; streak=0; bestStreak=0; levelQ=[]; levelQIdx=0; levelRight=0; npcState=null; showMap(); };
     grid.appendChild(c);
   });
   card.appendChild(grid);
-  card.appendChild($('div','sub','難度：銀髮族＆青少年組 6 血 · 成人組 5 血<br>答對得金幣、答錯扣血，環島通關成為消保達人！'));
+  card.appendChild($('div','sub','通關越多，衣服交通工具越升級！'));
   wrap.appendChild(card);
   wrap.appendChild($('div','footer','臺南市政府消費者保護宣導 · 1950 消費者服務專線'));
   render(wrap);
 }
 
-// ============ 主遊戲流程 ============
-function startGame(){
-  stage='map';
-  showMap();
-}
-
+// ============ 地圖 ============
 function showMap(){
-  const wrap=$('div','');
-  wrap.appendChild(hud());
+  stage='map';
+  const wrap=$('div',''); wrap.appendChild(hud());
   const card=$('div','card');
-  card.appendChild($('div','q-tag','🧭 環島路線圖'));
-  card.appendChild($('div','q-text','下一站：'+(currentCity<22 ? CITIES[currentCity].name : HIDDEN_CITIES[currentCity-22].name)));
-  const map=$('div','map-wrap');
-  const route=$('div','route');
-  CITIES.forEach((c,i)=>{
-    const n=$('div','node '+(i<currentCity?'done':i===currentCity?'current':'locked'));
-    const dot=$('div','n-dot');
-    dot.appendChild($('span','',c.emoji));
-    n.appendChild(dot);
-    n.appendChild($('div','n-name',c.name));
-    if(i<currentCity) n.appendChild($('span','check','✅'));
-    route.appendChild(n);
-  });
-  // 隱藏關
-  const hiddenUnlocked = cleared>=16;
-  HIDDEN_CITIES.forEach((c,i)=>{
-    const n=$('div','node '+(hiddenUnlocked?'hidden':'locked'));
-    const dot=$('div','n-dot');
-    dot.appendChild($('span','',c.emoji));
-    n.appendChild(dot);
-    n.appendChild($('div','n-name',(hiddenUnlocked?c.name:'❓隱藏關')));
-    if(hiddenUnlocked && currentCity>=22) { /* 由主流程控制 */ }
-    route.appendChild(n);
-  });
-  map.appendChild(route);
-  card.appendChild(map);
-
-  // 隱藏關提示
+  card.appendChild($('div','q-tag','🧭 環島路線圖 · 下一站：'+cityName()));
+  const map=$('div','map-card'); map.appendChild(buildTaiwanMap()); card.appendChild(map);
   const hint=$('div','explain');
-  hint.innerHTML = cleared>=16
-    ? '✨ <b>隱藏關已解鎖！</b>完成 22 縣市後可挑戰「線上消費」「境外消費」兩大魔王關！'
-    : '🔒 隱藏關解鎖條件：累積通過 <b>16 站</b>（答對越多，越早解鎖）。';
+  hint.innerHTML = cleared>=16 ? '✨ 隱藏關已解鎖！' : '🔒 隱藏關：累積通過 16 站解鎖。';
   card.appendChild(hint);
-
   const row=$('div','btn-row');
-  const go=$('button','btn','出發！前往 '+(currentCity<22?CITIES[currentCity].name:HIDDEN_CITIES[currentCity-22].name));
-  go.onclick=()=>{ audio();sndClick(); startStory(); };
+  const go=$('button','btn','出發！前往 '+cityName());
+  go.onclick=()=>{ audio();sndClick(); startLevel(); };
   row.appendChild(go);
   card.appendChild(row);
   wrap.appendChild(card);
   render(wrap);
 }
 
-function cityName(){ return currentCity<22 ? CITIES[currentCity].name : HIDDEN_CITIES[currentCity-22].name; }
-function cityEmoji(){ return currentCity<22 ? CITIES[currentCity].emoji : HIDDEN_CITIES[currentCity-22].emoji; }
+function buildTaiwanMap(){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 320 520');
+  const outline=document.createElementNS('http://www.w3.org/2000/svg','path');
+  outline.setAttribute('d','M170 50 L210 85 L220 150 L226 230 L220 320 L178 430 L132 360 L112 300 L108 250 L110 200 L118 150 L132 110 Z');
+  outline.setAttribute('fill','#f5efe0'); outline.setAttribute('stroke','#c9b89a'); outline.setAttribute('stroke-width','3');
+  svg.appendChild(outline);
+  const routePts=CITIES.map(c=>c.x+','+c.y).join(' ');
+  const route=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+  route.setAttribute('points',routePts); route.setAttribute('fill','none');
+  route.setAttribute('stroke','#c0392b'); route.setAttribute('stroke-width','2');
+  route.setAttribute('stroke-dasharray','5,4'); route.setAttribute('opacity','0.5');
+  svg.appendChild(route);
+  CITIES.forEach((c,i)=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','map-node '+(i<currentCity?'done':i===currentCity?'current':'locked'));
+    const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx',c.x); circle.setAttribute('cy',c.y); circle.setAttribute('r','11');
+    circle.setAttribute('fill',i<currentCity?'var(--good)':i===currentCity?'var(--accent)':'#c9c2b4');
+    circle.setAttribute('stroke','#fff'); circle.setAttribute('stroke-width','2');
+    g.appendChild(circle);
+    const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x',c.x); label.setAttribute('y',c.y+22); label.setAttribute('text-anchor','middle');
+    label.textContent=c.name; g.appendChild(label); svg.appendChild(g);
+  });
+  HIDDEN_CITIES.forEach((c,i)=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','map-node hidden');
+    const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    const px=i===0?285:295, py=i===0?470:485;
+    circle.setAttribute('cx',px); circle.setAttribute('cy',py); circle.setAttribute('r','10');
+    circle.setAttribute('fill','var(--gold)'); circle.setAttribute('stroke','#fff'); circle.setAttribute('stroke-width','1.5');
+    g.appendChild(circle);
+    const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x',px); label.setAttribute('y',py+18); label.setAttribute('text-anchor','middle');
+    label.textContent=cleared>=16?c.name:'❓'; g.appendChild(label); svg.appendChild(g);
+  });
+  return svg;
+}
+function cityName(){ return currentCity<22?CITIES[currentCity].name:HIDDEN_CITIES[currentCity-22].name; }
+function cityEmoji(){ return currentCity<22?CITIES[currentCity].emoji:HIDDEN_CITIES[currentCity-22].emoji; }
 
-// ============ 關卡劇情 ============
-function startStory(){
-  const name=cityName(), em=cityEmoji();
-  const wrap=$('div','');
-  wrap.appendChild(hud());
+// ============ 關卡（每關 5 題）============
+function startLevel(){
+  stage='level';
+  levelQIdx=0; levelRight=0; answered=false;
+  const bank=bankOf(role.group);
+  const targetDiff=currentCity<8?1:currentCity<16?2:3;
+  let pool=bank.filter(q=>!usedQ.has(q.q));
+  if(pool.length<5) pool=bank.slice();
+  let cand=pool.filter(q=>Math.abs(q.difficulty-targetDiff)<=1);
+  if(cand.length<5) cand=pool;
+  levelQ=shuffle(cand).slice(0,5);
+  showLevelIntro();
+}
+function showLevelIntro(){
+  const wrap=$('div',''); wrap.appendChild(hud());
   const card=$('div','card');
-  card.appendChild($('div','q-tag',em+' 第 '+(currentCity+1)+' 站 · '+name));
-  // 搞笑開場
+  card.appendChild($('div','q-tag',cityEmoji()+' 第 '+(currentCity+1)+' 站 · '+cityName()));
   const d=$('div','dialog');
   d.appendChild($('div','d-avatar',role.emoji));
   const b=$('div','d-bubble');
   b.appendChild($('div','d-name',role.name));
   b.appendChild($('div','',storyIntro()));
-  d.appendChild(b);
-  card.appendChild(d);
+  d.appendChild(b); card.appendChild(d);
+  card.appendChild($('div','q-tag','📋 本關 5 題，答對 3 題以上即可通關'));
   const row=$('div','btn-row');
-  const go=$('button','btn','繼續旅程');
-  go.onclick=()=>{ audio();sndClick(); maybeNPC(); };
-  row.appendChild(go);
-  card.appendChild(row);
-  wrap.appendChild(card);
-  render(wrap);
+  const go=$('button','btn','開始闖關');
+  go.onclick=()=>{ audio();sndClick(); showQuestion(); };
+  row.appendChild(go); card.appendChild(row);
+  wrap.appendChild(card); render(wrap);
 }
-
 function storyIntro(){
-  const lines=[
-    '騎著'+getVehicle().name+'，風塵僕僕來到這裡⋯⋯',
-    '一下車就聞到一股「消費陷阱」的味道！',
-    '這地方好熱鬧，但感覺處處都有坑⋯⋯',
-    '肚子餓了，先看看附近有什麼好吃的（順便看看有沒有詐騙）。',
-    '哇！好多攤販在招手，小心別被話術拐走！',
-    '旅行嘛，就是要吃吃喝喝買買，但荷包要顧好！',
-  ];
+  const lines=['騎著'+getVehicle().name+'，風塵僕僕來到這裡⋯⋯','一下車就聞到一股「消費陷阱」的味道！','這地方好熱鬧，但感覺處處都有坑⋯⋯','肚子餓了，先看看附近有什麼好吃的（順便看看有沒有詐騙）。','哇！好多攤販在招手，小心別被話術拐走！'];
   return lines[Math.floor(Math.random()*lines.length)];
 }
 
-// ============ NPC 事件（肉鴿隨機）============
-function maybeNPC(){
-  const r=Math.random();
-  if(r<0.42){ showNPC('good'); }
-  else if(r<0.72){ showNPC('bad'); }
-  else { showQuestion(); }
-}
-
-function showNPC(type){
-  const list = type==='good' ? GOOD_NPC : BAD_NPC;
-  const npc = list[Math.floor(Math.random()*list.length)];
-  pendingNPC = npc;
-  const wrap=$('div','');
-  wrap.appendChild(hud());
-  const card=$('div','card');
-  card.appendChild($('div','q-tag',type==='good'?'🤝 路上巧遇':'⚠️ 遇到狀況'));
-  const d=$('div','dialog');
-  d.appendChild($('div','d-avatar',npc.emoji));
-  const b=$('div','d-bubble');
-  b.appendChild($('div','d-name',npc.name));
-  b.appendChild($('div','',npc.text));
-  d.appendChild(b);
-  card.appendChild(d);
-  const row=$('div','btn-row');
-  const ok=$('button','btn',type==='good'?'太好了！':'啊！');
-  ok.onclick=()=>{ audio(); applyNPC(npc); };
-  row.appendChild(ok);
-  card.appendChild(row);
-  wrap.appendChild(card);
-  render(wrap);
-}
-
-function applyNPC(npc){
-  let msg='';
-  switch(npc.effect){
-    case 'hint': msg='💡 獲得「消保提示」！下一題有提示！'; pendingNPC={effect:'hint',active:true}; break;
-    case 'coin100': coins+=100; sndCoin(); msg='💰 獲得 100 金幣！'; break;
-    case 'auto': msg='⚡ 律師出手！這題自動答對！'; pendingNPC={effect:'auto'}; break;
-    case 'skip': cleared++; msg='⏭️ 導遊帶你抄近路，直接過關！'; advanceCity(); return;
-    case 'heal': hp=Math.min(maxHp,hp+1); msg='❤️ 體力 +1！'; break;
-    case 'steal':
-      if(shield>0){ shield--; msg='🛡️ 護身符擋下了陷阱！'; }
-      else { const loss=Math.min(coins,100); coins-=loss; sndNo(); msg='😱 損失 '+loss+' 金幣！'; }
-      break;
-    case 'scam':
-      if(shield>0){ shield--; msg='🛡️ 護身符擋下了騙局！'; }
-      else { const loss=Math.min(coins,80); coins-=loss; sndNo(); msg='💸 被騙走 '+loss+' 金幣！'; }
-      break;
-    case 'hp-1':
-      if(shield>0){ shield--; msg='🛡️ 護身符擋下了！'; }
-      else { hp--; sndNo(); msg='💔 體力 -1！'; }
-      break;
-  }
-  if(hp<=0){ endGame(false); return; }
-  showNPCResult(msg);
-}
-
-function showNPCResult(msg){
-  const wrap=$('div','');
-  wrap.appendChild(hud());
-  const card=$('div','card');
-  card.appendChild($('div','feedback'));
-  card.lastChild.appendChild($('span','f-icon',msg.includes('擋下')?'🛡️':msg.includes('+')||msg.includes('獲得')?'😄':'😵'));
-  card.lastChild.appendChild($('div','f-text',msg));
-  const row=$('div','btn-row');
-  const go=$('button','btn','繼續');
-  go.onclick=()=>{ audio();sndClick(); showQuestion(); };
-  row.appendChild(go);
-  card.lastChild.appendChild(row);
-  wrap.appendChild(card);
-  render(wrap);
-}
-
-// ============ 答題 ============
+// ============ 答題（限時 + 連擊 + 旁白）============
 function showQuestion(){
-  const bank=bankOf(role.group);
-  if(!bank.length){ endGame(false); return; }
-  // 抽題（難度隨進度遞增，不重複）
-  let pool=bank.filter(q=>!usedQ.has(q.q));
-  if(!pool.length) pool=bank.slice();
-  // 難度篩選
-  const targetDiff = currentCity<8?1 : currentCity<16?2 : 3;
-  let cand = pool.filter(q=>Math.abs(q.difficulty-targetDiff)<=1);
-  if(!cand.length) cand = pool;
-  const q = cand[Math.floor(Math.random()*cand.length)];
-  usedQ.add(q.q);
-
-  const wrap=$('div','');
-  wrap.appendChild(hud());
+  answered=false;
+  const q=levelQ[levelQIdx];
+  const wrap=$('div',''); wrap.appendChild(hud());
+  if(streak>=2) wrap.appendChild($('div','streak-banner','🔥 連擊 x'+streak+'！'));
   const card=$('div','card');
-  card.appendChild($('div','q-tag',q.topic+' · 難度 '+('⭐'.repeat(q.difficulty))));
+  card.appendChild($('div','q-tag','第 '+(levelQIdx+1)+' / 5 題 · '+q.topic+' · '+'⭐'.repeat(q.difficulty)));
   card.appendChild($('div','q-text',q.q));
-  // 提示
-  if(pendingNPC && pendingNPC.effect==='hint' && pendingNPC.active){
-    const hint=$('div','explain','💡 提示：'+(q.options[q.answer]));
-    hint.style.borderLeftColor='#27ae60';
-    card.appendChild(hint);
-  }
   const opts=$('div','options');
   q.options.forEach((txt,i)=>{
     const o=$('div','option');
@@ -1320,85 +2087,101 @@ function showQuestion(){
   });
   card.appendChild(opts);
   wrap.appendChild(card);
+  const narr=$('div','explain',NARRATOR_OPEN[Math.floor(Math.random()*NARRATOR_OPEN.length)]);
+  narr.style.borderLeftColor='#8e9aaf'; wrap.appendChild(narr);
   render(wrap);
+  startTimer();
 }
-
-let answered=false;
+function startTimer(){
+  stopTimer(); timeLeft=20;
+  const card=document.querySelector('.card');
+  const bar=$('div','timer-bar'); const fill=$('div','timer-fill'); fill.style.width='100%'; bar.appendChild(fill);
+  const txt=$('div','timer-text','⏱️ '+timeLeft+' 秒');
+  card.insertBefore(txt,card.firstChild); card.insertBefore(bar,card.firstChild);
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    const f=document.querySelector('.timer-fill'); const t=document.querySelector('.timer-text');
+    if(f){ f.style.width=(timeLeft/20*100)+'%'; f.className='timer-fill'+(timeLeft<=5?' danger':timeLeft<=10?' warn':''); }
+    if(t) t.textContent='⏱️ '+timeLeft+' 秒';
+    if(timeLeft<=0){ stopTimer(); timeUp(q); }
+  },1000);
+}
+function stopTimer(){ if(timerInterval){ clearInterval(timerInterval); timerInterval=null; } }
+function timeUp(q){
+  if(answered) return; answered=true;
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[q.answer].classList.add('correct');
+  hp--; streak=0; floatText('-1❤️ 超時',false); sndNo();
+  setTimeout(()=>afterAnswer(false,0),500);
+}
 function pick(el,choice,q){
-  if(answered) return;
-  answered=true;
-  audio();
-  // 自動答對
-  if(pendingNPC && pendingNPC.effect==='auto'){ choice=q.answer; }
-
-  const correct = choice===q.answer;
+  if(answered) return; answered=true; stopTimer(); audio();
+  const correct=choice===q.answer;
   const opts=document.querySelectorAll('.option');
   opts.forEach(o=>o.classList.add('disabled'));
   if(correct){ el.classList.add('correct'); } else { el.classList.add('wrong'); opts[q.answer].classList.add('correct'); }
-
-  let coinGain=0, hpLoss=0;
+  let gain=0;
   if(correct){
-    let base=50; if(doubleNext){ base*=2; doubleNext=false; }
-    coinGain=base + q.difficulty*10;
-    coins+=coinGain;
-    sndOk();
-    floatText('+'+coinGain+'🪙', true);
+    levelRight++; streak++; bestStreak=Math.max(bestStreak,streak);
+    let base=50+q.difficulty*10;
+    if(hasPet('dog')) base=Math.round(base*1.5);
+    if(doubleNext){ base*=2; doubleNext=false; }
+    gain=base+Math.min(streak-1,5)*5;
+    coins+=gain; sndOk(); floatText('+'+gain+'🪙',true);
+  } else { streak=0; hp--; sndNo(); floatText('-1❤️',false); }
+  setTimeout(()=>afterAnswer(correct,gain),550);
+}
+function afterAnswer(correct,gain){
+  levelQIdx++;
+  if(hp<=0){ endGame(false); return; }
+  if(levelQIdx>=5){ finishLevel(); } else { showQuestion(); }
+}
+
+// ============ 通關 ============
+function finishLevel(){
+  stopTimer();
+  if(levelRight>=3){
+    cleared++; currentCity++;
+    // 通關後隨機事件（尋寶 / NPC / 貓狗）
+    afterLevelClear();
   } else {
-    hpLoss=1; hp--;
-    sndNo();
-    floatText('-1❤️', false);
+    hp--;
+    showLevelFail();
   }
-  pendingNPC=null;
-  if(hp<=0){ setTimeout(()=>endGame(false),600); return; }
-  setTimeout(()=>showFeedback(q,correct,coinGain,hpLoss),650);
 }
-
-function floatText(txt,good){
-  const f=$('div','float',txt);
-  f.style.color=good?'var(--good)':'var(--bad)';
-  f.style.left=(Math.random()*30+30)+'%';
-  f.style.top='45%';
-  document.body.appendChild(f);
-  setTimeout(()=>f.remove(),1100);
+function afterLevelClear(){
+  if(currentCity>=24){ endGame(true); return; }
+  const r=Math.random();
+  // 貓狗夥伴：第 5、11、17 站固定觸發（未加入時）
+  const petIdx = [4,10,16].indexOf(currentCity-1);
+  if(petIdx>=0 && pets.length<2 && !pets.some(p=>p.id===PET_NPCS[petIdx].id)){
+    showPet(PET_NPCS[petIdx]); return;
+  }
+  if(r<0.30){ showTreasure(); return; }
+  if(r<0.60){ showNPCEvent(); return; }
+  checkUpgrade();
 }
-
-// ============ 回饋 ============
-function showFeedback(q,correct,coinGain,hpLoss){
-  const wrap=$('div','');
-  wrap.appendChild(hud());
+function checkUpgrade(){
+  if(cleared>0 && (VEHICLES.some(v=>v.unlock===cleared)||OUTFITS.some(o=>o.unlock===cleared))){ showLevelUp(); }
+  else { showMap(); }
+}
+function showLevelFail(){
+  const wrap=$('div',''); wrap.appendChild(hud());
   const card=$('div','card feedback');
-  card.appendChild($('span','f-icon',correct?'✅':'💡'));
-  const ft=$('div','f-text '+(correct?'good':'bad'),correct?'答對了！':'再想想～');
-  card.appendChild(ft);
-  const rw=$('div','reward');
-  if(correct) rw.appendChild($('span','plus','+'+coinGain+' 🪙 金幣'));
-  else rw.appendChild($('span','minus','-'+hpLoss+' ❤️ 體力'));
-  card.appendChild(rw);
-  const ex=$('div','explain');
-  ex.innerHTML='<b>知識點：</b>'+q.explain;
-  card.appendChild(ex);
-  // 隨機小知識
-  if(correct){ const tip=$('div','explain','📌 '+TIPS[Math.floor(Math.random()*TIPS.length)]); tip.style.borderLeftColor='#8e9aaf'; card.appendChild(tip); }
+  card.appendChild($('span','f-icon','😓'));
+  card.appendChild($('div','f-text bad','答對不足 3 題⋯⋯'));
+  card.appendChild($('div','explain','<b>差一點！</b>本關需答對 3 題以上，體力 -1，再挑戰一次！'));
   const row=$('div','btn-row');
-  const next=$('button','btn','前往下一站');
-  next.onclick=()=>{ audio();sndClick(); maybeTreasure(); };
-  row.appendChild(next);
-  card.appendChild(row);
-  wrap.appendChild(card);
-  render(wrap);
+  const go=$('button','btn','重試本關'); go.onclick=()=>{ audio();sndClick(); startLevel(); };
+  row.appendChild(go); card.appendChild(row);
+  wrap.appendChild(card); render(wrap);
 }
 
-// ============ 尋寶（肉鴿隨機）============
-function maybeTreasure(){
-  answered=false;
-  if(Math.random()<0.38){ showTreasure(); }
-  else { advanceCity(); }
-}
-
+// ============ 尋寶 ============
 function showTreasure(){
   const tr=TREASURES[Math.floor(Math.random()*TREASURES.length)];
-  const wrap=$('div','');
-  wrap.appendChild(hud());
+  const wrap=$('div',''); wrap.appendChild(hud());
   const card=$('div','card');
   card.appendChild($('div','q-tag','🎁 尋寶時刻！'));
   const d=$('div','dialog');
@@ -1406,66 +2189,206 @@ function showTreasure(){
   const b=$('div','d-bubble');
   b.appendChild($('div','d-name','尋寶發現'));
   b.appendChild($('div','',tr.text));
-  d.appendChild(b);
-  card.appendChild(d);
+  d.appendChild(b); card.appendChild(d);
   const row=$('div','btn-row');
   const ok=$('button','btn gold','打開看看！');
   ok.onclick=()=>{ audio(); applyTreasure(tr); };
-  row.appendChild(ok);
-  card.appendChild(row);
-  wrap.appendChild(card);
-  render(wrap);
+  row.appendChild(ok); card.appendChild(row);
+  wrap.appendChild(card); render(wrap);
 }
-
 function applyTreasure(tr){
   let msg='';
   switch(tr.effect){
-    case 'coin150': coins+=150; sndCoin(); msg='💰 +150 金幣！'; break;
-    case 'coin200': coins+=200; sndCoin(); msg='💰 +200 金幣！'; break;
+    case 'coin150': coins+= (hasPet('dog')?Math.round(150*1.5):150); sndCoin(); msg='💰 +'+(hasPet('dog')?225:150)+' 金幣！'; break;
+    case 'coin200': coins+= (hasPet('dog')?300:200); sndCoin(); msg='💰 +'+(hasPet('dog')?300:200)+' 金幣！'; break;
     case 'shield': shield++; msg='🛡️ 獲得護身符！'; break;
     case 'map': doubleNext=true; msg='📜 藏寶圖啟動，下次答對金幣翻倍！'; break;
     case 'heal': hp=Math.min(maxHp,hp+1); msg='❤️ 體力 +1！'; break;
   }
-  const wrap=$('div','');
-  wrap.appendChild(hud());
+  const wrap=$('div',''); wrap.appendChild(hud());
   const card=$('div','card feedback');
   card.appendChild($('span','f-icon','🎉'));
   card.appendChild($('div','f-text good',msg));
   const row=$('div','btn-row');
-  const go=$('button','btn','繼續環島');
-  go.onclick=()=>{ audio();sndClick(); advanceCity(); };
-  row.appendChild(go);
-  card.appendChild(row);
-  wrap.appendChild(card);
-  render(wrap);
+  const go=$('button','btn','繼續環島'); go.onclick=()=>{ audio();sndClick(); checkUpgrade(); };
+  row.appendChild(go); card.appendChild(row);
+  wrap.appendChild(card); render(wrap);
 }
 
-// ============ 過關 / 升級 ============
-function advanceCity(){
-  cleared++;
-  currentCity++;
-  // 檢查交通工具/衣服升級
-  const newV=getVehicle(), newO=getOutfit();
-  if(cleared>0 && (VEHICLES.some(v=>v.unlock===cleared)||OUTFITS.some(o=>o.unlock===cleared))){
-    showLevelUp();
+// ============ 貓狗夥伴 ============
+function showPet(pet){
+  stage='pet';
+  const wrap=$('div',''); wrap.appendChild(hud());
+  const card=$('div','card');
+  card.appendChild($('div','q-tag','🐾 路上巧遇！'));
+  const d=$('div','dialog');
+  d.appendChild($('div','d-avatar',pet.emoji));
+  const b=$('div','d-bubble');
+  b.appendChild($('div','d-name',pet.name));
+  b.appendChild($('div','',pet.intro));
+  d.appendChild(b); card.appendChild(d);
+  card.appendChild($('div','q-text',pet.question));
+  const opts=$('div','options');
+  pet.options.forEach((txt,i)=>{
+    const o=$('div','option');
+    o.appendChild($('span','key',String.fromCharCode(65+i)));
+    o.appendChild($('span','',txt));
+    o.onclick=()=>answerPet(o,i,pet);
+    opts.appendChild(o);
+  });
+  card.appendChild(opts);
+  wrap.appendChild(card); render(wrap);
+}
+function answerPet(el,choice,pet){
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  const correct=choice===pet.answer;
+  if(correct){ el.classList.add('correct'); sndOk(); }
+  else { el.classList.add('wrong'); opts[pet.answer].classList.add('correct'); sndNo(); }
+  const wrap=$('div',''); wrap.appendChild(hud());
+  const card=$('div','card feedback');
+  if(correct){
+    pets.push({id:pet.id, emoji:pet.emoji, name:pet.name});
+    card.appendChild($('span','f-icon',pet.emoji));
+    card.appendChild($('div','f-text good',pet.name+' 加入你的旅行隊伍！'));
+    card.appendChild($('div','explain','<b>夥伴加成：</b>'+pet.bonus));
   } else {
-    if(currentCity>=24){ endGame(true); }
-    else { showMap(); }
+    card.appendChild($('span','f-icon','😿'));
+    card.appendChild($('div','f-text bad','答錯了⋯⋯'));
+    card.appendChild($('div','explain','<b>沒關係！</b>'+pet.name+' 搖搖尾巴走開了，下次再遇到再邀請吧！'));
+  }
+  const row=$('div','btn-row');
+  const go=$('button','btn','繼續旅程'); go.onclick=()=>{ audio();sndClick(); checkUpgrade(); };
+  row.appendChild(go); card.appendChild(row);
+  wrap.appendChild(card); render(wrap);
+}
+
+// ============ NPC 事件（先答 3 題，正確率決定獎懲）============
+function showNPCEvent(){
+  const type = Math.random()<0.5 ? 'good' : 'bad';
+  const list = type==='good' ? GOOD_NPC : BAD_NPC;
+  const npc = list[Math.floor(Math.random()*list.length)];
+  npcState = {npc:npc, type:type, qIdx:0, right:0};
+  // 抽 3 題（難度依關卡）
+  const bank=bankOf(role.group);
+  const td=currentCity<8?1:currentCity<16?2:3;
+  let pool=bank.filter(q=>!usedQ.has(q.q)); if(pool.length<3) pool=bank.slice();
+  let cand=pool.filter(q=>Math.abs(q.difficulty-td)<=1); if(cand.length<3) cand=pool;
+  npcState.questions=shuffle(cand).slice(0,3);
+  showNPCIntro();
+}
+function showNPCIntro(){
+  const npc=npcState.npc;
+  const wrap=$('div',''); wrap.appendChild(hud());
+  const card=$('div','card');
+  card.appendChild($('div','q-tag',npcState.type==='good'?'🤝 路上巧遇':'⚠️ 遇到狀況'));
+  const d=$('div','dialog');
+  d.appendChild($('div','d-avatar',npc.emoji));
+  const b=$('div','d-bubble');
+  b.appendChild($('div','d-name',npc.name));
+  b.appendChild($('div','',npc.text));
+  d.appendChild(b); card.appendChild(d);
+  const row=$('div','btn-row');
+  const ok=$('button','btn','接受挑戰');
+  ok.onclick=()=>{ audio();sndClick(); showNPCQ(); };
+  row.appendChild(ok); card.appendChild(row);
+  wrap.appendChild(card); render(wrap);
+}
+function showNPCQ(){
+  answered=false;
+  const q=npcState.questions[npcState.qIdx];
+  const wrap=$('div',''); wrap.appendChild(hud());
+  const card=$('div','card');
+  card.appendChild($('div','q-tag','考驗第 '+(npcState.qIdx+1)+' / 3 題'));
+  card.appendChild($('div','q-text',q.q));
+  const opts=$('div','options');
+  q.options.forEach((txt,i)=>{
+    const o=$('div','option');
+    o.appendChild($('span','key',String.fromCharCode(65+i)));
+    o.appendChild($('span','',txt));
+    o.onclick=()=>pickNPCQ(o,i,q);
+    opts.appendChild(o);
+  });
+  card.appendChild(opts);
+  wrap.appendChild(card); render(wrap);
+}
+function pickNPCQ(el,choice,q){
+  if(answered) return; answered=true;
+  const correct=choice===q.answer;
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(correct){ el.classList.add('correct'); npcState.right++; } else { el.classList.add('wrong'); opts[q.answer].classList.add('correct'); }
+  npcState.qIdx++;
+  setTimeout(()=>{
+    if(npcState.qIdx>=3){ resolveNPC(); } else { showNPCQ(); }
+  },500);
+}
+function resolveNPC(){
+  const r=npcState.right; const npc=npcState.npc;
+  let msg='';
+  if(npcState.type==='good'){
+    // 幫助型：正確率決定獎勵
+    if(r>=3){ msg=applyGood(npc,1.0); }
+    else if(r===2){ msg=applyGood(npc,0.6); }
+    else if(r===1){ msg=applyGood(npc,0.3); }
+    else { msg='😅 全答錯，沒有獎勵⋯⋯'; }
+  } else {
+    // 陷阱型：正確率決定懲罰減免
+    if(r>=3){ msg='🛡️ 全答對！完全躲過陷阱，'+npc.name+' 目瞪口呆！'; }
+    else if(r===2){ msg=applyBad(npc,0.4); }
+    else if(r===1){ msg=applyBad(npc,0.7); }
+    else { msg=applyBad(npc,1.0); }
+  }
+  showNPCResult(msg);
+}
+function applyGood(npc,f){
+  switch(npc.effect){
+    case 'hint': return '💡 獲得「消保寶典」！（下一題提示）';
+    case 'coin': const c=Math.round(150*f); coins+=c; sndCoin(); return '💰 獲得 '+c+' 金幣紅包！';
+    case 'auto': return '⚡ 律師出手，免費法律諮詢到手！';
+    case 'skip': cleared++; currentCity++; return '⏭️ 導遊帶你抄近路，直接過關！';
+    case 'heal': hp=Math.min(maxHp,hp+1); return '❤️ 體力 +1！';
+    default: return '🎁 獲得獎勵！';
   }
 }
+function applyBad(npc,f){
+  if(shield>0){ shield--; return '🛡️ 護身符擋下了'+npc.name+'的陷阱！'; }
+  switch(npc.effect){
+    case 'steal': const l=Math.round(Math.min(coins,120)*f); coins-=l; sndNo(); return '😱 '+npc.name+' 騙走 '+l+' 金幣！';
+    case 'scam': const s=Math.round(Math.min(coins,90)*f); coins-=s; sndNo(); return '💸 被 '+npc.name+' 騙走 '+s+' 金幣！';
+    case 'hp': hp--; sndNo(); return '💔 '+npc.name+' 害你扣了 1 體力！';
+    default: hp--; return '💔 損失慘重！';
+  }
+}
+function showNPCResult(msg){
+  if(hp<=0){ endGame(false); return; }
+  const wrap=$('div',''); wrap.appendChild(hud());
+  const card=$('div','card feedback');
+  card.appendChild($('span','f-icon',msg.includes('擋下')?'🛡️':msg.includes('+')||msg.includes('獲得')||msg.includes('躲過')?'😄':'😵'));
+  card.appendChild($('div','f-text',msg));
+  card.appendChild($('div','explain','<b>答對 '+npcState.right+' / 3 題</b>（正確率決定獎懲）'));
+  const row=$('div','btn-row');
+  const go=$('button','btn','繼續環島');
+  go.onclick=()=>{ audio();sndClick(); npcState=null;
+    if(npcState){ } 
+    checkUpgrade(); };
+  row.appendChild(go); card.appendChild(row);
+  wrap.appendChild(card); render(wrap);
+}
 
+// ============ 升級 ============
 function showLevelUp(){
   const v=getVehicle(), o=getOutfit();
   const wrap=$('div','levelup');
   const box=$('div','box');
   box.appendChild($('span','l-emoji',v.emoji));
   box.appendChild($('h2','','升級啦！'));
-  box.appendChild($('div','', '交通工具：'+v.name));
-  box.appendChild($('div','', '新衣著：'+o.name));
-  box.appendChild($('div','', '🪙 目前金幣：'+coins));
+  box.appendChild($('div','','交通工具：'+v.name));
+  box.appendChild($('div','','新衣著：'+o.name));
+  box.appendChild($('div','','🪙 金幣：'+coins));
   const btn=$('button','btn','太帥了，繼續！');
   btn.style.marginTop='14px';
-  btn.onclick=()=>{ audio();sndClick(); if(currentCity>=24) endGame(true); else showMap(); };
+  btn.onclick=()=>{ audio();sndClick(); showMap(); };
   box.appendChild(btn);
   wrap.appendChild(box);
   render(wrap);
@@ -1474,21 +2397,19 @@ function showLevelUp(){
 
 // ============ 結局 ============
 function endGame(won){
-  audio();
-  const wrap=$('div','');
-  wrap.appendChild(hud());
+  stopTimer(); audio();
+  const wrap=$('div',''); wrap.appendChild(hud());
   const card=$('div','card title-screen');
   if(won){
     card.appendChild($('span','mascot','🏆'));
     card.appendChild($('h1','','環島成功！'));
-    card.appendChild($('div','sub','恭喜 '+role.name+' 完成台灣 24 站消費大冒險！<br>你已經是名副其實的「消保達人」！'));
-    card.appendChild($('div','q-tag','🪙 最終金幣：'+coins+' · 👕 '+getOutfit().name+' · '+getVehicle().emoji+' '+getVehicle().name));
-    confetti();
-    sndWin();
+    card.appendChild($('div','sub','恭喜 '+role.name+' 完成台灣 24 站消費大冒險！'));
+    card.appendChild($('div','q-tag','🪙 '+coins+' · 👕 '+getOutfit().name+' · '+getVehicle().emoji+' '+getVehicle().name));
+    confetti(); sndWin();
   } else {
     card.appendChild($('span','mascot','💔'));
     card.appendChild($('h1','','體力耗盡⋯⋯'));
-    card.appendChild($('div','sub',role.name+' 在第 '+(currentCity+1)+' 站（'+cityName()+'）被消費陷阱擊倒了。<br>完成站數：'+cleared+' / 24'));
+    card.appendChild($('div','sub',role.name+' 在第 '+(currentCity+1)+' 站被消費陷阱擊倒了。'));
   }
   const row=$('div','btn-row');
   const again=$('button','btn','再環島一次');
@@ -1500,6 +2421,13 @@ function endGame(won){
   render(wrap);
 }
 
+function floatText(txt,good){
+  const f=$('div','float',txt);
+  f.style.color=good?'var(--good)':'var(--bad)';
+  f.style.left=(Math.random()*30+30)+'%'; f.style.top='45%';
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1100);
+}
 function confetti(){
   const colors=['#c0392b','#e67e22','#d4a017','#27ae60','#2980b9','#8e44ad'];
   for(let i=0;i<45;i++){
@@ -1512,7 +2440,6 @@ function confetti(){
   }
 }
 
-// ============ 啟動 ============
 showTitle();
 </script>
 </body>
